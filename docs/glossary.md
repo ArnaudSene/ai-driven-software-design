@@ -145,6 +145,7 @@ The full register of prefixes is in [00-principles § 8](00-principles.md#8-iden
 | **Screen map** | The screens of a system, what can be done on them and the links between them; drawn up in phase 5. |
 | **Screen sketch** | Low-fidelity sketch of a screen, without color or style, that shows what can be seen and done on it. |
 | **Screen states** | What a screen shows when it is empty, loading, in error, partial, stale, without sufficient rights or after a success. Described in phase 5. |
+| **Spec contract** | The versioned skeleton of the deliverables that a tool reads and checks: definition sites, fields, statuses, links, Gherkin subset, rules. Declared by `spec_format`; see [spec-contract.md](spec-contract.md). |
 | **Subdomain** | Part of the business, classified as *Core*, *Supporting* or *Generic*. |
 | **Tactic** | Design technique that acts on a quality attribute (cache, redundancy, circuit breaker…). |
 | **Threshold to be set** | The "[threshold to be set]" marker for a value expected from the decision-maker; always attached to an OD (Open Decision). |

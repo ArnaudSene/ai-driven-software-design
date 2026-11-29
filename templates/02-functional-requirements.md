@@ -12,6 +12,12 @@ A fit criterion must produce a test that fails deterministically. Those awaiting
 
 Priority: *Must* if relaxing the rule produces an unrecoverable or silent error; *Should* if it produces a costly but visible error; *Could* for comfort; *Won't* for what is excluded from this version.
 
+<!-- A tool reads this file (spec contract, docs/spec-contract.md of the guide). Each element is a
+     heading "### X-n — Title" followed by its fields "- **Label**: value"; keep the labels.
+     Every element has a Status: Proposed, Approved, Abandoned or Superseded by X-n.
+     A link is written by the element that depends on the other: a rule cites its use cases,
+     a criterion cites what it verifies; the reverse links are computed in traceability.md. -->
+
 ## 2. Actors
 
 | Actor | Stakeholder | Description |
@@ -20,37 +26,36 @@ Priority: *Must* if relaxing the rule produces an unrecoverable or silent error;
 
 ## 3. Use case inventory
 
-| Id | Title | Primary actor | Business objective | Priority | Context (phase 4) |
-|---|---|---|---|---|---|
-| UC-1 | | | BO-n | Must | |
+<!-- Identifier and title of each use case, in the order of section 4. The tool checks that
+     this list matches the use cases defined below. -->
+
+| Id | Title |
+|---|---|
+| UC-1 | <Title> |
 
 ## 4. Use cases
 
 ### UC-1 — <Title>
 
-| Field | Content |
-|---|---|
-| Primary actor | |
-| Goal | |
-| Business objective | BO-n |
-| Preconditions | |
-| Success guarantees | |
-| Minimal guarantees | |
-| Rules applied | BR-n |
-| Acceptance criteria | AC-n |
-| Priority | |
-
-**Nominal scenario**
-1. The actor …
-2. The system …
-
-**Extensions**
-- 2a. If …, then the system …
+- **Status**: Proposed
+- **Primary actor**:
+- **Goal**:
+- **Business objectives**: BO-n
+- **Preconditions**:
+- **Success guarantees**:
+- **Minimal guarantees**:
+- **Priority**:
+- **Nominal scenario**:
+  1. The actor …
+  2. The system …
+- **Extensions**:
+  - 2a. If …, then the system …
 
 ## 5. Business rules
 
 ### BR-1 — <Short title>
 
+- **Status**: Proposed
 - **Rule**: <a single statement, preferably in the EARS (Easy Approach to Requirements Syntax) format>
 - **Fit criterion**: <measurable condition>
 - **Examples**:
@@ -59,7 +64,7 @@ Priority: *Must* if relaxing the rule produces an unrecoverable or silent error;
 - **Source**: <SH-n, document, law, decision-maker on a given date>
 - **Rationale**: <why the rule exists>
 - **Priority**: <Must / Should / Could / Won't — consequence of relaxing it>
-- **Use case**: UC-n
+- **Use cases**: UC-n
 
 ## 6. Interaction requirements
 
@@ -68,6 +73,7 @@ Priority: *Must* if relaxing the rule produces an unrecoverable or silent error;
 
 ### IR-1 — <Short title>
 
+- **Status**: Proposed
 - **Requirement**: <While / When …, the user must be able to …>
 - **Fit criterion**: <condition verifiable by a journey test>
 - **Examples**:
@@ -76,17 +82,26 @@ Priority: *Must* if relaxing the rule produces an unrecoverable or silent error;
 - **Source**:
 - **Rationale**:
 - **Priority**:
-- **Use case**: UC-n
+- **Use cases**: UC-n
 
 ## 7. Acceptance criteria
 
-<!-- Acceptance criteria are written in English Gherkin, whatever the language of the deliverables (golden rule 13), as below. -->
+<!-- Each criterion holds exactly one scenario, in English Gherkin whatever the language of the
+     deliverables (golden rule 13), tagged with its own identifier. Subset: tags, one
+     Scenario line, then Given, When, Then, And, But steps, with tables and """ doc strings.
+     The project's scenario files carry the same steps, word for word. -->
+
+### AC-1 — <Short title>
+
+- **Status**: Proposed
+- **Verifies**: UC-n, BR-n
 
 ```gherkin
-# AC-1 — verifies UC-1, BR-1
-Given …
-When …
-Then …
+@AC-1
+Scenario: <title>
+  Given …
+  When …
+  Then …
 ```
 
 ## 8. Supplements

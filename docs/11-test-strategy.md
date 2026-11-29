@@ -66,8 +66,8 @@ A fitness function (Neal Ford, Rebecca Parsons, Patrick Kua — *Building Evolut
 
 ### 2.4 Requirement-driven tests
 
-- **The name or tag of each test cites the identifier it verifies**: `test_BR_7_E2_late_cancellation_at_exact_limit` or `@AC-11`. The traceability matrix can then be generated from the code.
-- Acceptance tests can be run by a BDD (Behavior-Driven Development) tool directly from the `AC-n`, which are written in English Gherkin (golden rule 13), or written directly in the test language, keeping the *Given / When / Then* structure.
+- **The name or tag of each test cites the identifier it verifies**: `test_BR_7_E2_late_cancellation_at_exact_limit` or `@AC-11` ([principles § 8.2](00-principles.md#82-format-rules)). The coverage of the identifiers by the tests can then be computed from the code.
+- Acceptance tests can be run by a BDD (Behavior-Driven Development) tool from a word-for-word copy of the scenario of each `AC-n`, which is written in English Gherkin (golden rule 13; [spec contract § 6](spec-contract.md#6-acceptance-criteria)), or written directly in the test language, keeping the *Given / When / Then* structure.
 - TDD (Test-Driven Development) is recommended for the domain of the *Core* contexts: the examples of the `BR-n` are already the first tests.
 - **Tests written by an AI (artificial intelligence)**: they must be derived from the specification (`BR-n.Ek`, `AC-n`), **not** from the existing code. A test inferred from the code confirms the code, errors included.
 
@@ -126,7 +126,7 @@ The first evaluations are done on the phase 5 prototype, when fixing costs almos
 | 4 | Defines the determinism and test data rules. | — |
 | 5 | Defines the pipeline checks and their thresholds. | Sets the thresholds. |
 | 6 | Writes the DoR and the DoD. | Approves. |
-| 7 | Completes `traceability.md` up to the "planned test" column. | — |
+| 7 | Records in `11-test-strategy.md` the planned test of each kind of element, and of each element that departs from its kind. | — |
 | 8 | Runs the checklist and invokes the critical reviewer. | Approves G11. |
 
 ## 4. Question bank
@@ -142,7 +142,7 @@ The first evaluations are done on the phase 5 prototype, when fixing costs almos
 | File | Minimum content |
 |---|---|
 | `11-test-strategy.md` | Requirement → test table, distribution and tools, `FF-n`, determinism, data, pipeline checks, DoR, DoD |
-| `traceability.md` | "Planned test" column filled in for each `BR-n.Ek`, `AC-n`, `IR-n`, *Must* `QS-n`, `T-n` |
+| `11-test-strategy.md`, requirement → test table | A planned test for each `BR-n.Ek`, `AC-n`, `IR-n`, *Must* `QS-n` and `T-n`, by kind or by element. The matrix of `traceability.md` is generated from the links of the elements, never filled in by hand. |
 
 ## 6. Gate G11 checklist
 

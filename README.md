@@ -58,6 +58,7 @@ This is not a waterfall cycle: the order says which way information flows, and g
 4. **One structural decision = one ADR**, with at least two options compared.
 5. **Effort is proportionate** to the project's profile: *Prototype*, *Product* or *Critical*.
 6. **The design lives in files**, in the project's repository: an agent can resume the work without the conversation history.
+7. **A tool can check the design.** The deliverables follow a versioned [spec contract](docs/spec-contract.md): what can be checked deterministically is checked by `scripts/check_design.py`; the prose remains for judgment.
 
 Details: [`docs/00-principles.md`](docs/00-principles.md).
 
@@ -71,12 +72,16 @@ Details: [`docs/00-principles.md`](docs/00-principles.md).
 ├── docs/                 # The guide, in English: the authoritative version
 │   ├── 00-principles.md  # Normative: roles, loop, golden rules, identifiers, gates
 │   ├── 01 … 13-*.md      # One method sheet per phase
+│   ├── spec-contract.md  # Normative: the skeleton of the deliverables that a tool reads
+│   ├── spec-contract.json # The contract's data: vocabulary, elements, rules
 │   ├── glossary.md       # Acronyms and terms
 │   └── bibliography.md   # Works and references
 ├── prompts/              # One prompt per specialist + critical reviewer
 ├── templates/            # Templates of the deliverables written in design/
 ├── fr/                   # French translation for human readers: same structure, same file names
 └── scripts/
+    ├── check_design.py   # Validates a design directory against the spec contract
+    ├── tests/            # Tests and fixtures of check_design.py
     ├── check_acronyms.py # Checks the glossary and the expansion of acronyms, in each language
     ├── check_links.py    # Checks links, anchors and guide paths, in each language
     └── check_translation.py # Checks that each French file follows the current English version

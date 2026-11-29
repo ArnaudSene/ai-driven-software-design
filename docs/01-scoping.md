@@ -152,18 +152,18 @@ The AI picks from this bank the questions that are still unanswered and asks the
 
 ## 6. Gate G1 checklist
 
-The items marked ★ are enough in a light profile.
+The items marked ★ are enough in a light profile. Each item says how it is checked. *Machine* names the rule of the [spec contract](spec-contract.md#10-rules) that the validator applies (`python3 scripts/check_design.py --project <PROJECT_DIR> --gate G1`). *Judgment* is for the decision-maker and the critical reviewer. An item marked both is checked for its form by the machine and for its meaning by judgment.
 
-- [ ] ★ The vision statement is filled in and approved by the decision-maker.
-- [ ] ★ Every `BO-n` has an indicator, a target and a deadline, or a [threshold to be set] attached to an OD.
-- [ ] ★ The out-of-scope list is explicit (at least 3 items).
-- [ ] ★ The project profile is chosen and justified.
-- [ ] Every `SH-n` has a role, an interest, an influence and a representative (or "to be identified").
-- [ ] The context of use of each group of end users is sketched, or the absence of any end user is written down.
-- [ ] The context diagram shows every actor and external system mentioned.
-- [ ] Legal constraints have been explicitly asked about, even if the answer is "none".
-- [ ] Every `R-n` has a probability, an impact and a response.
-- [ ] No technical choice appears in the document, except in the form of a `C-n`.
+- [ ] ★ The vision statement is filled in and approved by the decision-maker. — *judgment*
+- [ ] ★ Every `BO-n` has an indicator, a target and a deadline, or a [threshold to be set] attached to an OD. — *machine:* `bo-measurable`, `threshold-has-od`
+- [ ] ★ The out-of-scope list is explicit (at least 3 items). — *machine:* `out-of-scope-listed`
+- [ ] ★ The project profile is chosen and justified. — *machine:* `profile-chosen`; *judgment:* the rationale
+- [ ] Every `SH-n` has a role, an interest, an influence and a representative (or "to be identified"). — *machine:* `field-empty`
+- [ ] The context of use of each group of end users is sketched, or the absence of any end user is written down. — *judgment*
+- [ ] The context diagram shows every actor and external system mentioned. — *judgment*
+- [ ] Legal constraints have been explicitly asked about, even if the answer is "none". — *judgment*
+- [ ] Every `R-n` has a probability, an impact and a response. — *machine:* `field-empty`
+- [ ] No technical choice appears in the document, except in the form of a `C-n`. — *judgment*
 
 ## 7. Anti-patterns
 

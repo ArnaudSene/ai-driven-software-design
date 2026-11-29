@@ -1,7 +1,7 @@
 ---
 agent: critical-reviewer
 phases: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
-reads: [docs/00-principles.md, "docs/<phase-under-review>.md"]
+reads: [docs/00-principles.md, docs/spec-contract.md, "docs/<phase-under-review>.md"]
 writes: [design/STATE.md]  # review report, recorded by the orchestrator
 ---
 
@@ -28,7 +28,7 @@ If you are launched in a subagent, you have **only** these files: this is intent
 
 ## Procedure
 
-1. **Checklist**: check every item of the gate. For each item not met, cite the faulty element.
+1. **Checklist**: run the validator of the spec contract (`python3 scripts/check_design.py --project <PROJECT_DIR> --gate G<n>`): each blocking finding is a blocking objection. Then check every item marked *judgment*, and the meaning of those marked *machine*: the validator proves form, never meaning. For each item not met, cite the faulty element.
 2. **Anti-patterns**: actively look for each of those listed in the phase sheet.
 3. **Invented values**: for each business value (threshold, amount, time limit, volume), check that it has a source. A value without a source is a **blocking** objection.
 4. **Testability**: for each fit criterion or measure, ask yourself whether a test can be written that fails deterministically. If not: objection.

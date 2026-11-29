@@ -21,6 +21,8 @@ The configuration is read in the following order; for each setting, the first so
 2. the file `PROJECT_DIR/design.config.yaml` (template: [`templates/design.config.yaml`](templates/design.config.yaml));
 3. the default values: `DESIGN_DIR = PROJECT_DIR/design/`, deliverables in English, no sources.
 
+`design.config.yaml` also declares `spec_format`, the version of the [spec contract](docs/spec-contract.md) that the deliverables follow (`1`). The contract fixes the skeleton of the deliverables so that a tool can read and check them; write `spec_format: 1` in every new configuration.
+
 If the decision-maker gives their indications in the message and they differ from the default values, create or update `design.config.yaml` so that a later session finds them again. The rules for reading and citing sources are in [§ 16 of the principles](docs/00-principles.md#16-working-from-existing-material).
 
 **Language.** The `language` key of `design.config.yaml` gives the language of the deliverables: `en`, the default, or `fr`. With `fr`, write the deliverables in French from the templates in `fr/templates/`, which have the same file names as `templates/`, and take the French form of every term this guide gives in English from those templates and from `fr/docs/glossary.md`: acronym expansions, markers, statuses, loop steps and modes (`[threshold to be set]` is written `[seuil à fixer]`, the *Workshop* mode *Atelier*). Apart from those two sources of vocabulary, the guide is always read in this English version: `fr/` is a translation for human readers. Names meant for the code, identifiers and acceptance criteria (Gherkin) stay in English ([golden rule 13](docs/00-principles.md#6-the-agents-golden-rules)).
@@ -76,7 +78,7 @@ The complete rules are in [`docs/00-principles.md`](docs/00-principles.md). The 
 | 13 Evolution | `docs/13-evolution.md` | Specialist of the phase affected | — | Revised deliverables | — |
 | All gates | — | `prompts/critical-reviewer.md` | — | Review report in the log | — |
 
-Paths are relative to `GUIDE_DIR`; with `language: fr`, the templates are read from `fr/templates/`, under the same names. Glossary of the guide's acronyms: `docs/glossary.md`.
+Paths are relative to `GUIDE_DIR`; with `language: fr`, the templates are read from `fr/templates/`, under the same names. Glossary of the guide's acronyms: `docs/glossary.md`. Every deliverable follows the spec contract (`docs/spec-contract.md`), which the validator `scripts/check_design.py` checks.
 
 ## 4. Starting a session
 
@@ -105,6 +107,7 @@ Apply the seven steps of [`docs/00-principles.md` § 5](docs/00-principles.md#5-
 ```markdown
 ## Gate summary G<n> — <phase>
 - Deliverables: <files and status>
+- Validator (`--gate G<n>`): <blocking: n>; <waived: n>
 - Checklist: <x>/<y> items; gaps: <list or "none">
 - Reviewer objections: <unresolved blocking: n>; <others: n>
 - Linked open ODs: <list with due date>
@@ -113,6 +116,14 @@ To approve, write: "I approve G<n>" (with any waivers).
 ```
 
 Record the decision in `STATE.md`, then move on to the next phase of the profile.
+
+**Validator.** At the *Record* step, regenerate the traceability matrix and check the design:
+
+```bash
+python3 <GUIDE_DIR>/scripts/check_design.py --project <PROJECT_DIR> --write-matrix
+```
+
+Before presenting a gate summary, run it with `--gate G<n>`: a blocking finding is a gap of the checklist, to be fixed or proposed as a waiver. The validator checks form, links and executability; the meaning stays with the critical reviewer and the decision-maker.
 
 ## 6. Format of messages to the decision-maker
 
@@ -167,4 +178,5 @@ When the request concerns the guide itself:
 2. Structure: `docs/` (method, normative), `prompts/` (agent roles), `templates/` (deliverable templates). Do not duplicate a rule: put it in `docs/00-principles.md` and refer to it.
 3. Every new rule, new identifier prefix or new acronym is carried over into `docs/00-principles.md` (§ 8 for prefixes), `docs/glossary.md` and, if needed, this file.
 4. At the first occurrence of an acronym in each file, give its expanded form in parentheses; every acronym must appear in the glossary of its language (`docs/glossary.md`, `fr/docs/glossary.md`).
-5. After a change, run `python3 scripts/check_acronyms.py`, `python3 scripts/check_links.py` and `python3 scripts/check_translation.py`: all three must finish without any violation.
+5. After a change, run `python3 scripts/check_acronyms.py`, `python3 scripts/check_links.py`, `python3 scripts/check_translation.py` and `python3 -m unittest discover -s scripts/tests`: all four must finish without any violation.
+6. A change to the skeleton of a deliverable (a template, a field label, a column, a status, a rule of a checklist marked *machine*) is a change of the spec contract: carry it into `docs/spec-contract.json`, the validator and its tests, and version it following [§ 2 of the spec contract](docs/spec-contract.md#2-version).

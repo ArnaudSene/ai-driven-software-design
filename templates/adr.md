@@ -12,7 +12,7 @@
 
 <!-- The problem and the forces at play. Cite the identifiers that motivate the decision. -->
 
-Requirements concerned: QS-n, C-n, BR-n.
+- **Requirements concerned**: QS-n, C-n, BR-n
 
 ## Options considered
 

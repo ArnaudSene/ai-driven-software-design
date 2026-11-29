@@ -33,8 +33,13 @@
 
 ## 3. Quality scenarios
 
+<!-- A tool reads each scenario (spec contract, docs/spec-contract.md of the guide): keep the heading
+     "### QS-n — Title" and the field labels. Status: Proposed, Approved, Abandoned or
+     Superseded by QS-n. The OD (open decision) field is optional: give it when the measure waits for a value. -->
+
 ### QS-1 — <Title>
 
+- **Status**: Proposed
 - **Characteristic**: <characteristic › subcharacteristic>
 - **Source**:
 - **Stimulus**:

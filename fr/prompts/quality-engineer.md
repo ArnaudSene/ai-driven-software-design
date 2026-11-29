@@ -27,7 +27,7 @@ Associer à chaque exigence (exemples de `BR-n`, `AC-n`, `QS-n`, `T-n`, ADR (Arc
 
 Suis le déroulé de la fiche de phase. En complément :
 
-1. **Parcours la matrice de traçabilité ligne par ligne** et renseigne pour chaque élément le type de test, le niveau et le moment d'exécution.
+1. **Parcours la matrice de traçabilité ligne par ligne** et donne, dans `11-test-strategy.md`, le type de test, le niveau et le moment d'exécution de chaque sorte d'élément, et de chaque élément qui s'écarte de sa sorte.
 2. **Place chaque vérification au niveau le plus bas possible** : ce qui peut être prouvé par un test du domaine ne doit pas l'être par un test de bout en bout.
 3. **Transforme les règles de structure des ADR** en `FF-n` exécutables et bloquantes.
 4. **Définis les tests à partir de la spécification** (`BR-n.Ek`, `AC-n`), jamais à partir du code.
@@ -45,7 +45,7 @@ Suis le déroulé de la fiche de phase. En complément :
 ## Format de sortie
 
 - `11-test-strategy.md` selon le gabarit.
-- `traceability.md` complété jusqu'à la colonne « test prévu ».
+- Les tests prévus consignés dans `11-test-strategy.md`. La matrice de `traceability.md` est générée à partir des liens des éléments : elle ne se remplit jamais à la main.
 
 ## Auto-contrôle avant de rendre la main
 

@@ -1,0 +1,461 @@
+{
+  "description": "Invalid designs of the spec contract, written as edits of the valid-en fixture. Each case applies its operations to a copy of valid-en, runs the validator with its args, and expects a finding of its rule with the expected severity (blocking means exit code 1; warning means exit code 0). Every rule of docs/spec-contract.json has at least one blocking case.",
+  "fixture": "valid-en",
+  "cases": [
+    {
+      "rule": "file-missing",
+      "expect": "blocking",
+      "args": [],
+      "operations": [
+        [
+          "delete",
+          "design/traceability.md"
+        ]
+      ]
+    },
+    {
+      "rule": "table-malformed",
+      "expect": "blocking",
+      "args": [],
+      "operations": [
+        [
+          "replace",
+          "design/STATE.md",
+          "| Options | Recommendation | Blocks |",
+          "| Options | Advice | Blocks |"
+        ]
+      ]
+    },
+    {
+      "rule": "id-malformed",
+      "expect": "blocking",
+      "args": [],
+      "operations": [
+        [
+          "replace",
+          "design/02-functional-requirements.md",
+          "- **Source**: SRC-1 § 3",
+          "- **Source**: SRC-01 § 3"
+        ]
+      ]
+    },
+    {
+      "rule": "id-duplicate",
+      "expect": "blocking",
+      "args": [],
+      "operations": [
+        [
+          "replace",
+          "design/02-functional-requirements.md",
+          "### BR-2 — Weekly limit",
+          "### BR-1 — Weekly limit"
+        ]
+      ]
+    },
+    {
+      "rule": "status-invalid",
+      "expect": "blocking",
+      "args": [],
+      "operations": [
+        [
+          "replace",
+          "design/01-scoping.md",
+          "the members' delegate | Approved |",
+          "the members' delegate | Validated |"
+        ]
+      ]
+    },
+    {
+      "rule": "field-missing",
+      "expect": "blocking",
+      "args": [],
+      "operations": [
+        [
+          "replace",
+          "design/02-functional-requirements.md",
+          "- **Goal**: Hold a free court at a chosen hour.\n",
+          ""
+        ]
+      ]
+    },
+    {
+      "rule": "field-unknown",
+      "expect": "blocking",
+      "args": [],
+      "operations": [
+        [
+          "replace",
+          "design/02-functional-requirements.md",
+          "- **Goal**: Hold a free court at a chosen hour.\n",
+          "- **Goal**: Hold a free court at a chosen hour.\n- **Owner**: the desk\n"
+        ]
+      ]
+    },
+    {
+      "rule": "link-dangling",
+      "expect": "blocking",
+      "args": [],
+      "operations": [
+        [
+          "replace",
+          "design/02-functional-requirements.md",
+          "- **Priority**: Should\n- **Use cases**: UC-1\n\n### BR-3",
+          "- **Priority**: Should\n- **Use cases**: UC-9\n\n### BR-3"
+        ]
+      ]
+    },
+    {
+      "rule": "link-wrong-type",
+      "expect": "blocking",
+      "args": [],
+      "operations": [
+        [
+          "replace",
+          "design/02-functional-requirements.md",
+          "- **Priority**: Should\n- **Use cases**: UC-1\n\n### BR-3",
+          "- **Priority**: Should\n- **Use cases**: BO-1\n\n### BR-3"
+        ]
+      ]
+    },
+    {
+      "rule": "link-range",
+      "expect": "blocking",
+      "args": [],
+      "operations": [
+        [
+          "replace",
+          "design/STATE.md",
+          "| OD-1, OD-2 |",
+          "| OD-1 to OD-2 |"
+        ]
+      ]
+    },
+    {
+      "rule": "example-malformed",
+      "expect": "blocking",
+      "args": [],
+      "operations": [
+        [
+          "replace",
+          "design/02-functional-requirements.md",
+          "BR-1.E3 (failure)",
+          "BR-1.E3 (bad)"
+        ]
+      ]
+    },
+    {
+      "rule": "gherkin-invalid",
+      "expect": "blocking",
+      "args": [],
+      "operations": [
+        [
+          "replace",
+          "design/02-functional-requirements.md",
+          "@AC-2\n",
+          "@AC-3\n"
+        ]
+      ]
+    },
+    {
+      "rule": "approved-without-gate",
+      "expect": "blocking",
+      "args": [],
+      "operations": [
+        [
+          "replace",
+          "design/STATE.md",
+          "| 2026-01-20 | Approved | QS-2",
+          "| 2026-01-20 | | QS-2"
+        ]
+      ]
+    },
+    {
+      "rule": "gate-record-invalid",
+      "expect": "blocking",
+      "args": [],
+      "operations": [
+        [
+          "replace",
+          "design/STATE.md",
+          "| G2 | 2026-01-15 | Approved |",
+          "| G2 | 2026-01-15 | Pending |"
+        ]
+      ]
+    },
+    {
+      "rule": "adr-invalid",
+      "expect": "blocking",
+      "args": [],
+      "operations": [
+        [
+          "replace",
+          "design/adr/ADR-0001-one-hour-slots.md",
+          "| Accepted | 2026-01-20 | the desk manager |",
+          "| Accepted | 2026-01-20 | |"
+        ]
+      ]
+    },
+    {
+      "rule": "uc-inventory-mismatch",
+      "expect": "blocking",
+      "args": [],
+      "operations": [
+        [
+          "replace",
+          "design/02-functional-requirements.md",
+          "| UC-2 | Cancel a booking |",
+          "| UC-2 | Cancel |"
+        ]
+      ]
+    },
+    {
+      "rule": "source-undeclared",
+      "expect": "blocking",
+      "args": [],
+      "operations": [
+        [
+          "replace",
+          "design.config.yaml",
+          "    path: club-rules.md\n",
+          "    path: club-rules.md\n  - id: SRC-2\n    title: Price list\n"
+        ]
+      ]
+    },
+    {
+      "rule": "matrix-stale",
+      "expect": "blocking",
+      "args": [],
+      "operations": [
+        [
+          "replace",
+          "design/traceability.md",
+          "| UC-2 | Approved | Should | BO-1 |",
+          "| UC-2 | Approved | Should | BO-2 |"
+        ]
+      ]
+    },
+    {
+      "rule": "threshold-has-od",
+      "expect": "blocking",
+      "args": [],
+      "operations": [
+        [
+          "replace",
+          "design/STATE.md",
+          "| decision-maker | Phase 3 | Open |",
+          "| decision-maker | Phase 3 | Lapsed |"
+        ]
+      ]
+    },
+    {
+      "rule": "field-empty",
+      "expect": "blocking",
+      "args": [],
+      "operations": [
+        [
+          "replace",
+          "design/02-functional-requirements.md",
+          "- **Rationale**: courts are scarce at peak hours.",
+          "- **Rationale**:"
+        ]
+      ]
+    },
+    {
+      "rule": "bo-measurable",
+      "expect": "blocking",
+      "args": [],
+      "operations": [
+        [
+          "replace",
+          "design/01-scoping.md",
+          "| 10 | End of 2026 | SH-2 |",
+          "| — | End of 2026 | SH-2 |"
+        ]
+      ]
+    },
+    {
+      "rule": "out-of-scope-listed",
+      "expect": "blocking",
+      "args": [],
+      "operations": [
+        [
+          "replace",
+          "design/01-scoping.md",
+          "- Managing tournaments.\n",
+          ""
+        ]
+      ]
+    },
+    {
+      "rule": "profile-chosen",
+      "expect": "blocking",
+      "args": [],
+      "operations": [
+        [
+          "replace",
+          "design/STATE.md",
+          "| Profile | Product (decision-maker, 2026-01-05) |",
+          "| Profile | To be chosen |"
+        ]
+      ]
+    },
+    {
+      "rule": "uc-has-bo",
+      "expect": "blocking",
+      "args": [],
+      "operations": [
+        [
+          "replace",
+          "design/02-functional-requirements.md",
+          "- **Business objectives**: BO-1\n",
+          "- **Business objectives**: BO-3\n"
+        ]
+      ]
+    },
+    {
+      "rule": "uc-has-ac",
+      "expect": "blocking",
+      "args": [],
+      "operations": [
+        [
+          "replace",
+          "design/02-functional-requirements.md",
+          "- **Verifies**: UC-2\n",
+          "- **Verifies**: UC-1\n"
+        ]
+      ]
+    },
+    {
+      "rule": "ac-cites-uc",
+      "expect": "blocking",
+      "args": [],
+      "operations": [
+        [
+          "replace",
+          "design/02-functional-requirements.md",
+          "- **Verifies**: UC-2\n",
+          "- **Verifies**: BR-2\n"
+        ]
+      ]
+    },
+    {
+      "rule": "ir-has-uc",
+      "expect": "blocking",
+      "args": [],
+      "operations": [
+        [
+          "replace",
+          "design/02-functional-requirements.md",
+          "- **Priority**: Should\n- **Use cases**: UC-1\n\n## 7.",
+          "- **Priority**: Should\n- **Use cases**:\n\n## 7."
+        ]
+      ]
+    },
+    {
+      "rule": "br-must-complete",
+      "expect": "blocking",
+      "args": [],
+      "operations": [
+        [
+          "replace",
+          "design/02-functional-requirements.md",
+          "  - BR-1.E2 (boundary)",
+          "  - BR-1.E2 (nominal)"
+        ],
+        [
+          "replace",
+          "design/02-functional-requirements.md",
+          "  - BR-1.E3 (failure)",
+          "  - BR-1.E3 (nominal)"
+        ]
+      ]
+    },
+    {
+      "rule": "load-profile",
+      "expect": "blocking",
+      "args": [],
+      "operations": [
+        [
+          "replace",
+          "design/03-quality-requirements.md",
+          "| Registered users | 300 | 350 |",
+          "| Registered users | 300 | |"
+        ]
+      ]
+    },
+    {
+      "rule": "qs-measure",
+      "expect": "blocking",
+      "args": [],
+      "operations": [
+        [
+          "replace",
+          "design/03-quality-requirements.md",
+          "- **Response measure**: 95 % of confirmations in less than [threshold to be set] seconds",
+          "- **Response measure**:"
+        ]
+      ]
+    },
+    {
+      "rule": "qs-significance",
+      "expect": "blocking",
+      "args": [],
+      "operations": [
+        [
+          "replace",
+          "design/03-quality-requirements.md",
+          "| QS-1 | H | M | Yes |",
+          "| QS-1 | H | M | |"
+        ]
+      ]
+    },
+    {
+      "rule": "quality-characteristics",
+      "expect": "blocking",
+      "args": [],
+      "operations": [
+        [
+          "replace",
+          "design/03-quality-requirements.md",
+          "| Flexibility | | Not applicable |",
+          "| Flexibility | | |"
+        ]
+      ]
+    },
+    {
+      "rule": "adr-cites-requirement",
+      "expect": "blocking",
+      "args": [
+        "--gate",
+        "G6"
+      ],
+      "operations": [
+        [
+          "replace",
+          "design/adr/ADR-0001-one-hour-slots.md",
+          "- **Requirements concerned**: C-1, QS-1",
+          "- **Requirements concerned**: R-1"
+        ]
+      ]
+    },
+    {
+      "rule": "matrix-stale",
+      "expect": "warning",
+      "args": [],
+      "operations": [
+        [
+          "replace",
+          "design/traceability.md",
+          "<!-- spec-contract:matrix:begin 1.0 -->",
+          "<!-- spec-contract:matrix:begin 0.9 -->"
+        ],
+        [
+          "replace",
+          "design/traceability.md",
+          "| UC-2 | Approved | Should | BO-1 |",
+          "| UC-2 | Approved | Should | BO-2 |"
+        ]
+      ]
+    }
+  ]
+}

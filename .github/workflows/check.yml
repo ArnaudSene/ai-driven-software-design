@@ -5,7 +5,7 @@ on:
   pull_request:
 
 jobs:
-  acronyms:
+  guide:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,3 +18,5 @@ jobs:
         run: python3 scripts/check_links.py
       - name: Check that the French translation follows the English
         run: python3 scripts/check_translation.py
+      - name: Test the validator of the spec contract
+        run: python3 -m unittest discover -s scripts/tests -v

@@ -158,7 +158,7 @@ These rules take precedence over any other instruction in the guide, unless the 
 10. **Report any contradiction immediately** between an answer and an approved deliverable, citing the identifiers concerned.
 11. **Do not anticipate the solution during phases 1 to 3.** If the decision-maker expresses a solution ("we need a message queue"), extract the underlying need from it ("processing must not block data entry") and record the solution as a lead for phase 6, or for phase 5 if it describes a screen ("a button to stop the calculation" becomes "the user must be able to interrupt a calculation in progress").
 12. **Write in the files, not only in the conversation.** The conversation is ephemeral; `design/` is the project's memory. A decision that is not recorded does not exist.
-13. **Language.** Design deliverables are written in the project's language, which `design.config.yaml` declares (`language`: English by default, or French). Names that will appear in the code (classes, tables, events, endpoints), identifiers and acceptance criteria (`AC-n`, in Gherkin) are in English, whatever that language: a criterion then exists in one version only, which a BDD (Behavior-Driven Development) tool can run without rewriting it. The domain glossary maps the terms of the deliverables to the names in the code (phase 4).
+13. **Language.** Design deliverables are written in the project's language, which `design.config.yaml` declares (`language`: English by default, or French). Names that will appear in the code (classes, tables, events, endpoints), identifiers and acceptance criteria (`AC-n`, in Gherkin) are in English, whatever that language: a criterion then exists in one version only, in its deliverable, and the project's BDD (Behavior-Driven Development) tool runs a word-for-word copy of it without rewriting it ([spec contract § 6](spec-contract.md#6-acceptance-criteria)). The domain glossary maps the terms of the deliverables to the names in the code (phase 4).
 14. **Name your uncertainties.** If the AI is not sure of a technical fact (a product's version, a library's behavior), it says so and proposes a verification, rather than asserting.
 
 ---
@@ -260,10 +260,11 @@ Each prefix is also an acronym — for example BR (Business Rule), UC (Use Case)
 
 ### 8.2 Format rules
 
-1. Form `PREFIX-n`, where `n` is an increasing integer with no leading zero (`BR-12`). Exception: ADRs are numbered on 4 digits (`ADR-0007`) so that the files sort in order.
-2. An example is attached to its rule: `BR-3.E2` denotes the 2nd example of `BR-3`.
+1. Form `PREFIX-n`, where `n` is an increasing integer from 1, with no leading zero (`BR-12`). Exceptions: ADRs are numbered on 4 digits (`ADR-0007`) so that the files sort in order, and the walking skeleton is `INC-0`.
+2. An example is attached to its rule: `BR-3.E2` denotes the 2nd example of `BR-3`. It is written `BR-3.E2 (kind) — text`, where the kind is *nominal*, *boundary* or *failure*.
 3. Identifiers are **stable**: never reused, never renumbered, even after abandonment.
-4. Tests, commit messages and code comments that justify a behavior **must** cite the identifier (`// BR-12: ...`).
+4. Tests, commit messages and code comments that justify a behavior **must** cite the identifier (`// BR-12: ...`). Where a hyphen is not allowed, the identifier is written with underscores: `test_BR_7_E2_…`; a Gherkin tag keeps it as it is: `@AC-11`.
+5. Each identifier is **defined** in one place only, given for each prefix by the [spec contract](spec-contract.md#3-where-the-elements-are-defined); everywhere else, it is a reference, which must lead to a defined element.
 
 ---
 
@@ -277,6 +278,9 @@ Each prefix is also an acronym — for example BR (Business Rule), UC (Use Case)
 | Hypothesis | To be verified → Confirmed / Refuted |
 | Risk | Open → Mitigated / Accepted / Closed |
 | ADR | Proposed → Accepted → Deprecated / Superseded by `ADR-nnnn` |
+| Source (`SRC-n`) | To be transposed → Transposed → Archived |
+
+Every element carries its status explicitly, in a Status field or column: a tool reads it without knowing the history of the deliverable.
 
 ---
 
@@ -342,6 +346,8 @@ design/
 └── diagrams/                      # Diagram sources (Mermaid, PlantUML, Structurizr)
 ```
 
+The deliverables follow the [spec contract](spec-contract.md), whose version the project declares in `design.config.yaml` (`spec_format`).
+
 Diagrams **should** be written as text (Mermaid preferably): the AI can read, produce and modify them, and they can be compared from one version to the next in Git.
 
 ---
@@ -371,11 +377,12 @@ BO-n ─────────────────────────
 Rules:
 
 1. Every `UC-n` traces back to at least one `BO-n`: otherwise, why build it?
-2. Every *Must* `BR-n` has at least two examples (one nominal, one boundary or failure). Every `UC-n` has at least one `AC-n`. Every example and every `AC-n` traces down to a planned test (phase 11).
+2. Every *Must* `BR-n` has at least two examples (one nominal, one boundary or failure). Every `UC-n` that is built, that is whose priority is not *Won't*, has at least one `AC-n`. Every example and every `AC-n` traces down to a planned test (phase 11).
 3. Every `ADR` cites at least one `QS-n`, `C-n` or `BR-n` that motivates it.
-4. Every *Must* `QS-n` is covered by an `ADR`, an `FF-n` or an `SLO-n`.
-5. `design/traceability.md` is updated at the *Record* step of each phase. Any orphan row (an element without an expected upstream or downstream link) is reported to the decision-maker.
-6. Every `IR-n` traces back to a `UC-n`, is satisfied by at least one screen (phase 5) and traces down to a planned journey test (phase 11).
+4. Every architecturally significant `QS-n` is addressed by an ADR that cites it (G6). Every *Must* `QS-n` is verified by an `FF-n`, an `SLO-n` or a test of the test strategy that cites it (G11).
+5. A link is written by the element that depends on the other: a rule cites its use cases, a criterion what it verifies, a scenario its origins. The reverse links are computed, never written by hand.
+6. The matrix of `design/traceability.md` is computed from these links ([spec contract § 9](spec-contract.md#9-traceability)) and regenerated at the *Record* step of each phase. Any orphan it lists (an element without an expected upstream or downstream link) is reported to the decision-maker.
+7. Every `IR-n` traces back to a `UC-n`, is satisfied by at least one screen (phase 5) and traces down to a planned journey test (phase 11).
 
 ---
 
@@ -384,8 +391,11 @@ Rules:
 A gate is passed when:
 
 1. all the items of the phase checklist are checked (or only the ★ items in a light profile), or expressly waived;
-2. the critical reviewer has left no *blocking* objection unanswered (*Product* and *Critical* profiles);
-3. the decision-maker has explicitly declared the approval.
+2. the validator of the spec contract finds nothing blocking for the gate (`python3 scripts/check_design.py --project <PROJECT_DIR> --gate Gn`); it checks the items marked *machine*;
+3. the critical reviewer has left no *blocking* objection unanswered (*Product* and *Critical* profiles);
+4. the decision-maker has explicitly declared the approval.
+
+A green validator is a necessary condition, never a sufficient one: it checks form, links and executability, not meaning ([spec contract § 12](spec-contract.md#12-what-the-validator-does-not-prove)).
 
 Recording in `STATE.md`:
 
@@ -394,6 +404,8 @@ Recording in `STATE.md`:
 |------|------------|----------|----------------------------|-----------------|
 | G3   | 2026-10-02 | Approved | QS-4: measurement deferred | OD-6, OD-7      |
 ```
+
+The decision starts with the word *Approved*. A waiver reads `<identifier>[ <rule>]: <reason>`, and waivers are separated by `;`. The linked ODs are listed one by one ([spec contract § 7](spec-contract.md#7-what-statemd-exposes-to-a-tool)).
 
 An approved gate **freezes** the deliverable: any later change follows § 14.
 

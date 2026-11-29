@@ -1,0 +1,363 @@
+{
+  "spec_format": 1,
+  "contract_version": "1.0",
+  "languages": ["en", "fr"],
+  "covered_prefixes": ["SH", "BO", "C", "H", "R", "OD", "SRC", "UC", "BR", "IR", "AC", "QS", "ADR"],
+  "known_prefixes": ["SH", "BO", "C", "H", "R", "OD", "SRC", "UC", "BR", "IR", "AC", "QS", "ADR", "BC", "T", "SLO", "FF", "INC"],
+  "deliverables": {
+    "G1": "01-scoping.md",
+    "G2": "02-functional-requirements.md",
+    "G3": "03-quality-requirements.md"
+  },
+  "vocabulary": {
+    "status": {
+      "element": {
+        "proposed": {"en": ["Proposed"], "fr": ["Proposé", "Proposée"]},
+        "approved": {"en": ["Approved"], "fr": ["Validé", "Validée"]},
+        "abandoned": {"en": ["Abandoned"], "fr": ["Abandonné", "Abandonnée"]},
+        "superseded": {"en": ["Superseded by"], "fr": ["Remplacé par", "Remplacée par"]}
+      },
+      "deliverable": {
+        "draft": {"en": ["Draft"], "fr": ["Brouillon"]},
+        "proposed": {"en": ["Proposed"], "fr": ["Proposé"]},
+        "approved": {"en": ["Approved"], "fr": ["Validé"]},
+        "revised": {"en": ["Revised"], "fr": ["Révisé"]}
+      },
+      "od": {
+        "open": {"en": ["Open"], "fr": ["Ouverte"]},
+        "resolved": {"en": ["Resolved"], "fr": ["Tranchée"]},
+        "lapsed": {"en": ["Lapsed"], "fr": ["Caduque"]}
+      },
+      "hypothesis": {
+        "to_be_verified": {"en": ["To be verified"], "fr": ["À vérifier"]},
+        "confirmed": {"en": ["Confirmed"], "fr": ["Confirmée"]},
+        "refuted": {"en": ["Refuted"], "fr": ["Infirmée"]}
+      },
+      "risk": {
+        "open": {"en": ["Open"], "fr": ["Ouvert"]},
+        "mitigated": {"en": ["Mitigated"], "fr": ["Mitigé"]},
+        "accepted": {"en": ["Accepted"], "fr": ["Accepté"]},
+        "closed": {"en": ["Closed"], "fr": ["Clos"]}
+      },
+      "source": {
+        "to_be_transposed": {"en": ["To be transposed"], "fr": ["À transposer"]},
+        "transposed": {"en": ["Transposed"], "fr": ["Transposée"]},
+        "archived": {"en": ["Archived"], "fr": ["Archivée"]}
+      },
+      "adr": {
+        "proposed": {"en": ["Proposed"], "fr": ["Proposé"]},
+        "accepted": {"en": ["Accepted"], "fr": ["Accepté"]},
+        "deprecated": {"en": ["Deprecated"], "fr": ["Déprécié"]},
+        "superseded": {"en": ["Superseded"], "fr": ["Remplacé"]}
+      }
+    },
+    "inactive_statuses": ["abandoned", "superseded", "lapsed"],
+    "priority": {
+      "must": {"en": ["Must"], "fr": ["Must"]},
+      "should": {"en": ["Should"], "fr": ["Should"]},
+      "could": {"en": ["Could"], "fr": ["Could"]},
+      "wont": {"en": ["Won't", "Wont"], "fr": ["Won't", "Wont"]}
+    },
+    "profile": {
+      "to_be_chosen": {"en": ["To be chosen"], "fr": ["À choisir"]},
+      "prototype": {"en": ["Prototype"], "fr": ["Prototype"]},
+      "product": {"en": ["Product"], "fr": ["Produit"]},
+      "critical": {"en": ["Critical"], "fr": ["Critique"]}
+    },
+    "gate_decision": {
+      "approved": {"en": ["Approved"], "fr": ["Validée", "Validé"]}
+    },
+    "none": {"en": ["None"], "fr": ["Aucune", "Aucun"]},
+    "yes_no": {
+      "yes": {"en": ["Yes"], "fr": ["Oui"]},
+      "no": {"en": ["No"], "fr": ["Non"]}
+    },
+    "example_kind": {
+      "nominal": {"en": ["nominal"], "fr": ["nominal"]},
+      "boundary": {"en": ["boundary"], "fr": ["limite"]},
+      "failure": {"en": ["failure"], "fr": ["échec"]}
+    },
+    "threshold_marker": {"en": "threshold to be set", "fr": "seuil à fixer"},
+    "out_of_scope": {"en": ["Out of scope"], "fr": ["Hors périmètre"]}
+  },
+  "elements": {
+    "SH": {
+      "form": "row", "file": "01-scoping.md", "gate": "G1", "status_cycle": "element",
+      "columns": [
+        {"key": "id", "labels": {"en": ["Id"], "fr": ["Id"]}, "kind": "id"},
+        {"key": "name", "labels": {"en": ["Stakeholder"], "fr": ["Partie prenante"]}, "kind": "text", "required": true},
+        {"key": "layer", "labels": {"en": ["Layer"], "fr": ["Couche"]}, "kind": "text", "required": true},
+        {"key": "interest", "labels": {"en": ["Interest"], "fr": ["Intérêt"]}, "kind": "text", "required": true},
+        {"key": "influence", "labels": {"en": ["Influence"], "fr": ["Influence"]}, "kind": "text", "required": true},
+        {"key": "representative", "labels": {"en": ["Representative"], "fr": ["Représentant"]}, "kind": "text", "required": true},
+        {"key": "status", "labels": {"en": ["Status"], "fr": ["Statut"]}, "kind": "status"}
+      ]
+    },
+    "BO": {
+      "form": "row", "file": "01-scoping.md", "gate": "G1", "status_cycle": "element",
+      "columns": [
+        {"key": "id", "labels": {"en": ["Id"], "fr": ["Id"]}, "kind": "id"},
+        {"key": "objective", "labels": {"en": ["Objective"], "fr": ["Objectif"]}, "kind": "text", "required": true},
+        {"key": "indicator", "labels": {"en": ["Indicator"], "fr": ["Indicateur"]}, "kind": "text", "required": true},
+        {"key": "starting_value", "labels": {"en": ["Starting value"], "fr": ["Valeur de départ"]}, "kind": "text", "required": true},
+        {"key": "target", "labels": {"en": ["Target"], "fr": ["Cible"]}, "kind": "text", "required": true},
+        {"key": "deadline", "labels": {"en": ["Deadline"], "fr": ["Échéance"]}, "kind": "text", "required": true},
+        {"key": "source", "labels": {"en": ["Source"], "fr": ["Source"]}, "kind": "text", "required": true},
+        {"key": "status", "labels": {"en": ["Status"], "fr": ["Statut"]}, "kind": "status"}
+      ]
+    },
+    "C": {
+      "form": "row", "file": "01-scoping.md", "gate": "G1", "status_cycle": "element",
+      "columns": [
+        {"key": "id", "labels": {"en": ["Id"], "fr": ["Id"]}, "kind": "id"},
+        {"key": "constraint", "labels": {"en": ["Constraint"], "fr": ["Contrainte"]}, "kind": "text", "required": true},
+        {"key": "type", "labels": {"en": ["Type"], "fr": ["Type"]}, "kind": "text", "required": true},
+        {"key": "source", "labels": {"en": ["Source"], "fr": ["Source"]}, "kind": "text", "required": true},
+        {"key": "negotiable", "labels": {"en": ["Negotiable"], "fr": ["Négociable"]}, "kind": "text", "required": true},
+        {"key": "status", "labels": {"en": ["Status"], "fr": ["Statut"]}, "kind": "status"}
+      ]
+    },
+    "SRC": {
+      "form": "row", "file": "STATE.md", "gate": "G1", "status_cycle": "source",
+      "columns": [
+        {"key": "id", "labels": {"en": ["Id"], "fr": ["Id"]}, "kind": "id"},
+        {"key": "title", "labels": {"en": ["Title"], "fr": ["Titre"]}, "kind": "text", "required": true},
+        {"key": "location", "labels": {"en": ["Location"], "fr": ["Emplacement"]}, "kind": "text", "required": true},
+        {"key": "version_read", "labels": {"en": ["Version read"], "fr": ["Version lue"]}, "kind": "text", "required": true},
+        {"key": "phases_fed", "labels": {"en": ["Phases fed"], "fr": ["Phases alimentées"]}, "kind": "text"},
+        {"key": "status", "labels": {"en": ["Status"], "fr": ["Statut"]}, "kind": "status"}
+      ]
+    },
+    "OD": {
+      "form": "row", "file": "STATE.md", "gate": "G1", "status_cycle": "od",
+      "columns": [
+        {"key": "id", "labels": {"en": ["Id"], "fr": ["Id"]}, "kind": "id"},
+        {"key": "question", "labels": {"en": ["Question"], "fr": ["Question"]}, "kind": "text", "required": true},
+        {"key": "options", "labels": {"en": ["Options"], "fr": ["Options"]}, "kind": "text"},
+        {"key": "recommendation", "labels": {"en": ["Recommendation"], "fr": ["Recommandation"]}, "kind": "text"},
+        {"key": "blocks", "labels": {"en": ["Blocks"], "fr": ["Bloque"]}, "kind": "links", "targets": ["*"]},
+        {"key": "owner", "labels": {"en": ["Owner"], "fr": ["Responsable"]}, "kind": "text", "required": true},
+        {"key": "due", "labels": {"en": ["Due"], "fr": ["Échéance"]}, "kind": "text", "required": true},
+        {"key": "status", "labels": {"en": ["Status"], "fr": ["Statut"]}, "kind": "status"},
+        {"key": "resolution", "labels": {"en": ["Resolution"], "fr": ["Résolution"]}, "kind": "links", "targets": ["*"], "required_when": "resolved"}
+      ]
+    },
+    "H": {
+      "form": "row", "file": "STATE.md", "gate": "G1", "status_cycle": "hypothesis",
+      "columns": [
+        {"key": "id", "labels": {"en": ["Id"], "fr": ["Id"]}, "kind": "id"},
+        {"key": "hypothesis", "labels": {"en": ["Hypothesis"], "fr": ["Hypothèse"]}, "kind": "text", "required": true},
+        {"key": "source", "labels": {"en": ["Source"], "fr": ["Source"]}, "kind": "text", "required": true},
+        {"key": "verification", "labels": {"en": ["Planned verification"], "fr": ["Vérification prévue"]}, "kind": "text", "required": true},
+        {"key": "status", "labels": {"en": ["Status"], "fr": ["Statut"]}, "kind": "status"}
+      ]
+    },
+    "R": {
+      "form": "row", "file": "STATE.md", "gate": "G1", "status_cycle": "risk",
+      "columns": [
+        {"key": "id", "labels": {"en": ["Id"], "fr": ["Id"]}, "kind": "id"},
+        {"key": "risk", "labels": {"en": ["Risk"], "fr": ["Risque"]}, "kind": "text", "required": true},
+        {"key": "type", "labels": {"en": ["Type"], "fr": ["Type"]}, "kind": "text", "required": true},
+        {"key": "probability", "labels": {"en": ["Probability"], "fr": ["Probabilité"]}, "kind": "text", "required": true},
+        {"key": "impact", "labels": {"en": ["Impact"], "fr": ["Impact"]}, "kind": "text", "required": true},
+        {"key": "response", "labels": {"en": ["Response"], "fr": ["Réponse"]}, "kind": "text", "required": true},
+        {"key": "action", "labels": {"en": ["Action"], "fr": ["Action"]}, "kind": "text"},
+        {"key": "increment", "labels": {"en": ["Increment"], "fr": ["Incrément"]}, "kind": "links", "targets": ["INC"]},
+        {"key": "status", "labels": {"en": ["Status"], "fr": ["Statut"]}, "kind": "status"}
+      ]
+    },
+    "UC": {
+      "form": "block", "file": "02-functional-requirements.md", "gate": "G2", "status_cycle": "element",
+      "fields": [
+        {"key": "status", "labels": {"en": ["Status"], "fr": ["Statut"]}, "kind": "status"},
+        {"key": "primary_actor", "labels": {"en": ["Primary actor"], "fr": ["Acteur principal"]}, "kind": "text", "required": true},
+        {"key": "goal", "labels": {"en": ["Goal"], "fr": ["Objectif"]}, "kind": "text", "required": true},
+        {"key": "business_objectives", "labels": {"en": ["Business objectives", "Business objective"], "fr": ["Objectifs métier", "Objectif métier"]}, "kind": "links", "targets": ["BO"], "required": true},
+        {"key": "preconditions", "labels": {"en": ["Preconditions"], "fr": ["Préconditions"]}, "kind": "text", "required": true},
+        {"key": "success_guarantees", "labels": {"en": ["Success guarantees"], "fr": ["Garanties en cas de succès"]}, "kind": "text", "required": true},
+        {"key": "minimal_guarantees", "labels": {"en": ["Minimal guarantees"], "fr": ["Garanties minimales"]}, "kind": "text", "required": true},
+        {"key": "priority", "labels": {"en": ["Priority"], "fr": ["Priorité"]}, "kind": "priority", "required": true},
+        {"key": "nominal_scenario", "labels": {"en": ["Nominal scenario", "Main success scenario"], "fr": ["Scénario nominal"]}, "kind": "text", "required": true},
+        {"key": "extensions", "labels": {"en": ["Extensions"], "fr": ["Extensions"]}, "kind": "text", "required": true}
+      ]
+    },
+    "BR": {
+      "form": "block", "file": "02-functional-requirements.md", "gate": "G2", "status_cycle": "element",
+      "fields": [
+        {"key": "status", "labels": {"en": ["Status"], "fr": ["Statut"]}, "kind": "status"},
+        {"key": "rule", "labels": {"en": ["Rule"], "fr": ["Règle"]}, "kind": "text", "required": true},
+        {"key": "fit_criterion", "labels": {"en": ["Fit criterion"], "fr": ["Critère de conformité"]}, "kind": "text", "required": true},
+        {"key": "examples", "labels": {"en": ["Examples"], "fr": ["Exemples"]}, "kind": "examples", "required": true},
+        {"key": "source", "labels": {"en": ["Source"], "fr": ["Source"]}, "kind": "text", "required": true},
+        {"key": "rationale", "labels": {"en": ["Rationale"], "fr": ["Justification"]}, "kind": "text", "required": true},
+        {"key": "priority", "labels": {"en": ["Priority"], "fr": ["Priorité"]}, "kind": "priority", "required": true},
+        {"key": "use_cases", "labels": {"en": ["Use cases", "Use case"], "fr": ["Cas d'utilisation"]}, "kind": "links", "targets": ["UC"], "required": true}
+      ]
+    },
+    "IR": {
+      "form": "block", "file": "02-functional-requirements.md", "gate": "G2", "status_cycle": "element",
+      "fields": [
+        {"key": "status", "labels": {"en": ["Status"], "fr": ["Statut"]}, "kind": "status"},
+        {"key": "requirement", "labels": {"en": ["Requirement"], "fr": ["Exigence"]}, "kind": "text", "required": true},
+        {"key": "fit_criterion", "labels": {"en": ["Fit criterion"], "fr": ["Critère de conformité"]}, "kind": "text", "required": true},
+        {"key": "examples", "labels": {"en": ["Examples"], "fr": ["Exemples"]}, "kind": "examples", "required": true},
+        {"key": "source", "labels": {"en": ["Source"], "fr": ["Source"]}, "kind": "text", "required": true},
+        {"key": "rationale", "labels": {"en": ["Rationale"], "fr": ["Justification"]}, "kind": "text", "required": true},
+        {"key": "priority", "labels": {"en": ["Priority"], "fr": ["Priorité"]}, "kind": "priority", "required": true},
+        {"key": "use_cases", "labels": {"en": ["Use cases", "Use case"], "fr": ["Cas d'utilisation"]}, "kind": "links", "targets": ["UC"], "required": true}
+      ]
+    },
+    "AC": {
+      "form": "block", "file": "02-functional-requirements.md", "gate": "G2", "status_cycle": "element", "gherkin": true,
+      "fields": [
+        {"key": "status", "labels": {"en": ["Status"], "fr": ["Statut"]}, "kind": "status"},
+        {"key": "verifies", "labels": {"en": ["Verifies"], "fr": ["Vérifie"]}, "kind": "links", "targets": ["UC", "BR", "IR"], "required": true}
+      ]
+    },
+    "QS": {
+      "form": "block", "file": "03-quality-requirements.md", "gate": "G3", "status_cycle": "element",
+      "fields": [
+        {"key": "status", "labels": {"en": ["Status"], "fr": ["Statut"]}, "kind": "status"},
+        {"key": "characteristic", "labels": {"en": ["Characteristic"], "fr": ["Caractéristique"]}, "kind": "text", "required": true},
+        {"key": "source", "labels": {"en": ["Source"], "fr": ["Source"]}, "kind": "text", "required": true},
+        {"key": "stimulus", "labels": {"en": ["Stimulus"], "fr": ["Stimulus"]}, "kind": "text", "required": true},
+        {"key": "environment", "labels": {"en": ["Environment"], "fr": ["Environnement"]}, "kind": "text", "required": true},
+        {"key": "artifact", "labels": {"en": ["Artifact"], "fr": ["Artefact"]}, "kind": "text", "required": true},
+        {"key": "response", "labels": {"en": ["Response"], "fr": ["Réponse"]}, "kind": "text", "required": true},
+        {"key": "response_measure", "labels": {"en": ["Response measure"], "fr": ["Mesure de la réponse"]}, "kind": "text", "required": true},
+        {"key": "rationale", "labels": {"en": ["Rationale"], "fr": ["Justification"]}, "kind": "text", "required": true},
+        {"key": "priority", "labels": {"en": ["Priority"], "fr": ["Priorité"]}, "kind": "priority", "required": true},
+        {"key": "links", "labels": {"en": ["Links"], "fr": ["Liens"]}, "kind": "links", "targets": ["BO", "C", "BR", "IR", "UC"], "required": true},
+        {"key": "od", "labels": {"en": ["OD"], "fr": ["OD"]}, "kind": "links", "targets": ["OD"], "optional": true}
+      ]
+    },
+    "ADR": {
+      "form": "file", "directory": "adr", "gate": "G6", "status_cycle": "adr",
+      "header": [
+        {"key": "status", "labels": {"en": ["Status"], "fr": ["Statut"]}, "kind": "status"},
+        {"key": "date", "labels": {"en": ["Date"], "fr": ["Date"]}, "kind": "text"},
+        {"key": "decision_maker", "labels": {"en": ["Decision-maker"], "fr": ["Décideur"]}, "kind": "text"},
+        {"key": "supersedes", "labels": {"en": ["Supersedes"], "fr": ["Remplace"]}, "kind": "links", "targets": ["ADR"]},
+        {"key": "superseded_by", "labels": {"en": ["Superseded by"], "fr": ["Remplacé par"]}, "kind": "links", "targets": ["ADR"]}
+      ],
+      "fields": [
+        {"key": "requirements", "labels": {"en": ["Requirements concerned"], "fr": ["Exigences concernées"]}, "kind": "links", "targets": ["QS", "C", "BR", "IR", "UC", "BO", "T"], "required": true}
+      ]
+    }
+  },
+  "tables": {
+    "deliverable_header": [
+      {"key": "status", "labels": {"en": ["Status"], "fr": ["Statut"]}},
+      {"key": "version", "labels": {"en": ["Version"], "fr": ["Version"]}},
+      {"key": "date", "labels": {"en": ["Date"], "fr": ["Date"]}},
+      {"key": "gate", "labels": {"en": ["Gate"], "fr": ["Gate"]}}
+    ],
+    "situation": [
+      {"key": "key", "labels": {"en": ["Key"], "fr": ["Clé"]}},
+      {"key": "value", "labels": {"en": ["Value"], "fr": ["Valeur"]}}
+    ],
+    "situation_keys": {
+      "profile": {"en": ["Profile"], "fr": ["Profil"]},
+      "current_phase": {"en": ["Current phase"], "fr": ["Phase en cours"]}
+    },
+    "gates": [
+      {"key": "gate", "labels": {"en": ["Gate"], "fr": ["Gate"]}},
+      {"key": "date", "labels": {"en": ["Date"], "fr": ["Date"]}},
+      {"key": "decision", "labels": {"en": ["Decision"], "fr": ["Décision"]}},
+      {"key": "waivers", "labels": {"en": ["Waivers"], "fr": ["Dérogations"]}},
+      {"key": "linked_ods", "labels": {"en": ["Linked open ODs"], "fr": ["OD"]}, "kind": "links", "targets": ["OD"]}
+    ],
+    "log": [
+      {"key": "date", "labels": {"en": ["Date"], "fr": ["Date"]}},
+      {"key": "phase", "labels": {"en": ["Phase"], "fr": ["Phase"]}},
+      {"key": "event", "labels": {"en": ["Event"], "fr": ["Événement"]}}
+    ],
+    "uc_inventory": [
+      {"key": "id", "labels": {"en": ["Id"], "fr": ["Id"]}},
+      {"key": "title", "labels": {"en": ["Title"], "fr": ["Titre"]}}
+    ],
+    "load_profile": [
+      {"key": "quantity", "labels": {"en": ["Quantity"], "fr": ["Grandeur"]}},
+      {"key": "today", "labels": {"en": ["Today"], "fr": ["Aujourd'hui"]}},
+      {"key": "in_1_year", "labels": {"en": ["In 1 year"], "fr": ["À 1 an"]}},
+      {"key": "in_3_years", "labels": {"en": ["In 3 years"], "fr": ["À 3 ans"]}},
+      {"key": "source", "labels": {"en": ["Source"], "fr": ["Source"]}}
+    ],
+    "quality_coverage": [
+      {"key": "characteristic", "labels": {"en": ["Characteristic"], "fr": ["Caractéristique"]}},
+      {"key": "scenarios", "labels": {"en": ["Scenarios"], "fr": ["Scénarios"]}, "kind": "links", "targets": ["QS"]},
+      {"key": "not_applicable", "labels": {"en": ["Or \"not applicable\""], "fr": ["Ou « sans objet »"]}}
+    ],
+    "utility_tree": [
+      {"key": "scenario", "labels": {"en": ["Scenario"], "fr": ["Scénario"]}, "kind": "links", "targets": ["QS"]},
+      {"key": "business_importance", "labels": {"en": ["Business importance"], "fr": ["Importance métier"]}},
+      {"key": "technical_difficulty", "labels": {"en": ["Technical difficulty"], "fr": ["Difficulté technique"]}},
+      {"key": "significant", "labels": {"en": ["Architecturally significant"], "fr": ["Significatif pour l'architecture"]}}
+    ]
+  },
+  "matrix": {
+    "begin": "<!-- spec-contract:matrix:begin {version} -->",
+    "end": "<!-- spec-contract:matrix:end -->",
+    "labels": {
+      "en": {
+        "notice": "Generated by `scripts/check_design.py --write-matrix` from the links written in the elements. Do not edit by hand.",
+        "use_cases": "Use cases",
+        "rules": "Business rules and interaction requirements",
+        "quality": "Quality scenarios",
+        "orphans": "Orphans",
+        "uc": "Use case (UC)", "status": "Status", "priority": "Priority",
+        "bo": "Objectives (BO)", "br": "Rules (BR)", "ac": "Criteria (AC)", "ir": "Interaction (IR)",
+        "element": "Element", "uc_short": "Use cases (UC)", "examples": "Examples",
+        "qs": "Scenario (QS)", "origin": "Origin", "adr": "Decisions (ADR)",
+        "missing": "Missing link", "none": "None"
+      },
+      "fr": {
+        "notice": "Généré par `scripts/check_design.py --write-matrix` à partir des liens écrits dans les éléments. Ne pas modifier à la main.",
+        "use_cases": "Cas d'utilisation",
+        "rules": "Règles métier et exigences d'interaction",
+        "quality": "Scénarios qualité",
+        "orphans": "Orphelins",
+        "uc": "Cas d'utilisation (UC)", "status": "Statut", "priority": "Priorité",
+        "bo": "Objectifs (BO)", "br": "Règles (BR)", "ac": "Critères (AC)", "ir": "Interaction (IR)",
+        "element": "Élément", "uc_short": "Cas d'utilisation (UC)", "examples": "Exemples",
+        "qs": "Scénario (QS)", "origin": "Origine", "adr": "Décisions (ADR)",
+        "missing": "Lien manquant", "none": "Aucun"
+      }
+    }
+  },
+  "rules": [
+    {"code": "file-missing", "gate": null, "star": true, "source": "principles § 11", "summary": "STATE.md, traceability.md or the deliverable of an approved gate is missing."},
+    {"code": "table-malformed", "gate": null, "star": true, "source": "spec contract § 4", "summary": "A register table is missing, or its header or the cell count of a row does not match the contract."},
+    {"code": "id-malformed", "gate": null, "star": true, "source": "principles § 8.2", "summary": "An identifier breaks the grammar: leading zero, ADR not on four digits, unknown prefix in a link."},
+    {"code": "id-duplicate", "gate": null, "star": true, "source": "principles § 8.2", "summary": "An identifier is defined twice."},
+    {"code": "status-invalid", "gate": null, "star": true, "source": "principles § 9", "summary": "A status is missing or outside the closed vocabulary of its cycle."},
+    {"code": "field-missing", "gate": null, "star": true, "source": "spec contract § 3", "summary": "A field of the element's type is absent from its block."},
+    {"code": "field-unknown", "gate": null, "star": true, "source": "spec contract § 3", "summary": "A block carries a field label that its type does not have, or carries a field twice."},
+    {"code": "link-dangling", "gate": null, "star": true, "source": "principles § 12", "summary": "An identifier is cited but defined nowhere."},
+    {"code": "link-wrong-type", "gate": null, "star": true, "source": "spec contract § 5", "summary": "A link field cites a prefix it does not accept."},
+    {"code": "link-range", "gate": null, "star": true, "source": "spec contract § 5", "summary": "A link field abbreviates a list as a range (\"OD-1 to OD-4\")."},
+    {"code": "example-malformed", "gate": null, "star": true, "source": "principles § 8.2", "summary": "An example breaks the grammar \"X-n.Ek (kind) — text\", is attached to another element, or is numbered twice."},
+    {"code": "gherkin-invalid", "gate": null, "star": true, "source": "spec contract § 6", "summary": "An acceptance criterion does not hold exactly one valid English scenario tagged with its identifier."},
+    {"code": "approved-without-gate", "gate": null, "star": true, "source": "principles § 13", "summary": "An element or a deliverable is approved although its gate is not recorded as approved."},
+    {"code": "gate-record-invalid", "gate": null, "star": true, "source": "principles § 13", "summary": "A gate row has an unknown decision, an approval without a date, or a malformed waiver."},
+    {"code": "adr-invalid", "gate": null, "star": true, "source": "principles § 9", "summary": "An ADR file name, header or supersession is inconsistent, or an accepted ADR has no decision-maker or date."},
+    {"code": "uc-inventory-mismatch", "gate": null, "star": true, "source": "spec contract § 3", "summary": "The use case inventory does not list exactly the use cases defined, with their titles."},
+    {"code": "source-undeclared", "gate": null, "star": true, "source": "principles § 16.1", "summary": "A source declared in design.config.yaml is missing from the source register of STATE.md."},
+    {"code": "matrix-stale", "gate": null, "star": true, "source": "principles § 12", "summary": "The generated part of traceability.md is missing or out of date."},
+    {"code": "threshold-has-od", "gate": "element", "star": true, "source": "principles § 7.2", "summary": "A [threshold to be set] is not attached to an open OD in its element or row."},
+    {"code": "field-empty", "gate": "element", "star": false, "source": "G1, G2, G3 checklists", "summary": "A required field or column of an element that is neither abandoned, superseded, lapsed nor Won't is empty."},
+    {"code": "bo-measurable", "gate": "G1", "star": true, "source": "G1 checklist", "summary": "An active BO lacks its indicator, target or deadline."},
+    {"code": "out-of-scope-listed", "gate": "G1", "star": true, "source": "G1 checklist", "summary": "The out-of-scope list has fewer than three items."},
+    {"code": "profile-chosen", "gate": "G1", "star": true, "source": "G1 checklist", "summary": "STATE.md does not name a chosen profile."},
+    {"code": "uc-has-bo", "gate": "G2", "star": true, "source": "principles § 12.1; G2 checklist", "summary": "An active UC cites no active BO."},
+    {"code": "uc-has-ac", "gate": "G2", "star": true, "source": "principles § 12.2; G2 checklist", "summary": "A use case that is built has no acceptance criterion (Must use cases only in a light profile)."},
+    {"code": "ac-cites-uc", "gate": "G2", "star": true, "source": "principles § 12; G2 checklist", "summary": "An active AC verifies no use case."},
+    {"code": "ir-has-uc", "gate": "G2", "star": true, "source": "principles § 7.4; G2 checklist", "summary": "An active IR cites no use case."},
+    {"code": "br-must-complete", "gate": "G2", "star": true, "source": "principles § 12.2; G2 checklist", "summary": "A Must BR lacks a field, a nominal example or a boundary or failure example."},
+    {"code": "load-profile", "gate": "G3", "star": true, "source": "G3 checklist", "summary": "A cell of the load profile is empty."},
+    {"code": "qs-measure", "gate": "G3", "star": true, "source": "G3 checklist", "summary": "An active QS has no response measure."},
+    {"code": "qs-significance", "gate": "G3", "star": true, "source": "G3 checklist", "summary": "An active QS has no row in the utility tree saying whether it is architecturally significant."},
+    {"code": "quality-characteristics", "gate": "G3", "star": false, "source": "G3 checklist", "summary": "One of the nine quality characteristics has neither a scenario nor a rationale."},
+    {"code": "adr-cites-requirement", "gate": "G6", "star": true, "source": "principles § 12.3", "summary": "An active ADR cites no requirement that motivates it."}
+  ]
+}

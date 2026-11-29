@@ -53,7 +53,7 @@ The design stays true all the more easily when part of it is **verified by the m
 |---|---|
 | Dependency rules, module boundaries | Blocking `FF-n` in the pipeline |
 | Interface contracts | Contract tests, compatibility comparison |
-| `BR-n` and `AC-n` | Tests that cite the identifiers; traceability matrix generated from the test tags |
+| `BR-n` and `AC-n` | Tests that cite the identifiers; the coverage of the identifiers is computed from the test names and tags; the matrix of `traceability.md` is generated from the links of the elements |
 | Performance `QS-n` | Periodic load tests, `SLO-n` in production |
 | Diagrams | Generated from the code or the model when possible; otherwise, reviewed at each increment |
 

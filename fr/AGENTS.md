@@ -23,6 +23,8 @@ La configuration est lue dans l'ordre suivant ; pour chaque réglage, la premiè
 2. le fichier `PROJECT_DIR/design.config.yaml` (gabarit : [`templates/design.config.yaml`](templates/design.config.yaml)) ;
 3. les valeurs par défaut : `DESIGN_DIR = PROJECT_DIR/design/`, livrables en anglais, aucune source.
 
+`design.config.yaml` déclare aussi `spec_format`, la version du [contrat de spec](docs/spec-contract.md) que suivent les livrables (`1`). Le contrat fixe le squelette des livrables pour qu'un outil puisse les lire et les vérifier ; écris `spec_format: 1` dans toute nouvelle configuration.
+
 Si le décideur donne ses indications dans le message et qu'elles diffèrent des valeurs par défaut, crée ou mets à jour `design.config.yaml` pour qu'une session ultérieure les retrouve. Les règles de lecture et de citation des sources sont au [§ 16 des principes](docs/00-principles.md#16-reprise-dun-existant).
 
 **Langue.** La clé `language` de `design.config.yaml` donne la langue des livrables : `en`, par défaut, ou `fr`. Avec `fr`, rédige les livrables en français à partir des gabarits de `fr/templates/`, qui portent les mêmes noms de fichiers que `templates/`, et prends la forme française de chaque terme que le guide donne en anglais dans ces gabarits et dans `fr/docs/glossary.md` : formes développées des acronymes, marqueurs, statuts, temps de la boucle et modes (`[threshold to be set]` s'écrit `[seuil à fixer]`, le mode *Workshop* *Atelier*). Hormis ces deux sources de vocabulaire, le guide se lit toujours dans sa version anglaise : `fr/` en est une traduction pour les lecteurs humains. Les noms destinés au code, les identifiants et les critères d'acceptation (Gherkin) restent en anglais ([règle d'or 13](docs/00-principles.md#6-règles-dor-de-lagent)).
@@ -78,7 +80,7 @@ Les règles complètes sont dans [`docs/00-principles.md`](docs/00-principles.md
 | 13 Évolution | `docs/13-evolution.md` | Spécialiste de la phase touchée | — | Livrables révisés | — |
 | Toutes les gates | — | `prompts/critical-reviewer.md` | — | Rapport de revue dans le journal | — |
 
-Chemins relatifs à `GUIDE_DIR` ; avec `language: fr`, les gabarits se lisent dans `fr/templates/`, sous les mêmes noms. Glossaire des acronymes du guide : `docs/glossary.md`.
+Chemins relatifs à `GUIDE_DIR` ; avec `language: fr`, les gabarits se lisent dans `fr/templates/`, sous les mêmes noms. Glossaire des acronymes du guide : `docs/glossary.md`. Chaque livrable suit le contrat de spec (`docs/spec-contract.md`), que vérifie le validateur `scripts/check_design.py`.
 
 ## 4. Démarrage d'une session
 
@@ -107,6 +109,7 @@ Applique les sept temps de [`docs/00-principles.md` § 5](docs/00-principles.md#
 ```markdown
 ## Synthèse de gate G<n> — <phase>
 - Livrables : <fichiers et statut>
+- Validateur (`--gate G<n>`) : <bloquants : n> ; <dérogés : n>
 - Liste de contrôle : <x>/<y> items ; écarts : <liste ou « aucun »>
 - Objections du relecteur : <bloquantes non résolues : n> ; <autres : n>
 - OD ouvertes rattachées : <liste avec échéance>
@@ -115,6 +118,14 @@ Pour valider, écrivez : « je valide G<n> » (avec d'éventuelles dérogations)
 ```
 
 Enregistre la décision dans `STATE.md`, puis passe à la phase suivante du profil.
+
+**Validateur.** Au temps *Consigner*, régénère la matrice de traçabilité et vérifie la conception :
+
+```bash
+python3 <GUIDE_DIR>/scripts/check_design.py --project <PROJECT_DIR> --write-matrix
+```
+
+Avant de présenter une synthèse de gate, lance-le avec `--gate G<n>` : un constat bloquant est un écart de la liste de contrôle, à corriger ou à proposer en dérogation. Le validateur vérifie la forme, les liens et l'exécutabilité ; le sens reste au relecteur critique et au décideur.
 
 ## 6. Format des messages au décideur
 
@@ -169,4 +180,5 @@ Quand la demande porte sur le guide lui-même :
 2. Structure : `docs/` (méthode, normatif), `prompts/` (rôles des agents), `templates/` (gabarits des livrables). Ne pas dupliquer une règle : la placer dans `docs/00-principles.md` et y renvoyer.
 3. Toute nouvelle règle, nouveau préfixe d'identifiant ou nouvel acronyme se répercute dans `docs/00-principles.md` (§ 8 pour les préfixes), `docs/glossary.md` et, si besoin, ce fichier.
 4. À la première occurrence d'un acronyme dans chaque fichier, donner sa forme développée entre parenthèses ; tout acronyme doit figurer dans le glossaire de sa langue (`docs/glossary.md`, `fr/docs/glossary.md`).
-5. Après modification, exécuter `python3 scripts/check_acronyms.py`, `python3 scripts/check_links.py` et `python3 scripts/check_translation.py` : tous trois doivent se terminer sans violation.
+5. Après modification, exécuter `python3 scripts/check_acronyms.py`, `python3 scripts/check_links.py`, `python3 scripts/check_translation.py` et `python3 -m unittest discover -s scripts/tests` : tous quatre doivent se terminer sans violation.
+6. Un changement du squelette d'un livrable (un gabarit, un libellé de champ, une colonne, un statut, une règle d'une liste de contrôle marquée *machine*) est un changement du contrat de spec : le reporter dans `docs/spec-contract.json`, dans le validateur et dans ses tests, et le versionner selon le [§ 2 du contrat de spec](docs/spec-contract.md#2-version).

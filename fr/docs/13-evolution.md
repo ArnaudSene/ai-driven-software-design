@@ -53,7 +53,7 @@ La conception reste vraie d'autant plus facilement qu'une partie est **vérifié
 |---|---|
 | Règles de dépendance, frontières de modules | `FF-n` bloquantes dans la chaîne |
 | Contrats d'interface | Tests de contrat, comparaison de compatibilité |
-| `BR-n` et `AC-n` | Tests qui citent les identifiants ; matrice de traçabilité générée à partir des étiquettes de test |
+| `BR-n` et `AC-n` | Tests qui citent les identifiants ; la couverture des identifiants se calcule à partir des noms et des étiquettes de test ; la matrice de `traceability.md` est générée à partir des liens des éléments |
 | `QS-n` de performance | Tests de charge périodiques, `SLO-n` en production |
 | Diagrammes | Générés à partir du code ou du modèle quand c'est possible ; sinon, revue à chaque incrément |
 

@@ -3,7 +3,11 @@
 <!-- Fichier tenu par l'agent orchestrateur. C'est la mémoire du processus :
      un agent qui reprend le projet sans historique de conversation doit pouvoir
      continuer en lisant ce seul fichier. Mettre à jour à chaque temps « Consigner »
-     et en fin de session. -->
+     et en fin de session.
+     Un outil lit le tableau Situation, le tableau des gates et les quatre registres
+     (contrat de spec, docs/spec-contract.md du guide) : garder leurs en-têtes, écrire la
+     valeur fermée en tête de cellule et la prose libre après, et donner les identifiants
+     un par un, jamais en plage. -->
 
 ## 1. Situation
 
@@ -24,9 +28,13 @@
 
 | Id | Titre | Emplacement | Version lue (numéro, date ou commit) | Phases alimentées | Statut (à transposer, transposée, archivée) |
 |---|---|---|---|---|---|
-| SRC-n (exemple) | | | | | |
+| SRC-n (exemple) | | | | | À transposer |
 
 ## 3. Gates
+
+<!-- Décision : « Validée », puis de la prose libre ; vide tant que la gate n'est pas franchie.
+     Dérogations : « Aucune », ou des entrées « <identifiant>[ <règle>] : <raison> » séparées par « ; ».
+     OD (décisions ouvertes) rattachées : les identifiants, un par un. -->
 
 | Gate | Date | Décision | Dérogations | OD (décisions ouvertes) rattachées, non tranchées |
 |---|---|---|---|---|

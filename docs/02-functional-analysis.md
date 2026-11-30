@@ -44,8 +44,10 @@ Format inspired by Alistair Cockburn, at the "user goal" level (a task that an a
 | Minimal guarantees | What remains true even in case of failure (nothing is half-saved, for example) |
 | Main success scenario | Numbered steps, alternating between the actor and the system |
 | Extensions | Variants and errors, numbered after the step they branch from (`3a`, `3b`) |
-| Rules applied | `BR-n` |
 | Priority | *Must*, *Should*, *Could* or *Won't* |
+| Status | *Proposed*, *Approved*, *Abandoned* or *Superseded by* `UC-n` |
+
+A use case does not list its rules or its criteria: each rule and each criterion cites the use cases it concerns, and the traceability matrix computes the reverse ([principles § 12](00-principles.md#12-traceability)). The [spec contract](spec-contract.md#41-block) gives the form of the fields.
 
 User stories ("As a…, I want…, so that…") can complement the use cases when the work is split up in phase 12. They do not replace them: a story describes neither the errors nor the guarantees.
 
@@ -58,6 +60,7 @@ Full example:
 ```markdown
 ### BR-7 — Late cancellation not refunded
 
+- **Status**: Proposed
 - **Rule**: If a customer cancels a booking less than [threshold to be set: 24 h?] before the start
   of the slot, then the system must issue neither a refund nor a credit note.
 - **Fit criterion**: for any cancellation whose timestamp is strictly later than
@@ -95,16 +98,26 @@ The AI simulates the workshop: for each `UC-n`, it **proposes** rules and concre
 
 ### 2.5 Acceptance criteria (`AC-n`)
 
-Written in the *Given / When / Then* format (Gherkin) so that they can be carried directly into automated tests in phase 11. Following golden rule 13, they are written in English whatever the language of the deliverables, so that a BDD (Behavior-Driven Development) tool can run them as they are:
+Written in the *Given / When / Then* format (Gherkin) so that they can be carried directly into automated tests in phase 11. Following golden rule 13, they are written in English whatever the language of the deliverables, so that a BDD (Behavior-Driven Development) tool can run them as they are. Each criterion is a block whose field Verifies cites the use cases and rules it verifies, followed by one scenario tagged with its identifier ([spec contract § 6](spec-contract.md#6-acceptance-criteria)):
+
+````markdown
+### AC-11 — Credit note for an early cancellation
+
+- **Status**: Proposed
+- **Verifies**: UC-3, BR-7
 
 ```gherkin
-# AC-11 — verifies UC-3, BR-7
-Given a booking confirmed for March 10 at 14:00
-  And it is March 7 at 10:00
-When the customer cancels the booking
-Then a credit note of €45.00 is issued
-  And the slot on March 10 at 14:00 is available again
+@AC-11
+Scenario: An early cancellation gives a full credit note
+  Given a booking confirmed for March 10 at 14:00
+    And it is March 7 at 10:00
+  When the customer cancels the booking
+  Then a credit note of €45.00 is issued
+    And the slot on March 10 at 14:00 is available again
 ```
+````
+
+The project copies the scenario, word for word, into its own scenario files, which its BDD tool runs.
 
 ### 2.6 Functional supplements
 
@@ -129,6 +142,7 @@ Example:
 ```markdown
 ### IR-4 — Interrupt a long calculation
 
+- **Status**: Proposed
 - **Requirement**: While a calculation is running, the user must be able to interrupt it.
 - **Fit criterion**: after the interruption request, the user sees the calculation stopped in less than [threshold to be set] seconds.
 - **Examples**:
@@ -197,19 +211,24 @@ Seeing the progress of the calculation is another requirement (`IR-5`): an `IR-n
 
 ## 6. Gate G2 checklist
 
-- [ ] ★ Every `UC-n` traces back to a `BO-n`.
-- [ ] ★ Every *Must* `BR-n` carries the six fields, including at least one nominal example and one boundary or failure example.
-- [ ] ★ No business value has been invented: every threshold is confirmed or marked [threshold to be set] with an OD.
-- [ ] ★ Every *Must* `UC-n` has at least one `AC-n`.
-- [ ] ★ Every `IR-n` cites the `UC-n` it serves, and every *Must* `UC-n` whose actor is human has at least one `IR-n`.
-- [ ] Every `UC-n` has error extensions and minimal guarantees.
-- [ ] Every `BR-n` has a rationale and a source.
-- [ ] Concurrent access and cancellation during processing have been examined for every *Must* `UC-n`.
-- [ ] Business objects that have states have a state diagram.
-- [ ] The role × action matrix is filled in.
-- [ ] No business term is used without appearing in the glossary.
-- [ ] No requirement mentions a technology (database, framework, protocol).
-- [ ] No `IR-n` describes an appearance (color, position, component).
+The items marked ★ are enough in a light profile. Each item says how it is checked. *Machine* names the rule of the [spec contract](spec-contract.md#10-rules) that the validator applies (`python3 scripts/check_design.py --project <PROJECT_DIR> --gate G2`). *Judgment* is for the decision-maker and the critical reviewer. An item marked both is checked for its form by the machine and for its meaning by judgment.
+
+- [ ] ★ Every `UC-n` traces back to a `BO-n`. — *machine:* `uc-has-bo`
+- [ ] ★ Every *Must* `BR-n` carries the six fields of [§ 7.1 of the principles](00-principles.md#71-structure-of-a-rule) and its use cases, including at least one nominal example and one boundary or failure example. — *machine:* `br-must-complete`
+- [ ] ★ No business value has been invented: every threshold is confirmed or marked [threshold to be set] with an OD. — *machine:* `threshold-has-od`; *judgment:* that no value was invented
+- [ ] ★ Every *Must* `UC-n` has at least one `AC-n`. — *machine:* `uc-has-ac`
+- [ ] Every `UC-n` that is built, that is whose priority is not *Won't*, has at least one `AC-n`. — *machine:* `uc-has-ac`
+- [ ] ★ Every `AC-n` is a single English Gherkin scenario tagged with its identifier, and verifies a `UC-n`. — *machine:* `gherkin-invalid`, `ac-cites-uc`; *judgment:* that the scenario tests what it verifies
+- [ ] ★ Every `IR-n` cites the `UC-n` it serves. — *machine:* `ir-has-uc`
+- [ ] ★ Every *Must* `UC-n` whose actor is human has at least one `IR-n`. — *judgment*
+- [ ] Every `UC-n` has error extensions and minimal guarantees. — *machine:* `field-empty`; *judgment:* that the errors are covered
+- [ ] Every `BR-n` has a rationale and a source. — *machine:* `field-empty`
+- [ ] Concurrent access and cancellation during processing have been examined for every *Must* `UC-n`. — *judgment*
+- [ ] Business objects that have states have a state diagram. — *judgment*
+- [ ] The role × action matrix is filled in. — *judgment*
+- [ ] No business term is used without appearing in the glossary. — *judgment*
+- [ ] No requirement mentions a technology (database, framework, protocol). — *judgment*
+- [ ] No `IR-n` describes an appearance (color, position, component). — *judgment*
 
 ## 7. Anti-patterns
 

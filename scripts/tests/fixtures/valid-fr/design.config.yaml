@@ -1,0 +1,8 @@
+# Fixture of the spec contract validator: a valid design, in French.
+output_dir: design
+language: fr
+spec_format: 1
+sources:
+  - id: SRC-1
+    title: Règlement du club, édition 2026
+    path: reglement-club.md

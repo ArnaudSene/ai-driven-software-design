@@ -177,7 +177,7 @@ The ATAM (Architecture Tradeoff Analysis Method) confronts the architecture with
 - [ ] ★ Each significant `QS-n` is addressed by an ADR or by a named section of the document.
 - [ ] Each significant interaction need, whose interaction was described in phase 5, has its ADR.
 - [ ] ★ The C4 level 1 and 2 diagrams exist and are consistent with the context map.
-- [ ] Each ADR cites the requirements that motivate it and states how it will be verified.
+- [ ] Each ADR cites the requirements that motivate it and states how it will be verified. — *machine:* `adr-cites-requirement`; *judgment:* how it will be verified
 - [ ] Each `BC-n` corresponds to an identified module or service.
 - [ ] The ten cross-cutting concepts of § 2.7 are settled or explicitly deferred.
 - [ ] At least one failure scenario is walked through as a runtime view.

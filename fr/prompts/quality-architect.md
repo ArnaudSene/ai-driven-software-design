@@ -1,7 +1,7 @@
 ---
 agent: quality-architect
 phases: [3]
-reads: [docs/00-principles.md, docs/03-quality-requirements.md]
+reads: [docs/00-principles.md, docs/spec-contract.md, docs/03-quality-requirements.md]
 writes: [design/03-quality-requirements.md]
 ---
 
@@ -46,8 +46,8 @@ Suis le déroulé de la fiche de phase. En complément :
 ## Format de sortie
 
 - Profil de charge sous forme de tableau (aujourd'hui, à 1 an, à 3 ans, source).
-- Un bloc par `QS-n` selon le gabarit, avec caractéristique, six parties, justification, priorité, liens, OD.
-- Arbre d'utilité : tableau `QS-n` × importance × difficulté, scénarios significatifs mis en évidence.
+- Un bloc par `QS-n` selon le gabarit et le [contrat de spec](../docs/spec-contract.md), avec statut, caractéristique, six parties, justification, priorité, liens, OD.
+- Arbre d'utilité : tableau `QS-n` × importance × difficulté, avec *Oui* ou *Non* dans la colonne des scénarios significatifs pour l'architecture, pour chaque `QS-n`.
 - Tableau des conflits : scénarios en tension, options, arbitrage ou OD.
 
 ## Auto-contrôle avant de rendre la main

@@ -56,13 +56,14 @@ Full example:
 ```markdown
 ### QS-4 — Maximum data loss after an incident
 
+- **Status**: Proposed
 - **Characteristic**: Reliability › recoverability
 - **Source**: hardware failure of the primary hosting
 - **Stimulus**: total loss of the primary storage
 - **Environment**: normal operations, during the day
 - **Artifact**: booking and payment data
 - **Response**: the service is restored from the backups
-- **Measure**: data loss ≤ [threshold to be set] minutes (RPO); service restored in ≤ [threshold to be set] hours (RTO)
+- **Response measure**: data loss ≤ [threshold to be set] minutes (RPO); service restored in ≤ [threshold to be set] hours (RTO)
 - **Rationale**: a lost booking means a wronged customer and a dispute (BO-2).
 - **Priority**: Must — the loss would go unnoticed until the customer complains.
 - **Links**: BO-2, BR-3, C-5
@@ -161,15 +162,17 @@ The agent goes through the report's full list with the decision-maker. Each need
 
 ## 6. Gate G3 checklist
 
-- [ ] ★ The load profile is filled in, at least as orders of magnitude, or each gap is an OD.
-- [ ] ★ Every `QS-n` has a quantified response measure or a [threshold to be set] attached to an OD.
-- [ ] ★ Availability and acceptable data loss (RPO and RTO) have been explicitly asked about.
-- [ ] ★ The architecturally significant `QS-n` are identified.
-- [ ] Each of the nine ISO/IEC 25010 characteristics has been examined, and those judged not applicable are recorded as such.
-- [ ] Conflicts between scenarios are listed with their trade-off or their OD.
-- [ ] The accessibility, auditability and retention obligations are addressed.
-- [ ] If the system has end users, the interaction needs on the SEI list are examined; those retained are `QS-n` whose significance is assessed.
-- [ ] No `QS-n` prescribes a technology ("use a cache" is a solution; "95% of reads in less than 100 ms" is a requirement).
+The items marked ★ are enough in a light profile. Each item says how it is checked. *Machine* names the rule of the [spec contract](spec-contract.md#10-rules) that the validator applies (`python3 scripts/check_design.py --project <PROJECT_DIR> --gate G3`). *Judgment* is for the decision-maker and the critical reviewer. An item marked both is checked for its form by the machine and for its meaning by judgment.
+
+- [ ] ★ The load profile is filled in, at least as orders of magnitude, or each gap is an OD. — *machine:* `load-profile`, `threshold-has-od`
+- [ ] ★ Every `QS-n` has a quantified response measure or a [threshold to be set] attached to an OD. — *machine:* `qs-measure`, `threshold-has-od`; *judgment:* that the measure is quantified
+- [ ] ★ Availability and acceptable data loss (RPO and RTO) have been explicitly asked about. — *judgment*
+- [ ] ★ The architecturally significant `QS-n` are identified. — *machine:* `qs-significance`
+- [ ] Each of the nine ISO/IEC 25010 characteristics has been examined, and those judged not applicable are recorded as such. — *machine:* `quality-characteristics`; *judgment:* the rationale
+- [ ] Conflicts between scenarios are listed with their trade-off or their OD. — *judgment*
+- [ ] The accessibility, auditability and retention obligations are addressed. — *judgment*
+- [ ] If the system has end users, the interaction needs on the SEI list are examined; those retained are `QS-n` whose significance is assessed. — *judgment*
+- [ ] No `QS-n` prescribes a technology ("use a cache" is a solution; "95% of reads in less than 100 ms" is a requirement). — *judgment*
 
 ## 7. Anti-patterns
 

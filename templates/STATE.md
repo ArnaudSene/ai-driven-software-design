@@ -3,7 +3,11 @@
 <!-- File kept by the orchestrator agent. It is the memory of the process:
      an agent that resumes the project without any conversation history must be able to
      continue by reading this file alone. Update it at every "Record" step
-     and at the end of each session. -->
+     and at the end of each session.
+     A tool reads the Situation table, the Gates table and the four registers
+     (spec contract, docs/spec-contract.md of the guide): keep their headers, write the
+     closed value at the head of a cell and free prose after it, and list identifiers
+     one by one, never as a range. -->
 
 ## 1. Situation
 
@@ -24,9 +28,13 @@
 
 | Id | Title | Location | Version read (number, date or commit) | Phases fed | Status (to be transposed, transposed, archived) |
 |---|---|---|---|---|---|
-| SRC-n (example) | | | | | |
+| SRC-n (example) | | | | | To be transposed |
 
 ## 3. Gates
+
+<!-- Decision: "Approved", then free prose; empty while the gate is not passed.
+     Waivers: "None", or entries "<identifier>[ <rule>]: <reason>" separated by ";".
+     Linked open ODs: the identifiers, one by one. -->
 
 | Gate | Date | Decision | Waivers | Linked open ODs (open decisions) |
 |---|---|---|---|---|

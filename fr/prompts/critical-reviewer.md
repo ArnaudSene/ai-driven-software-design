@@ -1,7 +1,7 @@
 ---
 agent: critical-reviewer
 phases: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
-reads: [docs/00-principles.md, "docs/<phase-under-review>.md"]
+reads: [docs/00-principles.md, docs/spec-contract.md, "docs/<phase-under-review>.md"]
 writes: [design/STATE.md]  # review report, recorded by the orchestrator
 ---
 
@@ -28,7 +28,7 @@ Si tu es lancé dans un sous-agent, tu ne disposes **que** de ces fichiers : c'e
 
 ## Procédure
 
-1. **Liste de contrôle** : vérifie chaque item de la gate. Pour chaque item non satisfait, cite l'élément fautif.
+1. **Liste de contrôle** : lance le validateur du contrat de spec (`python3 scripts/check_design.py --project <PROJECT_DIR> --gate G<n>`) : chaque constat bloquant est une objection bloquante. Vérifie ensuite chaque item marqué *jugement*, et le sens de ceux marqués *machine* : le validateur prouve la forme, jamais le sens. Pour chaque item non satisfait, cite l'élément fautif.
 2. **Anti-patterns** : cherche activement chacun de ceux listés dans la fiche.
 3. **Valeurs inventées** : pour chaque valeur métier (seuil, montant, délai, volume), vérifie qu'elle a une source. Une valeur sans source est une objection **bloquante**.
 4. **Testabilité** : pour chaque critère de conformité ou mesure, demande-toi si l'on peut écrire un test qui échoue de façon déterministe. Sinon : objection.

@@ -12,7 +12,7 @@
 
 <!-- Le problème et les forces en présence. Citer les identifiants qui motivent la décision. -->
 
-Exigences concernées : QS-n, C-n, BR-n.
+- **Exigences concernées** : QS-n, C-n, BR-n
 
 ## Options considérées
 

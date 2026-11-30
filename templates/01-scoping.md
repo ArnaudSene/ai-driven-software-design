@@ -2,7 +2,12 @@
 
 | Status | Version | Date | Gate |
 |---|---|---|---|
-| Draft / Proposed / Approved / Revised | 0.1 | <YYYY-MM-DD> | G1: — |
+| Draft | 0.1 | <YYYY-MM-DD> | G1: — |
+
+<!-- Status of the deliverable: Draft, Proposed, Approved or Revised.
+     Each register below is read by a tool (spec contract): keep the anchor `(PREFIX-n)` in its
+     heading and its columns; give every row a status (Proposed, Approved, Abandoned,
+     Superseded by X-n). -->
 
 ## 1. Vision
 
@@ -10,11 +15,11 @@
 
 **Current problem**: <who suffers it, how it is worked around today, what inaction costs>
 
-## 2. Stakeholders
+## 2. Stakeholders (`SH-n`)
 
-| Id | Stakeholder | Layer (product, system, organization, environment) | Interest | Influence | Representative |
-|---|---|---|---|---|---|
-| SH-1 | | | | High / Medium / Low | |
+| Id | Stakeholder | Layer (product, system, organization, environment) | Interest | Influence | Representative | Status |
+|---|---|---|---|---|---|---|
+| SH-1 | | | | High / Medium / Low | | Proposed |
 
 ### Context of use (sketch)
 
@@ -25,11 +30,11 @@
 |---|---|---|---|---|
 | SH-n | | | | |
 
-## 3. Business objectives
+## 3. Business objectives (`BO-n`)
 
-| Id | Objective | Indicator | Starting value | Target | Deadline | Source |
-|---|---|---|---|---|---|---|
-| BO-1 | | | [threshold to be set] | | | |
+| Id | Objective | Indicator | Starting value | Target | Deadline | Source | Status |
+|---|---|---|---|---|---|---|---|
+| BO-1 | | | [threshold to be set] | | | | Proposed |
 
 ## 4. Scope
 
@@ -50,11 +55,11 @@ flowchart LR
     S <--> E1["External system"]
 ```
 
-## 5. Constraints
+## 5. Constraints (`C-n`)
 
-| Id | Constraint | Type (budget, schedule, legal, technical, organization) | Source | Negotiable? |
-|---|---|---|---|---|
-| C-1 | | | | No |
+| Id | Constraint | Type (budget, schedule, legal, technical, organization) | Source | Negotiable? | Status |
+|---|---|---|---|---|---|
+| C-1 | | | | No | Proposed |
 
 ## 6. Existing situation
 

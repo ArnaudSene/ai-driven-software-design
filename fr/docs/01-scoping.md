@@ -152,18 +152,18 @@ L'IA choisit dans cette banque les questions encore sans réponse et les pose pa
 
 ## 6. Liste de contrôle de la gate G1
 
-Les items marqués ★ suffisent en profil allégé.
+Les items marqués ★ suffisent en profil allégé. Chaque item dit comment il se vérifie. *Machine* nomme la règle du [contrat de spec](spec-contract.md#10-règles) qu'applique le validateur (`python3 scripts/check_design.py --project <PROJECT_DIR> --gate G1`). *Jugement* revient au décideur et au relecteur critique. Un item qui porte les deux marques est vérifié dans sa forme par la machine, et dans son sens par le jugement.
 
-- [ ] ★ L'énoncé de vision est rempli et approuvé par le décideur.
-- [ ] ★ Chaque `BO-n` a un indicateur, une cible et une échéance, ou un [seuil à fixer] rattaché à une OD.
-- [ ] ★ Le hors-périmètre est explicite (au moins 3 éléments).
-- [ ] ★ Le profil du projet est choisi et justifié.
-- [ ] Chaque `SH-n` a un rôle, un intérêt, une influence et un représentant (ou « à identifier »).
-- [ ] Le contexte d'usage de chaque groupe d'utilisateurs finaux est esquissé, ou l'absence d'utilisateur final est écrite.
-- [ ] Le diagramme de contexte montre tous les acteurs et systèmes externes cités.
-- [ ] Les contraintes légales ont été explicitement interrogées, même si la réponse est « aucune ».
-- [ ] Chaque `R-n` a une probabilité, un impact et une réponse.
-- [ ] Aucun choix technique ne figure dans le document, hormis sous forme de `C-n`.
+- [ ] ★ L'énoncé de vision est rempli et approuvé par le décideur. — *jugement*
+- [ ] ★ Chaque `BO-n` a un indicateur, une cible et une échéance, ou un [seuil à fixer] rattaché à une OD. — *machine :* `bo-measurable`, `threshold-has-od`
+- [ ] ★ Le hors-périmètre est explicite (au moins 3 éléments). — *machine :* `out-of-scope-listed`
+- [ ] ★ Le profil du projet est choisi et justifié. — *machine :* `profile-chosen` ; *jugement :* la justification
+- [ ] Chaque `SH-n` a un rôle, un intérêt, une influence et un représentant (ou « à identifier »). — *machine :* `field-empty`
+- [ ] Le contexte d'usage de chaque groupe d'utilisateurs finaux est esquissé, ou l'absence d'utilisateur final est écrite. — *jugement*
+- [ ] Le diagramme de contexte montre tous les acteurs et systèmes externes cités. — *jugement*
+- [ ] Les contraintes légales ont été explicitement interrogées, même si la réponse est « aucune ». — *jugement*
+- [ ] Chaque `R-n` a une probabilité, un impact et une réponse. — *machine :* `field-empty`
+- [ ] Aucun choix technique ne figure dans le document, hormis sous forme de `C-n`. — *jugement*
 
 ## 7. Anti-patterns
 

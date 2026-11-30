@@ -58,6 +58,7 @@ Ce n'est pas un cycle en cascade : l'ordre dit dans quel sens circule l'informat
 4. **Une décision structurante = un ADR**, avec au moins deux options comparées.
 5. **L'effort est proportionné** au profil du projet : *Prototype*, *Produit* ou *Critique*.
 6. **La conception vit dans des fichiers**, dans le dépôt du projet : un agent peut reprendre le travail sans l'historique de la conversation.
+7. **Un outil peut vérifier la conception.** Les livrables suivent un [contrat de spec](fr/docs/spec-contract.md) versionné : ce qui peut se vérifier de façon déterministe est vérifié par `scripts/check_design.py` ; la prose reste pour le jugement.
 
 Détails : [`docs/00-principles.md`](fr/docs/00-principles.md).
 
@@ -71,12 +72,16 @@ Détails : [`docs/00-principles.md`](fr/docs/00-principles.md).
 ├── docs/                 # Le guide, en anglais : la version qui fait foi
 │   ├── 00-principles.md  # Normatif : rôles, boucle, règles d'or, identifiants, gates
 │   ├── 01 … 13-*.md      # Une fiche de méthode par phase
+│   ├── spec-contract.md  # Normatif : le squelette des livrables qu'un outil lit
+│   ├── spec-contract.json # Les données du contrat : vocabulaire, éléments, règles
 │   ├── glossary.md       # Acronymes et termes
 │   └── bibliography.md   # Ouvrages et références
 ├── prompts/              # Un prompt par spécialiste + relecteur critique
 ├── templates/            # Gabarits des livrables écrits dans design/
 ├── fr/                   # Traduction française pour les lecteurs humains : même structure, mêmes noms de fichiers
 └── scripts/
+    ├── check_design.py   # Valide un répertoire de conception face au contrat de spec
+    ├── tests/            # Tests et fixtures de check_design.py
     ├── check_acronyms.py # Vérifie le glossaire et l'expansion des acronymes, dans chaque langue
     ├── check_links.py    # Vérifie les liens, les ancres et les chemins du guide, dans chaque langue
     └── check_translation.py # Vérifie que chaque fichier français suit la version anglaise actuelle

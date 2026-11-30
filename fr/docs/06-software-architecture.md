@@ -177,7 +177,7 @@ Les choix de **produits** (quelle base de données, quel cadriciel) ne sont **pa
 - [ ] ★ Chaque `QS-n` significatif est traité par un ADR ou une section nommée du document.
 - [ ] Chaque besoin d'interaction significatif, dont la phase 5 a décrit l'interaction, a son ADR.
 - [ ] ★ Les diagrammes C4 de niveaux 1 et 2 existent et sont cohérents avec la carte des contextes.
-- [ ] Chaque ADR cite les exigences qui le motivent et indique comment il sera vérifié.
+- [ ] Chaque ADR cite les exigences qui le motivent et indique comment il sera vérifié. — *machine :* `adr-cites-requirement` ; *jugement :* comment il sera vérifié
 - [ ] Chaque `BC-n` correspond à un module ou à un service identifié.
 - [ ] Les dix concepts transverses du § 2.7 sont tranchés ou explicitement reportés.
 - [ ] Au moins un scénario de panne est déroulé en vue d'exécution.

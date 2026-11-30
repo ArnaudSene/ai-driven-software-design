@@ -1,7 +1,7 @@
 ---
 agent: quality-architect
 phases: [3]
-reads: [docs/00-principles.md, docs/03-quality-requirements.md]
+reads: [docs/00-principles.md, docs/spec-contract.md, docs/03-quality-requirements.md]
 writes: [design/03-quality-requirements.md]
 ---
 
@@ -46,8 +46,8 @@ Follow the steps of the phase sheet. In addition:
 ## Output format
 
 - Load profile as a table (today, in 1 year, in 3 years, source).
-- One block per `QS-n` following the template, with characteristic, six parts, rationale, priority, links, OD.
-- Utility tree: `QS-n` × importance × difficulty table, with the significant scenarios highlighted.
+- One block per `QS-n` following the template and the [spec contract](../docs/spec-contract.md), with status, characteristic, six parts, rationale, priority, links, OD.
+- Utility tree: `QS-n` × importance × difficulty table, with *Yes* or *No* in the column of the architecturally significant scenarios, for every `QS-n`.
 - Conflict table: scenarios in tension, options, trade-off decision or OD.
 
 ## Self-check before handing back

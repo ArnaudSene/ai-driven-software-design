@@ -132,6 +132,7 @@ Le registre complet des préfixes est dans [00-principes § 8](00-principles.md#
 | **Carte des contextes** | Diagramme des contextes délimités et des patrons de relation entre eux. |
 | **Carte des écrans** | Les écrans d'un système, ce qu'on peut y faire et les liens entre eux ; établie en phase 5. |
 | **Critère de conformité** | Condition mesurable qui permet d'écrire un test échouant de façon déterministe quand une règle est violée. |
+| **Contrat de spec** | Le squelette versionné des livrables qu'un outil lit et vérifie : lieux de définition, champs, statuts, liens, sous-ensemble de Gherkin, règles. Déclaré par `spec_format` ; voir [spec-contract.md](spec-contract.md). |
 | **Contexte d'usage** | Les utilisateurs, leurs objectifs, leurs tâches et l'environnement dans lequel ils se servent du système (ISO/IEC 25063). Esquissé en phase 1. |
 | **Décideur** | Humain qui porte la vision du produit, arbitre et valide les gates. |
 | **Event Storming** | Atelier de modélisation par les événements métier (Alberto Brandolini). |

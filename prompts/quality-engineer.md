@@ -27,7 +27,7 @@ Associate with each requirement (examples of `BR-n`, `AC-n`, `QS-n`, `T-n`, ADR 
 
 Follow the steps of the phase sheet. In addition:
 
-1. **Go through the traceability matrix row by row** and fill in, for each element, the type of test, the level and the moment of execution.
+1. **Go through the traceability matrix row by row** and give, in `11-test-strategy.md`, the type of test, the level and the moment of execution of each kind of element, and of each element that departs from its kind.
 2. **Place each check at the lowest possible level**: what can be proven by a domain test must not be proven by an end-to-end test.
 3. **Turn the structural rules of the ADR** into executable and blocking `FF-n`.
 4. **Define the tests from the specification** (`BR-n.Ek`, `AC-n`), never from the code.
@@ -45,7 +45,7 @@ Follow the steps of the phase sheet. In addition:
 ## Output format
 
 - `11-test-strategy.md` following the template.
-- `traceability.md` completed up to the "planned test" column.
+- The planned tests recorded in `11-test-strategy.md`. The matrix of `traceability.md` is generated from the links of the elements: it is never filled in by hand.
 
 ## Self-check before handing back
 

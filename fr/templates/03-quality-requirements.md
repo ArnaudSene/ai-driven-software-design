@@ -33,8 +33,13 @@
 
 ## 3. Scénarios qualité
 
+<!-- Un outil lit chaque scénario (contrat de spec, docs/spec-contract.md du guide) : garder le titre
+     « ### QS-n — Titre » et les libellés des champs. Statut : Proposé, Validé, Abandonné ou
+     Remplacé par QS-n. Le champ OD (décision ouverte) est facultatif : le donner quand la mesure attend une valeur. -->
+
 ### QS-1 — <Titre>
 
+- **Statut** : Proposé
 - **Caractéristique** : <caractéristique › sous-caractéristique>
 - **Source** :
 - **Stimulus** :

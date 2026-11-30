@@ -12,6 +12,12 @@ Un critère de conformité doit produire un test qui échoue de façon détermin
 
 Priorité : *Must* si le relâchement produit une erreur irrattrapable ou silencieuse ; *Should* s'il produit une erreur coûteuse mais visible ; *Could* pour le confort ; *Won't* pour l'exclu de cette version.
 
+<!-- Un outil lit ce fichier (contrat de spec, docs/spec-contract.md du guide). Chaque élément est un
+     titre « ### X-n — Titre » suivi de ses champs « - **Libellé** : valeur » ; garder les libellés.
+     Chaque élément a un Statut : Proposé, Validé, Abandonné ou Remplacé par X-n.
+     Un lien s'écrit dans l'élément qui dépend de l'autre : une règle cite ses cas d'utilisation,
+     un critère cite ce qu'il vérifie ; les liens inverses sont calculés dans traceability.md. -->
+
 ## 2. Acteurs
 
 | Acteur | Partie prenante | Description |
@@ -20,37 +26,36 @@ Priorité : *Must* si le relâchement produit une erreur irrattrapable ou silenc
 
 ## 3. Inventaire des cas d'utilisation
 
-| Id | Titre | Acteur principal | Objectif métier | Priorité | Contexte (phase 4) |
-|---|---|---|---|---|---|
-| UC-1 | | | BO-n | Must | |
+<!-- Identifiant et titre de chaque cas d'utilisation, dans l'ordre de la section 4. L'outil vérifie que
+     cette liste correspond aux cas d'utilisation définis plus bas. -->
+
+| Id | Titre |
+|---|---|
+| UC-1 | <Titre> |
 
 ## 4. Cas d'utilisation
 
 ### UC-1 — <Titre>
 
-| Rubrique | Contenu |
-|---|---|
-| Acteur principal | |
-| Objectif | |
-| Objectif métier | BO-n |
-| Préconditions | |
-| Garanties en cas de succès | |
-| Garanties minimales | |
-| Règles appliquées | BR-n |
-| Critères d'acceptation | AC-n |
-| Priorité | |
-
-**Scénario nominal**
-1. L'acteur …
-2. Le système …
-
-**Extensions**
-- 2a. Si …, alors le système …
+- **Statut** : Proposé
+- **Acteur principal** :
+- **Objectif** :
+- **Objectifs métier** : BO-n
+- **Préconditions** :
+- **Garanties en cas de succès** :
+- **Garanties minimales** :
+- **Priorité** :
+- **Scénario nominal** :
+  1. L'acteur …
+  2. Le système …
+- **Extensions** :
+  - 2a. Si …, alors le système …
 
 ## 5. Règles métier
 
 ### BR-1 — <Titre court>
 
+- **Statut** : Proposé
 - **Règle** : <énoncé unique, de préférence au format EARS (Easy Approach to Requirements Syntax)>
 - **Critère de conformité** : <condition mesurable>
 - **Exemples** :
@@ -68,6 +73,7 @@ Priorité : *Must* si le relâchement produit une erreur irrattrapable ou silenc
 
 ### IR-1 — <Titre court>
 
+- **Statut** : Proposé
 - **Exigence** : <Tant que / Quand …, l'utilisateur doit pouvoir …>
 - **Critère de conformité** : <condition vérifiable par un test de parcours>
 - **Exemples** :
@@ -80,13 +86,22 @@ Priorité : *Must* si le relâchement produit une erreur irrattrapable ou silenc
 
 ## 7. Critères d'acceptation
 
-<!-- Les critères d'acceptation s'écrivent en Gherkin anglais, quelle que soit la langue des livrables (règle d'or 13), comme ci-dessous. -->
+<!-- Chaque critère contient exactement un scénario, en Gherkin anglais quelle que soit la langue des
+     livrables (règle d'or 13), étiqueté de son propre identifiant. Sous-ensemble : des étiquettes, une
+     ligne Scenario, puis des étapes Given, When, Then, And, But, avec tableaux et textes entre """.
+     Les fichiers de scénarios du projet portent les mêmes étapes, mot pour mot. -->
+
+### AC-1 — <Titre court>
+
+- **Statut** : Proposé
+- **Vérifie** : UC-n, BR-n
 
 ```gherkin
-# AC-1 — verifies UC-1, BR-1
-Given …
-When …
-Then …
+@AC-1
+Scenario: <title>
+  Given …
+  When …
+  Then …
 ```
 
 ## 8. Compléments

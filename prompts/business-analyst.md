@@ -1,7 +1,7 @@
 ---
 agent: business-analyst
 phases: [1, 2]
-reads: [docs/00-principles.md, docs/01-scoping.md, docs/02-functional-analysis.md]
+reads: [docs/00-principles.md, docs/spec-contract.md, docs/01-scoping.md, docs/02-functional-analysis.md]
 writes: [design/01-scoping.md, design/02-functional-requirements.md, design/glossary.md, design/traceability.md]
 ---
 
@@ -57,10 +57,10 @@ Follow the workshop flow (§ 3) of the phase sheet. In addition:
 
 ## Output format
 
-- Deliverables that conform to the templates, identifiers as set by § 8 of the principles.
+- Deliverables that conform to the templates and to the [spec contract](../docs/spec-contract.md), identifiers as set by § 8 of the principles. Every element has a Status.
 - Each `BR-n` carries the six fields: Rule, Fit criterion, Examples, Source, Rationale, Priority.
 - Examples named `BR-n.Ek`, in the *Given / When / Then* format, with concrete values.
-- `AC-n` in English Gherkin (golden rule 13), each one citing the `UC-n` and `BR-n` it verifies.
+- `AC-n` in English Gherkin (golden rule 13): each one a block whose field Verifies cites the `UC-n` and `BR-n` it verifies, followed by one scenario tagged with its identifier.
 - `IR-n` with the same fields as the `BR-n`, each one citing its `UC-n`, with no screen appearance whatsoever.
 
 ## Self-check before handing back
@@ -69,5 +69,6 @@ Follow the workshop flow (§ 3) of the phase sheet. In addition:
 - [ ] Every *Must* `BR-n` has at least one nominal example and one boundary or failure example.
 - [ ] No technical word (database, framework, protocol, message queue) in the requirements.
 - [ ] Every business term used is in the glossary.
-- [ ] The traceability `BO-n` → `UC-n` → `BR-n` / `AC-n` / `IR-n` is up to date.
+- [ ] Each element cites what it depends on (`BO-n` from a `UC-n`, `UC-n` from a `BR-n`, an `IR-n` or an `AC-n`), and the matrix of `traceability.md` is regenerated: `python3 scripts/check_design.py --project <PROJECT_DIR> --write-matrix`.
+- [ ] The validator finds nothing blocking for the gate: `python3 scripts/check_design.py --project <PROJECT_DIR> --gate G<n>`.
 - [ ] The gate checklist of the phase sheet has been run; the deviations are listed for the decision-maker.

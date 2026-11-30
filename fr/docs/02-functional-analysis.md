@@ -44,8 +44,10 @@ Format inspiré d'Alistair Cockburn, au niveau « objectif utilisateur » (une t
 | Garanties minimales | Ce qui reste vrai même en cas d'échec (rien n'est à moitié enregistré, par exemple) |
 | Scénario nominal | Étapes numérotées, alternant l'acteur et le système |
 | Extensions | Variantes et erreurs, numérotées d'après l'étape d'origine (`3a`, `3b`) |
-| Règles appliquées | `BR-n` |
 | Priorité | *Must*, *Should*, *Could* ou *Won't* |
+| Statut | *Proposé*, *Validé*, *Abandonné* ou *Remplacé par* `UC-n` |
+
+Un cas d'utilisation ne donne ni ses règles ni ses critères : chaque règle et chaque critère cite les cas d'utilisation qu'il concerne, et la matrice de traçabilité calcule l'inverse ([principes § 12](00-principles.md#12-traçabilité)). Le [contrat de spec](spec-contract.md#41-bloc) donne la forme des champs.
 
 Les récits utilisateur (« En tant que…, je veux…, afin de… ») peuvent compléter les cas d'utilisation pour le découpage du travail en phase 12. Ils ne les remplacent pas : un récit ne décrit ni les erreurs ni les garanties.
 
@@ -58,6 +60,7 @@ Exemple complet :
 ```markdown
 ### BR-7 — Annulation tardive non remboursée
 
+- **Statut** : Proposé
 - **Règle** : Si un client annule une réservation moins de [seuil à fixer : 24 h ?] avant le début
   du créneau, alors le système ne doit émettre ni remboursement ni avoir.
 - **Critère de conformité** : pour toute annulation dont l'horodatage est strictement postérieur à
@@ -95,16 +98,26 @@ L'IA simule l'atelier : pour chaque `UC-n`, elle **propose** des règles et des 
 
 ### 2.5 Critères d'acceptation (`AC-n`)
 
-Rédigés au format *Given / When / Then* (Gherkin) pour être directement transposables en tests automatisés en phase 11. Selon la règle d'or 13, ils s'écrivent en anglais quelle que soit la langue des livrables, pour qu'un outil de BDD (Behavior-Driven Development, développement piloté par le comportement) puisse les exécuter tels quels :
+Rédigés au format *Given / When / Then* (Gherkin) pour être directement transposables en tests automatisés en phase 11. Selon la règle d'or 13, ils s'écrivent en anglais quelle que soit la langue des livrables, pour qu'un outil de BDD (Behavior-Driven Development, développement piloté par le comportement) puisse les exécuter tels quels. Chaque critère est un bloc dont le champ Vérifie cite les cas d'utilisation et les règles qu'il vérifie, suivi d'un seul scénario étiqueté de son identifiant ([contrat de spec § 6](spec-contract.md#6-critères-dacceptation)) :
+
+````markdown
+### AC-11 — Avoir pour une annulation anticipée
+
+- **Statut** : Proposé
+- **Vérifie** : UC-3, BR-7
 
 ```gherkin
-# AC-11 — verifies UC-3, BR-7
-Given a booking confirmed for March 10 at 14:00
-  And it is March 7 at 10:00
-When the customer cancels the booking
-Then a credit note of €45.00 is issued
-  And the slot on March 10 at 14:00 is available again
+@AC-11
+Scenario: An early cancellation gives a full credit note
+  Given a booking confirmed for March 10 at 14:00
+    And it is March 7 at 10:00
+  When the customer cancels the booking
+  Then a credit note of €45.00 is issued
+    And the slot on March 10 at 14:00 is available again
 ```
+````
+
+Le projet recopie le scénario, mot pour mot, dans ses propres fichiers de scénarios, que son outil de BDD exécute.
 
 ### 2.6 Compléments fonctionnels
 
@@ -129,6 +142,7 @@ Exemple :
 ```markdown
 ### IR-4 — Interrompre un calcul long
 
+- **Statut** : Proposé
 - **Exigence** : Tant qu'un calcul est en cours, l'utilisateur doit pouvoir l'interrompre.
 - **Critère de conformité** : après la demande d'interruption, l'utilisateur voit le calcul arrêté en moins de [seuil à fixer] secondes.
 - **Exemples** :
@@ -197,19 +211,24 @@ Voir la progression du calcul est une autre exigence (`IR-5`) : une `IR-n` n'en 
 
 ## 6. Liste de contrôle de la gate G2
 
-- [ ] ★ Chaque `UC-n` remonte à un `BO-n`.
-- [ ] ★ Chaque `BR-n` *Must* porte les six champs, dont au moins un exemple nominal et un exemple limite ou d'échec.
-- [ ] ★ Aucune valeur métier n'a été inventée : chaque seuil est confirmé ou marqué [seuil à fixer] avec une OD.
-- [ ] ★ Chaque `UC-n` *Must* a au moins un `AC-n`.
-- [ ] ★ Chaque `IR-n` cite le `UC-n` qu'elle sert, et chaque `UC-n` *Must* dont l'acteur est humain a au moins une `IR-n`.
-- [ ] Chaque `UC-n` a des extensions d'erreur et des garanties minimales.
-- [ ] Chaque `BR-n` a une justification et une source.
-- [ ] Les accès concurrents et l'annulation en cours de traitement ont été examinés pour chaque `UC-n` *Must*.
-- [ ] Les objets métier à états ont un diagramme d'états.
-- [ ] La matrice rôle × action est remplie.
-- [ ] Aucun terme métier n'est employé sans figurer dans le glossaire.
-- [ ] Aucune exigence ne mentionne une technologie (base, cadriciel, protocole).
-- [ ] Aucune `IR-n` ne décrit une apparence (couleur, position, composant).
+Les items marqués ★ suffisent en profil allégé. Chaque item dit comment il se vérifie. *Machine* nomme la règle du [contrat de spec](spec-contract.md#10-règles) qu'applique le validateur (`python3 scripts/check_design.py --project <PROJECT_DIR> --gate G2`). *Jugement* revient au décideur et au relecteur critique. Un item qui porte les deux marques est vérifié dans sa forme par la machine, et dans son sens par le jugement.
+
+- [ ] ★ Chaque `UC-n` remonte à un `BO-n`. — *machine :* `uc-has-bo`
+- [ ] ★ Chaque `BR-n` *Must* porte les six champs du [§ 7.1 des principes](00-principles.md#71-structure-dune-règle) et ses cas d'utilisation, dont au moins un exemple nominal et un exemple limite ou d'échec. — *machine :* `br-must-complete`
+- [ ] ★ Aucune valeur métier n'a été inventée : chaque seuil est confirmé ou marqué [seuil à fixer] avec une OD. — *machine :* `threshold-has-od` ; *jugement :* qu'aucune valeur n'a été inventée
+- [ ] ★ Chaque `UC-n` *Must* a au moins un `AC-n`. — *machine :* `uc-has-ac`
+- [ ] Chaque `UC-n` construit, c'est-à-dire dont la priorité n'est pas *Won't*, a au moins un `AC-n`. — *machine :* `uc-has-ac`
+- [ ] ★ Chaque `AC-n` est un seul scénario Gherkin en anglais, étiqueté de son identifiant, et vérifie un `UC-n`. — *machine :* `gherkin-invalid`, `ac-cites-uc` ; *jugement :* que le scénario teste ce qu'il vérifie
+- [ ] ★ Chaque `IR-n` cite le `UC-n` qu'elle sert. — *machine :* `ir-has-uc`
+- [ ] ★ Chaque `UC-n` *Must* dont l'acteur est humain a au moins une `IR-n`. — *jugement*
+- [ ] Chaque `UC-n` a des extensions d'erreur et des garanties minimales. — *machine :* `field-empty` ; *jugement :* que les erreurs sont couvertes
+- [ ] Chaque `BR-n` a une justification et une source. — *machine :* `field-empty`
+- [ ] Les accès concurrents et l'annulation en cours de traitement ont été examinés pour chaque `UC-n` *Must*. — *jugement*
+- [ ] Les objets métier à états ont un diagramme d'états. — *jugement*
+- [ ] La matrice rôle × action est remplie. — *jugement*
+- [ ] Aucun terme métier n'est employé sans figurer dans le glossaire. — *jugement*
+- [ ] Aucune exigence ne mentionne une technologie (base, cadriciel, protocole). — *jugement*
+- [ ] Aucune `IR-n` ne décrit une apparence (couleur, position, composant). — *jugement*
 
 ## 7. Anti-patterns
 

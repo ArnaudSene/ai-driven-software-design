@@ -56,13 +56,14 @@ Exemple complet :
 ```markdown
 ### QS-4 — Perte de données maximale après incident
 
+- **Statut** : Proposé
 - **Caractéristique** : Fiabilité › récupérabilité
 - **Source** : panne matérielle de l'hébergement principal
 - **Stimulus** : perte totale du stockage principal
 - **Environnement** : exploitation normale, en journée
 - **Artefact** : données de réservation et de paiement
 - **Réponse** : le service est restauré à partir des sauvegardes
-- **Mesure** : perte de données ≤ [seuil à fixer] minutes (RPO) ; service rétabli en ≤ [seuil à fixer] heures (RTO)
+- **Mesure de la réponse** : perte de données ≤ [seuil à fixer] minutes (RPO) ; service rétabli en ≤ [seuil à fixer] heures (RTO)
 - **Justification** : une réservation perdue est un client lésé et un litige (BO-2).
 - **Priorité** : Must — la perte serait silencieuse jusqu'à la réclamation du client.
 - **Liens** : BO-2, BR-3, C-5
@@ -161,15 +162,17 @@ La **qualité d'usage** se mesure aussi : la norme ISO 9241-11:2018 définit l'u
 
 ## 6. Liste de contrôle de la gate G3
 
-- [ ] ★ Le profil de charge est rempli, au moins en ordres de grandeur, ou chaque trou est une OD.
-- [ ] ★ Chaque `QS-n` a une mesure de la réponse chiffrée ou un [seuil à fixer] rattaché à une OD.
-- [ ] ★ La disponibilité et la perte de données admissible (RPO et RTO) ont été explicitement interrogées.
-- [ ] ★ Les `QS-n` architecturalement significatifs sont identifiés.
-- [ ] Chacune des neuf caractéristiques ISO/IEC 25010 a été examinée, et celles jugées sans objet sont notées comme telles.
-- [ ] Les conflits entre scénarios sont listés avec leur arbitrage ou leur OD.
-- [ ] Les obligations d'accessibilité, d'auditabilité et de conservation sont traitées.
-- [ ] Si le système a des utilisateurs finaux, les besoins d'interaction de la liste du SEI sont examinés ; ceux retenus sont des `QS-n` dont le caractère significatif est évalué.
-- [ ] Aucun `QS-n` ne prescrit une technologie (« utiliser un cache » est une solution ; « 95 % des lectures en moins de 100 ms » est une exigence).
+Les items marqués ★ suffisent en profil allégé. Chaque item dit comment il se vérifie. *Machine* nomme la règle du [contrat de spec](spec-contract.md#10-règles) qu'applique le validateur (`python3 scripts/check_design.py --project <PROJECT_DIR> --gate G3`). *Jugement* revient au décideur et au relecteur critique. Un item qui porte les deux marques est vérifié dans sa forme par la machine, et dans son sens par le jugement.
+
+- [ ] ★ Le profil de charge est rempli, au moins en ordres de grandeur, ou chaque trou est une OD. — *machine :* `load-profile`, `threshold-has-od`
+- [ ] ★ Chaque `QS-n` a une mesure de la réponse chiffrée ou un [seuil à fixer] rattaché à une OD. — *machine :* `qs-measure`, `threshold-has-od` ; *jugement :* que la mesure est chiffrée
+- [ ] ★ La disponibilité et la perte de données admissible (RPO et RTO) ont été explicitement interrogées. — *jugement*
+- [ ] ★ Les `QS-n` architecturalement significatifs sont identifiés. — *machine :* `qs-significance`
+- [ ] Chacune des neuf caractéristiques ISO/IEC 25010 a été examinée, et celles jugées sans objet sont notées comme telles. — *machine :* `quality-characteristics` ; *jugement :* la justification
+- [ ] Les conflits entre scénarios sont listés avec leur arbitrage ou leur OD. — *jugement*
+- [ ] Les obligations d'accessibilité, d'auditabilité et de conservation sont traitées. — *jugement*
+- [ ] Si le système a des utilisateurs finaux, les besoins d'interaction de la liste du SEI sont examinés ; ceux retenus sont des `QS-n` dont le caractère significatif est évalué. — *jugement*
+- [ ] Aucun `QS-n` ne prescrit une technologie (« utiliser un cache » est une solution ; « 95 % des lectures en moins de 100 ms » est une exigence). — *jugement*
 
 ## 7. Anti-patterns
 

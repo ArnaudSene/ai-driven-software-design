@@ -24,6 +24,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+FIXTURES = ROOT / "scripts" / "tests" / "fixtures"
 
 
 @dataclass(frozen=True)
@@ -45,7 +46,12 @@ class Tree:
             found = list(self.root.rglob("*.md"))
             if self.readme.exists():
                 found.append(self.readme)
-        return sorted(p for p in found if ".git" not in p.parts)
+        return sorted(p for p in found if ".git" not in p.parts and not is_fixture(p))
+
+
+def is_fixture(path: Path) -> bool:
+    """Test fixtures of the validator are sample designs, not pages of the guide."""
+    return FIXTURES in path.parents
 
 
 TREES = [

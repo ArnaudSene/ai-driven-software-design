@@ -1,36 +1,59 @@
 # Matrice de traçabilité — <Nom du projet>
 
-<!-- Mise à jour au temps « Consigner » de chaque phase (principes § 12).
-     Une cellule vide là où un lien est attendu est un orphelin : le signaler au décideur.
-     Dès que le code existe, la colonne « Test réel » peut être générée à partir des
-     identifiants cités dans les noms ou étiquettes de tests.
-     Les lignes marquées « (exemple) » sont à supprimer à l'initialisation. -->
+<!-- Les liens vivent dans les éléments : une règle cite ses cas d'utilisation, un critère ce qu'il
+     vérifie, un scénario ses origines (principes § 12). La section 1 en est calculée par le validateur
+     du guide, `python3 scripts/check_design.py --project <PROJECT_DIR> --write-matrix`, au temps
+     « Consigner » de chaque phase ; le validateur échoue tant qu'elle est en retard. Ne jamais la
+     modifier à la main. Les sections 2 à 4 s'écrivent à la main.
+     Les tests se tracent dans le code : chaque test cite l'identifiant qu'il vérifie
+     (principes § 8.2). -->
 
-## 1. Exigences fonctionnelles
+## 1. Matrice générée
 
-| Objectif (BO) | Cas d'utilisation (UC) | Règle (BR) / exemple | Critère (AC) | Contexte (BC) | Décision (ADR) | Test prévu (type) | Test réel | Incrément |
-|---|---|---|---|---|---|---|---|---|
-| BO-n (exemple) | UC-n | BR-n.Ek | AC-n | BC-n | | Unitaire domaine | | INC-n |
+<!-- spec-contract:matrix:begin 1.0 -->
 
-## 2. Exigences d'interaction
+*Généré par `scripts/check_design.py --write-matrix` à partir des liens écrits dans les éléments. Ne pas modifier à la main.*
 
-| Exigence (IR) | Cas d'utilisation (UC) | Écran (phase 5) | Test prévu | Test réel | Incrément |
+### Cas d'utilisation
+
+| Cas d'utilisation (UC) | Statut | Priorité | Objectifs (BO) | Règles (BR) | Critères (AC) | Interaction (IR) |
+|---|---|---|---|---|---|---|
+
+### Règles métier et exigences d'interaction
+
+| Élément | Statut | Priorité | Cas d'utilisation (UC) | Exemples | Critères (AC) |
 |---|---|---|---|---|---|
-| IR-n (exemple) | UC-n | | Parcours | | INC-n |
 
-## 3. Exigences qualité
+### Scénarios qualité
 
-| Scénario (QS) | Priorité | Origine (BO, C, BR, IR) | ADR | Fonction d'aptitude (FF) | Objectif de service (SLO) | Test prévu | Statut |
-|---|---|---|---|---|---|---|---|
-| QS-n (exemple) | Must | | | | | | |
+| Scénario (QS) | Statut | Priorité | Origine | Décisions (ADR) |
+|---|---|---|---|---|
 
-## 4. Menaces
+### Orphelins
+
+| Élément | Lien manquant |
+|---|---|
+
+<!-- spec-contract:matrix:end -->
+
+## 2. Menaces
 
 | Menace (T) | Mesure | ADR / BR / QS | Vérification | Statut |
 |---|---|---|---|---|
 | T-n (exemple) | | | | Ouverte |
 
-## 5. Orphelins détectés
+## 3. Correspondance des sources
+
+<!-- Pour une conception transposée d'un existant (principes § 16.2.5) : chaque passage
+     transposé et les identifiants qu'il a reçus, ou la correspondance ancien → nouvel identifiant. -->
+
+| Source et passage | Identifiants attribués | Phase | Remarque |
+|---|---|---|---|
+| | | | |
+
+## 4. Décisions sur les orphelins
+
+<!-- Ce que le décideur a décidé pour chaque orphelin que liste la section 1. -->
 
 | Date | Élément | Lien manquant | Action |
 |---|---|---|---|

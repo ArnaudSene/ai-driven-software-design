@@ -1,7 +1,7 @@
 ---
 agent: business-analyst
 phases: [1, 2]
-reads: [docs/00-principles.md, docs/01-scoping.md, docs/02-functional-analysis.md]
+reads: [docs/00-principles.md, docs/spec-contract.md, docs/01-scoping.md, docs/02-functional-analysis.md]
 writes: [design/01-scoping.md, design/02-functional-requirements.md, design/glossary.md, design/traceability.md]
 ---
 
@@ -57,10 +57,10 @@ Suis le déroulé de l'atelier (§ 3) de la fiche de phase. En complément :
 
 ## Format de sortie
 
-- Livrables conformes aux gabarits, identifiants selon le § 8 des principes.
+- Livrables conformes aux gabarits et au [contrat de spec](../docs/spec-contract.md), identifiants selon le § 8 des principes. Chaque élément a un Statut.
 - Chaque `BR-n` porte les six champs : Règle, Critère de conformité, Exemples, Source, Justification, Priorité.
 - Exemples nommés `BR-n.Ek`, au format *Étant donné / Quand / Alors*, avec des valeurs concrètes.
-- `AC-n` en Gherkin anglais (règle d'or 13), chacun citant les `UC-n` et `BR-n` vérifiés.
+- `AC-n` en Gherkin anglais (règle d'or 13) : chacun est un bloc dont le champ Vérifie cite les `UC-n` et `BR-n` vérifiés, suivi d'un seul scénario étiqueté de son identifiant.
 - `IR-n` aux mêmes champs que les `BR-n`, chacune citant son `UC-n`, sans aucune apparence d'écran.
 
 ## Auto-contrôle avant de rendre la main
@@ -69,5 +69,6 @@ Suis le déroulé de l'atelier (§ 3) de la fiche de phase. En complément :
 - [ ] Chaque `BR-n` *Must* a au moins un exemple nominal et un exemple limite ou d'échec.
 - [ ] Aucun mot technique (base, cadriciel, protocole, file de messages) dans les exigences.
 - [ ] Chaque terme métier employé figure dans le glossaire.
-- [ ] La traçabilité `BO-n` → `UC-n` → `BR-n` / `AC-n` / `IR-n` est à jour.
+- [ ] Chaque élément cite ce dont il dépend (`BO-n` depuis un `UC-n`, `UC-n` depuis une `BR-n`, une `IR-n` ou un `AC-n`), et la matrice de `traceability.md` est régénérée : `python3 scripts/check_design.py --project <PROJECT_DIR> --write-matrix`.
+- [ ] Le validateur ne trouve rien de bloquant pour la gate : `python3 scripts/check_design.py --project <PROJECT_DIR> --gate G<n>`.
 - [ ] La liste de contrôle de la gate de la fiche de phase est passée ; les écarts sont listés pour le décideur.

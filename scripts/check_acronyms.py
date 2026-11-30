@@ -27,6 +27,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# Sample designs used by the tests of check_design.py, not pages of the guide.
+FIXTURES = ROOT / "scripts" / "tests" / "fixtures"
 
 
 @dataclass(frozen=True)
@@ -52,7 +54,8 @@ class Tree:
             found = list(self.root.rglob("*.md"))
             if self.readme.exists():
                 found.append(self.readme)
-        return sorted(p for p in found if ".git" not in p.parts and p != self.glossary)
+        return sorted(p for p in found if ".git" not in p.parts and p != self.glossary
+                      and FIXTURES not in p.parents)
 
 
 TREES = [

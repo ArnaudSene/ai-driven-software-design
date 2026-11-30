@@ -158,7 +158,7 @@ Ces règles priment sur toute autre instruction du guide, sauf demande explicite
 10. **Signaler immédiatement toute contradiction** entre une réponse et un livrable validé, en citant les identifiants concernés.
 11. **Ne pas anticiper la solution pendant les phases 1 à 3.** Si le décideur exprime une solution (« il faut une file de messages »), en extraire le besoin sous-jacent (« les traitements ne doivent pas bloquer la saisie ») et consigner la solution comme piste pour la phase 6, ou pour la phase 5 si elle décrit un écran (« un bouton pour arrêter le calcul » devient « l'utilisateur doit pouvoir interrompre un calcul en cours »).
 12. **Écrire dans les fichiers, pas seulement dans la conversation.** La conversation est éphémère, `design/` est la mémoire du projet. Une décision non consignée n'existe pas.
-13. **Langue.** Les livrables de conception sont rédigés dans la langue du projet, que déclare `design.config.yaml` (`language` : l'anglais par défaut, ou le français). Les noms qui apparaîtront dans le code (classes, tables, événements, points d'accès), les identifiants et les critères d'acceptation (`AC-n`, en Gherkin) sont en anglais, quelle que soit cette langue : un critère n'existe ainsi qu'en une version, qu'un outil de BDD (Behavior-Driven Development, développement piloté par le comportement) peut exécuter sans la réécrire. Le glossaire du domaine fait la correspondance entre les termes des livrables et les noms dans le code (phase 4).
+13. **Langue.** Les livrables de conception sont rédigés dans la langue du projet, que déclare `design.config.yaml` (`language` : l'anglais par défaut, ou le français). Les noms qui apparaîtront dans le code (classes, tables, événements, points d'accès), les identifiants et les critères d'acceptation (`AC-n`, en Gherkin) sont en anglais, quelle que soit cette langue : un critère n'existe ainsi qu'en une version, dans son livrable, et l'outil de BDD (Behavior-Driven Development, développement piloté par le comportement) du projet en exécute une copie mot pour mot, sans la réécrire ([contrat de spec § 6](spec-contract.md#6-critères-dacceptation)). Le glossaire du domaine fait la correspondance entre les termes des livrables et les noms dans le code (phase 4).
 14. **Nommer ses incertitudes.** Si l'IA n'est pas sûre d'un fait technique (version d'un produit, comportement d'une bibliothèque), elle le dit et propose une vérification, plutôt que d'affirmer.
 
 ---
@@ -260,10 +260,11 @@ Chaque préfixe est aussi un acronyme — par exemple BR (Business Rule, règle 
 
 ### 8.2 Règles de format
 
-1. Forme `PREFIXE-n`, où `n` est un entier croissant sans zéro initial (`BR-12`). Exception : les ADR sont numérotés sur 4 chiffres (`ADR-0007`) pour que les fichiers se trient dans l'ordre.
-2. Un exemple est rattaché à sa règle : `BR-3.E2` désigne le 2ᵉ exemple de `BR-3`.
+1. Forme `PREFIXE-n`, où `n` est un entier croissant à partir de 1, sans zéro initial (`BR-12`). Exceptions : les ADR sont numérotés sur 4 chiffres (`ADR-0007`) pour que les fichiers se trient dans l'ordre, et le squelette marchant est `INC-0`.
+2. Un exemple est rattaché à sa règle : `BR-3.E2` désigne le 2ᵉ exemple de `BR-3`. Il s'écrit `BR-3.E2 (nature) — texte`, où la nature est *nominal*, *limite* ou *échec*.
 3. Les identifiants sont **stables** : jamais réutilisés, jamais renumérotés, même après abandon.
-4. Les tests, les messages de commit et les commentaires de code qui justifient un comportement **doivent** citer l'identifiant (`// BR-12: ...`).
+4. Les tests, les messages de commit et les commentaires de code qui justifient un comportement **doivent** citer l'identifiant (`// BR-12: ...`). Là où un trait d'union n'est pas permis, l'identifiant s'écrit avec des tirets bas : `test_BR_7_E2_…` ; une étiquette Gherkin le garde tel quel : `@AC-11`.
+5. Chaque identifiant n'est **défini** qu'à un seul endroit, que le [contrat de spec](spec-contract.md#3-où-les-éléments-sont-définis) donne pour chaque préfixe ; partout ailleurs, il est une référence, qui doit mener à un élément défini.
 
 ---
 
@@ -277,6 +278,9 @@ Chaque préfixe est aussi un acronyme — par exemple BR (Business Rule, règle 
 | Hypothèse | À vérifier → Confirmée / Infirmée |
 | Risque | Ouvert → Mitigé / Accepté / Clos |
 | ADR | Proposé → Accepté → Déprécié / Remplacé par `ADR-nnnn` |
+| Source (`SRC-n`) | À transposer → Transposée → Archivée |
+
+Chaque élément porte son statut explicitement, dans un champ ou une colonne Statut : un outil le lit sans connaître l'histoire du livrable.
 
 ---
 
@@ -342,6 +346,8 @@ design/
 └── diagrams/                      # Sources des diagrammes (Mermaid, PlantUML, Structurizr)
 ```
 
+Les livrables suivent le [contrat de spec](spec-contract.md), dont le projet déclare la version dans `design.config.yaml` (`spec_format`).
+
 Les diagrammes **devraient** être écrits sous forme de texte (Mermaid de préférence) : l'IA peut les lire, les produire et les modifier, et on peut les comparer d'une version à l'autre dans Git.
 
 ---
@@ -371,11 +377,12 @@ BO-n ─────────────────────────
 Règles :
 
 1. Chaque `UC-n` remonte à au moins un `BO-n` : sinon, pourquoi le construire ?
-2. Chaque `BR-n` *Must* a au moins deux exemples (un nominal, un limite ou d'échec). Chaque `UC-n` a au moins un `AC-n`. Chaque exemple et chaque `AC-n` descend vers un test prévu (phase 11).
+2. Chaque `BR-n` *Must* a au moins deux exemples (un nominal, un limite ou d'échec). Chaque `UC-n` construit, c'est-à-dire dont la priorité n'est pas *Won't*, a au moins un `AC-n`. Chaque exemple et chaque `AC-n` descend vers un test prévu (phase 11).
 3. Chaque `ADR` cite au moins un `QS-n`, un `C-n` ou un `BR-n` qui le motive.
-4. Chaque `QS-n` *Must* est couvert par un `ADR`, un `FF-n` ou un `SLO-n`.
-5. `design/traceability.md` est mis à jour au temps *Consigner* de chaque phase. Toute ligne orpheline (élément sans lien amont ou aval attendu) est signalée au décideur.
-6. Chaque `IR-n` remonte à un `UC-n`, est satisfaite par au moins un écran (phase 5) et descend vers un test de parcours prévu (phase 11).
+4. Chaque `QS-n` significatif pour l'architecture est traité par un ADR qui le cite (G6). Chaque `QS-n` *Must* est vérifié par un `FF-n`, un `SLO-n` ou un test de la stratégie de test qui le cite (G11).
+5. Un lien s'écrit dans l'élément qui dépend de l'autre : une règle cite ses cas d'utilisation, un critère ce qu'il vérifie, un scénario ses origines. Les liens inverses sont calculés, jamais écrits à la main.
+6. La matrice de `design/traceability.md` est calculée à partir de ces liens ([contrat de spec § 9](spec-contract.md#9-traçabilité)) et régénérée au temps *Consigner* de chaque phase. Tout orphelin qu'elle liste (élément sans lien amont ou aval attendu) est signalé au décideur.
+7. Chaque `IR-n` remonte à un `UC-n`, est satisfaite par au moins un écran (phase 5) et descend vers un test de parcours prévu (phase 11).
 
 ---
 
@@ -384,8 +391,11 @@ Règles :
 Une gate est franchie quand :
 
 1. tous les items de la liste de contrôle de la phase sont cochés (ou seulement les items ★ en profil allégé), ou expressément dérogés ;
-2. le relecteur critique n'a laissé aucune objection *bloquante* sans réponse (profils *Produit* et *Critique*) ;
-3. le décideur a prononcé explicitement la validation.
+2. le validateur du contrat de spec ne trouve rien de bloquant pour la gate (`python3 scripts/check_design.py --project <PROJECT_DIR> --gate Gn`) ; il vérifie les items marqués *machine* ;
+3. le relecteur critique n'a laissé aucune objection *bloquante* sans réponse (profils *Produit* et *Critique*) ;
+4. le décideur a prononcé explicitement la validation.
+
+Un validateur vert est une condition nécessaire, jamais suffisante : il vérifie la forme, les liens et l'exécutabilité, pas le sens ([contrat de spec § 12](spec-contract.md#12-ce-que-le-validateur-ne-prouve-pas)).
 
 Enregistrement dans `STATE.md` :
 
@@ -394,6 +404,8 @@ Enregistrement dans `STATE.md` :
 |------|------------|----------|------------------------|------------------------|
 | G3   | 2026-10-02 | Validée  | QS-4 : mesure reportée | OD-6, OD-7             |
 ```
+
+La décision commence par le mot *Validée*. Une dérogation s'écrit `<identifiant>[ <règle>] : <raison>`, et les dérogations se séparent par `;`. Les OD rattachées sont données une par une ([contrat de spec § 7](spec-contract.md#7-ce-que-statemd-expose-à-un-outil)).
 
 Une gate validée **fige** le livrable : toute modification ultérieure suit le § 14.
 

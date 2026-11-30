@@ -66,8 +66,8 @@ Fiche `FF-n` : exigence vérifiée (`QS-n`, ADR), règle, outil, moment d'exécu
 
 ### 2.4 Tests pilotés par les exigences
 
-- **Le nom ou l'étiquette de chaque test cite l'identifiant qu'il vérifie** : `test_BR_7_E2_late_cancellation_at_exact_limit` ou `@AC-11`. La matrice de traçabilité peut alors être générée à partir du code.
-- Les tests d'acceptation peuvent être exécutés par un outil de BDD (Behavior-Driven Development, développement piloté par le comportement) directement à partir des `AC-n`, écrits en Gherkin anglais (règle d'or 13), ou écrits directement dans le langage de test, en gardant la structure *Given / When / Then*.
+- **Le nom ou l'étiquette de chaque test cite l'identifiant qu'il vérifie** : `test_BR_7_E2_late_cancellation_at_exact_limit` ou `@AC-11` ([principes § 8.2](00-principles.md#82-règles-de-format)). La couverture des identifiants par les tests peut alors se calculer à partir du code.
+- Les tests d'acceptation peuvent être exécutés par un outil de BDD (Behavior-Driven Development, développement piloté par le comportement) à partir d'une copie mot pour mot du scénario de chaque `AC-n`, écrit en Gherkin anglais (règle d'or 13 ; [contrat de spec § 6](spec-contract.md#6-critères-dacceptation)), ou écrits directement dans le langage de test, en gardant la structure *Given / When / Then*.
 - Le TDD (Test-Driven Development, développement piloté par les tests) est recommandé pour le domaine des contextes *Cœur* : les exemples des `BR-n` sont déjà les premiers tests.
 - **Tests écrits par une IA (intelligence artificielle)** : ils doivent être dérivés de la spécification (`BR-n.Ek`, `AC-n`), **pas** du code existant. Un test déduit du code confirme le code, y compris ses erreurs.
 
@@ -126,7 +126,7 @@ Les premières évaluations se font sur le prototype de la phase 5, quand corrig
 | 4 | Définit les règles de déterminisme et de données de test. | — |
 | 5 | Définit les contrôles de la chaîne et leurs seuils. | Fixe les seuils. |
 | 6 | Rédige la DoR et la DoD. | Valide. |
-| 7 | Complète `traceability.md` jusqu'à la colonne « test prévu ». | — |
+| 7 | Consigne dans `11-test-strategy.md` le test prévu de chaque sorte d'élément, et de chaque élément qui s'écarte de sa sorte. | — |
 | 8 | Passe la liste de contrôle et invoque le relecteur critique. | Valide G11. |
 
 ## 4. Banque de questions
@@ -142,7 +142,7 @@ Les premières évaluations se font sur le prototype de la phase 5, quand corrig
 | Fichier | Contenu minimal |
 |---|---|
 | `11-test-strategy.md` | Tableau exigence → test, répartition et outils, `FF-n`, déterminisme, données, contrôles de la chaîne, DoR, DoD |
-| `traceability.md` | Colonne « test prévu » renseignée pour chaque `BR-n.Ek`, `AC-n`, `IR-n`, `QS-n` *Must*, `T-n` |
+| `11-test-strategy.md`, tableau exigence → test | Un test prévu pour chaque `BR-n.Ek`, `AC-n`, `IR-n`, `QS-n` *Must* et `T-n`, par sorte ou par élément. La matrice de `traceability.md` est générée à partir des liens des éléments, jamais remplie à la main. |
 
 ## 6. Liste de contrôle de la gate G11
 

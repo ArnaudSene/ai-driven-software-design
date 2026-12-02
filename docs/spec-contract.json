@@ -1,6 +1,6 @@
 {
   "spec_format": 1,
-  "contract_version": "1.0",
+  "contract_version": "1.1",
   "languages": ["en", "fr"],
   "covered_prefixes": ["SH", "BO", "C", "H", "R", "OD", "SRC", "UC", "BR", "IR", "AC", "QS", "ADR"],
   "known_prefixes": ["SH", "BO", "C", "H", "R", "OD", "SRC", "UC", "BR", "IR", "AC", "QS", "ADR", "BC", "T", "SLO", "FF", "INC"],
@@ -327,6 +327,8 @@
   },
   "rules": [
     {"code": "file-missing", "gate": null, "star": true, "source": "principles § 11", "summary": "STATE.md, traceability.md or the deliverable of an approved gate is missing."},
+    {"code": "part-missing", "gate": null, "star": true, "warning": true, "source": "spec contract § 3.1", "summary": "The entry file of a deliverable links to a part that is not a .md file directly in its folder of parts."},
+    {"code": "part-unlisted", "gate": null, "star": true, "warning": true, "source": "spec contract § 3.1", "summary": "A file of the folder of parts is not listed, with a link, in the entry file of its deliverable."},
     {"code": "table-malformed", "gate": null, "star": true, "source": "spec contract § 4", "summary": "A register table is missing, or its header or the cell count of a row does not match the contract."},
     {"code": "id-malformed", "gate": null, "star": true, "source": "principles § 8.2", "summary": "An identifier breaks the grammar: leading zero, ADR not on four digits, unknown prefix in a link."},
     {"code": "id-duplicate", "gate": null, "star": true, "source": "principles § 8.2", "summary": "An identifier is defined twice."},

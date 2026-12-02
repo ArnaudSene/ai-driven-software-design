@@ -1,0 +1,704 @@
+{
+  "contract": {
+    "spec_format": 1,
+    "contract_version": "1.1"
+  },
+  "verdict": "valid",
+  "exit_code": 0,
+  "errors": [],
+  "language": "fr",
+  "profile": "product",
+  "current_phase": 4,
+  "target_gate": null,
+  "gates": {
+    "G1": {
+      "approved": true,
+      "date": "2026-01-10",
+      "waivers": []
+    },
+    "G2": {
+      "approved": true,
+      "date": "2026-01-15",
+      "waivers": []
+    },
+    "G3": {
+      "approved": true,
+      "date": "2026-01-20",
+      "waivers": [
+        {
+          "element": "QS-2",
+          "rule": null,
+          "reason": "sa mesure attend le premier incrément"
+        }
+      ]
+    },
+    "G4": {
+      "approved": false,
+      "date": null,
+      "waivers": []
+    }
+  },
+  "summary": {
+    "blocking": 0,
+    "warning": 0,
+    "waived": 2,
+    "pending": 0
+  },
+  "findings": [
+    {
+      "rule": "field-empty",
+      "severity": "waived",
+      "gate": "G3",
+      "element": "QS-2",
+      "file": "03-quality-requirements.md",
+      "line": 54,
+      "message": "QS-2: 'Mesure de la réponse' is empty"
+    },
+    {
+      "rule": "qs-measure",
+      "severity": "waived",
+      "gate": "G3",
+      "element": "QS-2",
+      "file": "03-quality-requirements.md",
+      "line": 54,
+      "message": "QS-2 has no response measure"
+    }
+  ],
+  "elements": [
+    {
+      "id": "SH-1",
+      "type": "SH",
+      "title": null,
+      "file": "01-scoping.md",
+      "line": 17,
+      "status": "approved",
+      "fields": {
+        "name": "Membres du club",
+        "layer": "produit",
+        "interest": "Réserver un court à toute heure",
+        "influence": "Moyenne",
+        "representative": "le délégué des membres",
+        "status": "Validée"
+      },
+      "links": {}
+    },
+    {
+      "id": "SH-2",
+      "type": "SH",
+      "title": null,
+      "file": "01-scoping.md",
+      "line": 18,
+      "status": "approved",
+      "fields": {
+        "name": "Accueil du club",
+        "layer": "organisation",
+        "interest": "Moins d'appels",
+        "influence": "Haute",
+        "representative": "la responsable de l'accueil",
+        "status": "Validée"
+      },
+      "links": {}
+    },
+    {
+      "id": "BO-1",
+      "type": "BO",
+      "title": null,
+      "file": "01-scoping.md",
+      "line": 30,
+      "status": "approved",
+      "fields": {
+        "objective": "Passer les réservations en ligne",
+        "indicator": "Part des réservations faites en ligne",
+        "starting_value": "0 %",
+        "target": "[seuil à fixer] (OD-1)",
+        "deadline": "Fin 2026",
+        "source": "SH-2, entretien du 2026-01-04",
+        "status": "Validé"
+      },
+      "links": {}
+    },
+    {
+      "id": "BO-2",
+      "type": "BO",
+      "title": null,
+      "file": "01-scoping.md",
+      "line": 31,
+      "status": "approved",
+      "fields": {
+        "objective": "Libérer l'accueil aux heures de pointe",
+        "indicator": "Appels par jour à l'accueil",
+        "starting_value": "40 (SRC-1 § 2)",
+        "target": "10",
+        "deadline": "Fin 2026",
+        "source": "SH-2",
+        "status": "Validé"
+      },
+      "links": {}
+    },
+    {
+      "id": "BO-3",
+      "type": "BO",
+      "title": null,
+      "file": "01-scoping.md",
+      "line": 32,
+      "status": "abandoned",
+      "fields": {
+        "objective": "Vendre les cours en ligne",
+        "indicator": "—",
+        "starting_value": "—",
+        "target": "—",
+        "deadline": "—",
+        "source": "SH-2",
+        "status": "Abandonné (2026-01-08 : hors de la première version)"
+      },
+      "links": {}
+    },
+    {
+      "id": "C-1",
+      "type": "C",
+      "title": null,
+      "file": "01-scoping.md",
+      "line": 51,
+      "status": "approved",
+      "fields": {
+        "constraint": "Un créneau dure une heure",
+        "type": "organisation",
+        "source": "SRC-1 § 3",
+        "negotiable": "Non",
+        "status": "Validée"
+      },
+      "links": {}
+    },
+    {
+      "id": "H-1",
+      "type": "H",
+      "title": null,
+      "file": "STATE.md",
+      "line": 47,
+      "status": "to_be_verified",
+      "fields": {
+        "hypothesis": "Les membres réservent depuis un téléphone",
+        "source": "SH-1, entretien du 2026-01-04",
+        "verification": "Enquête avant la phase 5",
+        "status": "À vérifier"
+      },
+      "links": {}
+    },
+    {
+      "id": "R-1",
+      "type": "R",
+      "title": null,
+      "file": "STATE.md",
+      "line": 53,
+      "status": "open",
+      "fields": {
+        "risk": "Le réseau du club est lent aux heures de pointe",
+        "type": "technique",
+        "probability": "Moyenne",
+        "impact": "Moyen",
+        "response": "réduire",
+        "action": "mesurer en phase 6",
+        "increment": "",
+        "status": "Ouvert"
+      },
+      "links": {
+        "increment": []
+      }
+    },
+    {
+      "id": "OD-1",
+      "type": "OD",
+      "title": null,
+      "file": "STATE.md",
+      "line": 39,
+      "status": "open",
+      "fields": {
+        "question": "Part visée des courts réservés en ligne",
+        "options": "a) [seuil à fixer]",
+        "recommendation": "Mesurer d'abord",
+        "blocks": "BO-1",
+        "owner": "décideur",
+        "due": "Phase 3",
+        "status": "Ouverte",
+        "resolution": ""
+      },
+      "links": {
+        "blocks": [
+          "BO-1"
+        ],
+        "resolution": []
+      }
+    },
+    {
+      "id": "OD-2",
+      "type": "OD",
+      "title": null,
+      "file": "STATE.md",
+      "line": 40,
+      "status": "open",
+      "fields": {
+        "question": "Délai maximal de confirmation",
+        "options": "a) à mesurer sur le réseau du club",
+        "recommendation": "a",
+        "blocks": "QS-1",
+        "owner": "décideur",
+        "due": "Phase 6",
+        "status": "Ouverte",
+        "resolution": ""
+      },
+      "links": {
+        "blocks": [
+          "QS-1"
+        ],
+        "resolution": []
+      }
+    },
+    {
+      "id": "OD-3",
+      "type": "OD",
+      "title": null,
+      "file": "STATE.md",
+      "line": 41,
+      "status": "resolved",
+      "fields": {
+        "question": "Faut-il une limite de réservations par semaine ?",
+        "options": "a) oui ; b) non",
+        "recommendation": "a",
+        "blocks": "BR-2",
+        "owner": "décideur",
+        "due": "Phase 2",
+        "status": "Tranchée",
+        "resolution": "→ BR-2 (décideur, 2026-01-14)"
+      },
+      "links": {
+        "blocks": [
+          "BR-2"
+        ],
+        "resolution": [
+          "BR-2"
+        ]
+      }
+    },
+    {
+      "id": "SRC-1",
+      "type": "SRC",
+      "title": null,
+      "file": "STATE.md",
+      "line": 20,
+      "status": "transposed",
+      "fields": {
+        "title": "Règlement du club, édition 2026",
+        "location": "`reglement-club.md`",
+        "version_read": "2026-01-02",
+        "phases_fed": "1, 2",
+        "status": "Transposée"
+      },
+      "links": {}
+    },
+    {
+      "id": "UC-1",
+      "type": "UC",
+      "title": "Réserver un court",
+      "file": "02-functional-requirements/01-reservation.md",
+      "line": 5,
+      "status": "approved",
+      "priority": "must",
+      "fields": {
+        "status": "Validé",
+        "primary_actor": "Membre (SH-1)",
+        "goal": "Tenir un court libre à l'heure choisie.",
+        "business_objectives": "BO-1, BO-2",
+        "preconditions": "Le membre est connecté.",
+        "success_guarantees": "Le court est tenu pour le membre.",
+        "minimal_guarantees": "Aucun court n'est tenu deux fois.",
+        "priority": "Must — une double réservation reste silencieuse jusqu'à ce que les membres se croisent sur le court.",
+        "nominal_scenario": "1. Le membre choisit un créneau libre.\n  2. Le système tient le court et confirme.",
+        "extensions": "- 2a. Si le créneau a été pris entre-temps, alors le système le dit et montre les créneaux libres."
+      },
+      "links": {
+        "business_objectives": [
+          "BO-1",
+          "BO-2"
+        ]
+      }
+    },
+    {
+      "id": "UC-2",
+      "type": "UC",
+      "title": "Annuler une réservation",
+      "file": "02-functional-requirements/02-annulation.md",
+      "line": 5,
+      "status": "approved",
+      "priority": "should",
+      "fields": {
+        "status": "Validé",
+        "primary_actor": "Membre (SH-1)",
+        "goal": "Libérer un court réservé par erreur.",
+        "business_objectives": "BO-1",
+        "preconditions": "Le membre tient une réservation.",
+        "success_guarantees": "Le court est de nouveau libre.",
+        "minimal_guarantees": "La réservation est soit gardée, soit annulée, jamais à moitié.",
+        "priority": "Should",
+        "nominal_scenario": "1. Le membre annule la réservation.\n  2. Le système libère le court.",
+        "extensions": "- 1a. Si le créneau a commencé, alors le système refuse."
+      },
+      "links": {
+        "business_objectives": [
+          "BO-1"
+        ]
+      }
+    },
+    {
+      "id": "UC-3",
+      "type": "UC",
+      "title": "Réserver un cours",
+      "file": "02-functional-requirements.md",
+      "line": 32,
+      "status": "approved",
+      "priority": "wont",
+      "fields": {
+        "status": "Validé",
+        "primary_actor": "Membre (SH-1)",
+        "goal": "Réserver un cours avec un entraîneur.",
+        "business_objectives": "BO-2",
+        "preconditions": "—",
+        "success_guarantees": "—",
+        "minimal_guarantees": "—",
+        "priority": "Won't — les cours restent à l'accueil dans cette version.",
+        "nominal_scenario": "—",
+        "extensions": "—"
+      },
+      "links": {
+        "business_objectives": [
+          "BO-2"
+        ]
+      }
+    },
+    {
+      "id": "BR-1",
+      "type": "BR",
+      "title": "Un court par créneau",
+      "file": "02-functional-requirements/01-reservation.md",
+      "line": 23,
+      "status": "approved",
+      "priority": "must",
+      "fields": {
+        "status": "Validée",
+        "rule": "Quand un membre réserve un créneau, le système doit le refuser si le court est déjà tenu pour ce créneau.",
+        "fit_criterion": "deux réservations du même court pour le même créneau ne réussissent jamais toutes les deux.",
+        "examples": "- BR-1.E1 (nominal) — Étant donné le court C1 libre à 18:00, quand Alice le réserve, alors la réservation réussit.\n  - BR-1.E2 (limite) — Étant donné Alice et Bob qui réservent le court C1 à 18:00 à la même seconde, quand les deux demandes arrivent, alors l'une réussit et l'autre est refusée.\n  - BR-1.E3 (échec) — Étant donné le court C1 tenu par Bob à 18:00, quand Alice le réserve, alors la réservation est refusée.",
+        "source": "SRC-1 § 3",
+        "rationale": "deux membres sur un court est la plainte que l'accueil entend le plus.",
+        "priority": "Must — une double réservation reste silencieuse jusqu'à ce que les membres se croisent sur le court.",
+        "use_cases": "UC-1"
+      },
+      "links": {
+        "use_cases": [
+          "UC-1"
+        ]
+      },
+      "examples": [
+        {
+          "id": "BR-1.E1",
+          "kind": "nominal",
+          "text": "Étant donné le court C1 libre à 18:00, quand Alice le réserve, alors la réservation réussit."
+        },
+        {
+          "id": "BR-1.E2",
+          "kind": "boundary",
+          "text": "Étant donné Alice et Bob qui réservent le court C1 à 18:00 à la même seconde, quand les deux demandes arrivent, alors l'une réussit et l'autre est refusée."
+        },
+        {
+          "id": "BR-1.E3",
+          "kind": "failure",
+          "text": "Étant donné le court C1 tenu par Bob à 18:00, quand Alice le réserve, alors la réservation est refusée."
+        }
+      ]
+    },
+    {
+      "id": "BR-2",
+      "type": "BR",
+      "title": "Limite hebdomadaire",
+      "file": "02-functional-requirements/01-reservation.md",
+      "line": 37,
+      "status": "approved",
+      "priority": "should",
+      "fields": {
+        "status": "Validée",
+        "rule": "Le système doit refuser une réservation au-delà de trois par membre et par semaine.",
+        "fit_criterion": "une quatrième réservation dans la même semaine est refusée.",
+        "examples": "- BR-2.E1 (nominal) — Étant donné Alice avec deux réservations cette semaine, quand elle en fait une troisième, alors elle réussit.",
+        "source": "décideur, 2026-01-14 (OD-3)",
+        "rationale": "les courts sont rares aux heures de pointe.",
+        "priority": "Should",
+        "use_cases": "UC-1"
+      },
+      "links": {
+        "use_cases": [
+          "UC-1"
+        ]
+      },
+      "examples": [
+        {
+          "id": "BR-2.E1",
+          "kind": "nominal",
+          "text": "Étant donné Alice avec deux réservations cette semaine, quand elle en fait une troisième, alors elle réussit."
+        }
+      ]
+    },
+    {
+      "id": "BR-3",
+      "type": "BR",
+      "title": "Prix d'un cours",
+      "file": "02-functional-requirements.md",
+      "line": 45,
+      "status": "abandoned",
+      "priority": "wont",
+      "fields": {
+        "status": "Abandonnée (2026-01-08, avec UC-3)",
+        "rule": "—",
+        "fit_criterion": "—",
+        "examples": "",
+        "source": "SH-2",
+        "rationale": "—",
+        "priority": "Won't",
+        "use_cases": "UC-3"
+      },
+      "links": {
+        "use_cases": [
+          "UC-3"
+        ]
+      }
+    },
+    {
+      "id": "IR-1",
+      "type": "IR",
+      "title": "Voir les créneaux libres",
+      "file": "02-functional-requirements/01-reservation.md",
+      "line": 51,
+      "status": "approved",
+      "priority": "should",
+      "fields": {
+        "status": "Validée",
+        "requirement": "Quand le membre ouvre la réservation, l'utilisateur doit pouvoir voir les créneaux libres du jour.",
+        "fit_criterion": "chaque créneau libre du jour est affiché.",
+        "examples": "- IR-1.E1 (nominal) — Étant donné trois créneaux libres, quand le membre ouvre la réservation, alors les trois créneaux sont affichés.\n  - IR-1.E2 (limite) — Étant donné aucun créneau libre, quand le membre ouvre la réservation, alors il en est informé.",
+        "source": "SH-1",
+        "rationale": "un membre choisit un créneau à vue.",
+        "priority": "Should",
+        "use_cases": "UC-1"
+      },
+      "links": {
+        "use_cases": [
+          "UC-1"
+        ]
+      },
+      "examples": [
+        {
+          "id": "IR-1.E1",
+          "kind": "nominal",
+          "text": "Étant donné trois créneaux libres, quand le membre ouvre la réservation, alors les trois créneaux sont affichés."
+        },
+        {
+          "id": "IR-1.E2",
+          "kind": "boundary",
+          "text": "Étant donné aucun créneau libre, quand le membre ouvre la réservation, alors il en est informé."
+        }
+      ]
+    },
+    {
+      "id": "AC-1",
+      "type": "AC",
+      "title": "Un membre réserve un court libre",
+      "file": "02-functional-requirements/01-reservation.md",
+      "line": 66,
+      "status": "approved",
+      "fields": {
+        "status": "Validé",
+        "verifies": "UC-1, BR-1"
+      },
+      "links": {
+        "verifies": [
+          "UC-1",
+          "BR-1"
+        ]
+      },
+      "gherkin": {
+        "tags": [
+          "@AC-1"
+        ],
+        "title": "A member books a free court",
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "a member \"alice\" with no booking this week",
+            "table": null,
+            "doc_string": null
+          },
+          {
+            "keyword": "And",
+            "text": "the court \"C1\" is free on 2026-03-10 at 18:00",
+            "table": null,
+            "doc_string": null
+          },
+          {
+            "keyword": "When",
+            "text": "\"alice\" books the court \"C1\" on 2026-03-10 at 18:00",
+            "table": null,
+            "doc_string": null
+          },
+          {
+            "keyword": "Then",
+            "text": "the booking is confirmed",
+            "table": null,
+            "doc_string": null
+          },
+          {
+            "keyword": "And",
+            "text": "the confirmation reads:",
+            "table": null,
+            "doc_string": "Court C1, 2026-03-10, 18:00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "AC-2",
+      "type": "AC",
+      "title": "Un membre annule une réservation",
+      "file": "02-functional-requirements/02-annulation.md",
+      "line": 23,
+      "status": "approved",
+      "fields": {
+        "status": "Validé",
+        "verifies": "UC-2"
+      },
+      "links": {
+        "verifies": [
+          "UC-2"
+        ]
+      },
+      "gherkin": {
+        "tags": [
+          "@AC-2"
+        ],
+        "title": "A member cancels a booking",
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "the bookings:",
+            "table": [
+              [
+                "member",
+                "court",
+                "slot"
+              ],
+              [
+                "alice",
+                "C1",
+                "2026-03-10 18:00"
+              ]
+            ],
+            "doc_string": null
+          },
+          {
+            "keyword": "When",
+            "text": "\"alice\" cancels her booking of the court \"C1\"",
+            "table": null,
+            "doc_string": null
+          },
+          {
+            "keyword": "Then",
+            "text": "the court \"C1\" is free on 2026-03-10 at 18:00",
+            "table": null,
+            "doc_string": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "QS-1",
+      "type": "QS",
+      "title": "Confirmation rapide",
+      "file": "03-quality-requirements.md",
+      "line": 30,
+      "status": "approved",
+      "priority": "must",
+      "fields": {
+        "status": "Validé",
+        "characteristic": "Efficacité de performance › comportement temporel",
+        "source": "un membre",
+        "stimulus": "réserve un court",
+        "environment": "pointe du samedi matin",
+        "artifact": "le service de réservation",
+        "response": "la réservation est confirmée",
+        "response_measure": "95 % des confirmations en moins de [seuil à fixer] secondes",
+        "rationale": "une réponse lente fait rappeler l'accueil.",
+        "priority": "Must",
+        "links": "BO-2, C-1",
+        "od": "OD-2"
+      },
+      "links": {
+        "links": [
+          "BO-2",
+          "C-1"
+        ],
+        "od": [
+          "OD-2"
+        ]
+      }
+    },
+    {
+      "id": "QS-2",
+      "type": "QS",
+      "title": "Première réservation sans aide",
+      "file": "03-quality-requirements.md",
+      "line": 45,
+      "status": "approved",
+      "priority": "should",
+      "fields": {
+        "status": "Validé",
+        "characteristic": "Capacité d'interaction › facilité d'apprentissage",
+        "source": "un nouveau membre",
+        "stimulus": "réserve pour la première fois",
+        "environment": "sur un téléphone",
+        "artifact": "le parcours de réservation",
+        "response": "la réservation se fait sans aide",
+        "response_measure": "",
+        "rationale": "les membres qui ont besoin d'aide appellent l'accueil.",
+        "priority": "Should",
+        "links": "BO-2, IR-1"
+      },
+      "links": {
+        "links": [
+          "BO-2",
+          "IR-1"
+        ]
+      }
+    },
+    {
+      "id": "ADR-0001",
+      "type": "ADR",
+      "title": "Les créneaux sont des heures fixes",
+      "file": "adr/ADR-0001-creneaux-d-une-heure.md",
+      "line": 1,
+      "status": "accepted",
+      "fields": {
+        "status": "Accepté",
+        "date": "2026-01-20",
+        "decision_maker": "la responsable de l'accueil",
+        "supersedes": "—",
+        "superseded_by": "—",
+        "requirements": "C-1, QS-1"
+      },
+      "links": {
+        "supersedes": [],
+        "superseded_by": [],
+        "requirements": [
+          "C-1",
+          "QS-1"
+        ]
+      }
+    }
+  ]
+}

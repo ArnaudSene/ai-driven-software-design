@@ -18,6 +18,11 @@ Priorité : *Must* si le relâchement produit une erreur irrattrapable ou silenc
      Un lien s'écrit dans l'élément qui dépend de l'autre : une règle cite ses cas d'utilisation,
      un critère cite ce qu'il vérifie ; les liens inverses sont calculés dans traceability.md. -->
 
+<!-- Un livrable long peut se découper en parties (contrat de spec § 3.1) : placer des blocs dans
+     des fichiers `02-functional-requirements/<partie>.md`, lus dans l'ordre alphabétique, et lister
+     chaque partie dans ce fichier avec un lien. Ce fichier garde son en-tête et l'inventaire des
+     cas d'utilisation ; une partie contient des blocs et n'a pas d'en-tête. -->
+
 ## 2. Acteurs
 
 | Acteur | Partie prenante | Description |

@@ -5,10 +5,11 @@ Run from the repository root:
     python3 -m unittest discover -s scripts/tests
 
 The fixtures are small designs under scripts/tests/fixtures/. valid-en and
-valid-fr pass; every rule of the contract has a mutation of valid-en that must
-make it fail. The expected JSON outputs of the valid fixtures are the
-conformance files that another implementation of the contract can compare
-itself against.
+valid-fr pass; valid-parts-en and valid-parts-fr are the same designs with
+their functional requirements split into parts, and pass too. Every rule of
+the contract has a mutation of a valid fixture that must make it fail. The
+expected JSON outputs of the valid fixtures are the conformance files that
+another implementation of the contract can compare itself against.
 """
 
 from __future__ import annotations
@@ -78,8 +79,9 @@ CASES = MUTATIONS["cases"]
 
 
 def edits(rule: str, index: int = 0):
-    """The operations of the n-th blocking case of a rule."""
-    return [tuple(op) for op in [c for c in CASES if c["rule"] == rule and c["expect"] == "blocking"][index]["operations"]]
+    """The operations of the n-th blocking case of a rule on the default fixture."""
+    cases = [c for c in CASES if c["rule"] == rule and c["expect"] == "blocking" and "fixture" not in c]
+    return [tuple(op) for op in cases[index]["operations"]]
 
 
 S, D = "design/STATE.md", "design/01-scoping.md"
@@ -105,12 +107,38 @@ class ValidFixtures(unittest.TestCase):
     def test_valid_fr(self):
         self.check_valid("valid-fr")
 
+    def test_valid_parts_en(self):
+        self.check_valid("valid-parts-en")
+
+    def test_valid_parts_fr(self):
+        self.check_valid("valid-parts-fr")
+
+    def test_parts_do_not_change_the_design(self):
+        """Split into parts, a design reads the same: only the file and line of its elements move."""
+        def without_place(result):
+            return [{k: v for k, v in e.items() if k not in ("file", "line")} for e in result["elements"]]
+        for lang in ("en", "fr"):
+            with self.subTest(lang=lang):
+                _, whole = run(["--project", str(FIXTURES / f"valid-{lang}")])
+                _, split = run(["--project", str(FIXTURES / f"valid-parts-{lang}")])
+                self.assertEqual(without_place(split), without_place(whole))
+                self.assertEqual(split["findings"], whole["findings"])
+                files = {e["file"] for e in split["elements"]}
+                self.assertTrue(any(f.startswith("02-functional-requirements/") for f in files), files)
+
     def test_matrix_is_stable(self):
         with Copy("valid-en") as project:
             before = (project / T).read_text(encoding="utf-8")
             code, _ = run(["--project", str(project), "--write-matrix"])
             self.assertEqual(code, 0)
             self.assertEqual((project / T).read_text(encoding="utf-8"), before)
+
+    def test_a_marker_of_another_version_alone_is_up_to_date(self):
+        operations = [("replace", T, "<!-- spec-contract:matrix:begin 1.1 -->", "<!-- spec-contract:matrix:begin 1.0 -->")]
+        with Copy("valid-en", operations) as project:
+            code, result = run(["--project", str(project)])
+            self.assertEqual(code, 0)
+            self.assertNotIn("matrix-stale", {f["rule"] for f in result["findings"]})
 
     def test_write_matrix_repairs_it(self):
         with Copy("valid-en", edits("matrix-stale")) as project:
@@ -121,9 +149,13 @@ class ValidFixtures(unittest.TestCase):
 class EveryRuleFails(unittest.TestCase):
     """Each rule of the catalog has a case that must fail."""
 
-    def test_every_rule_has_a_blocking_case(self):
-        covered = {case["rule"] for case in CASES if case["expect"] == "blocking"}
-        self.assertEqual(sorted(covered), sorted(CODES))
+    def test_every_rule_has_a_failing_case(self):
+        """A case with the severity of the catalog: warning for a rule marked warning (§ 2.3)."""
+        covered = {(case["rule"], case["expect"]) for case in CASES}
+        for rule in CONTRACT["rules"]:
+            severity = "warning" if rule.get("warning") else "blocking"
+            with self.subTest(rule=rule["code"]):
+                self.assertIn((rule["code"], severity), covered)
 
     def test_every_rule_is_implemented(self):
         source = (SCRIPTS / "check_design.py").read_text(encoding="utf-8")
@@ -134,9 +166,11 @@ class EveryRuleFails(unittest.TestCase):
         for case in CASES:
             code, expect = case["rule"], case["expect"]
             operations = [tuple(op) for op in case["operations"]]
-            with self.subTest(rule=code, expect=expect), Copy(MUTATIONS["fixture"], operations) as project:
+            fixture = case.get("fixture", MUTATIONS["fixture"])
+            with self.subTest(rule=code, expect=expect, fixture=fixture), Copy(fixture, operations) as project:
                 exit_code, result = run(["--project", str(project), *case["args"]])
-                found = [f for f in result["findings"] if f["rule"] == code and f["severity"] == expect]
+                found = [f for f in result["findings"] if f["rule"] == code and f["severity"] == expect
+                         and f["file"] == case.get("file", f["file"]) and f["line"] == case.get("line", f["line"])]
                 self.assertTrue(found, f"{code} did not report {expect}: {result['findings']}")
                 self.assertEqual(exit_code, 1 if expect == "blocking" else 0, f"{code}: {result['findings']}")
 
@@ -184,6 +218,40 @@ class GatesAndProfiles(unittest.TestCase):
             self.assertNotIn("uc-has-ac", rules, "UC-2 is Should: a light profile asks AC of Must only")
             self.assertTrue(blocking(result, "matrix-stale"))
             self.assertEqual(code, 1)
+
+
+class Parts(unittest.TestCase):
+    """A deliverable split into parts (spec contract § 3.1)."""
+
+    P2 = "design/02-functional-requirements/02-cancellation.md"
+
+    def test_threshold_in_a_part_takes_the_gate_of_its_deliverable(self):
+        operations = [("replace", self.P2, '  Then the court "C1" is free on 2026-03-10 at 18:00\n```\n',
+                       '  Then the court "C1" is free on 2026-03-10 at 18:00\n```\n\n'
+                       "| Event | Delay |\n|---|---|\n| Late cancellation | [threshold to be set] |\n")]
+        with Copy("valid-parts-en", operations) as project:
+            code, result = run(["--project", str(project)])
+            found = blocking(result, "threshold-has-od")
+            self.assertEqual([(f["file"], f["line"], f["gate"]) for f in found],
+                             [("02-functional-requirements/02-cancellation.md", 40, "G2")])
+            self.assertEqual(code, 1)
+
+    def test_an_unlisted_part_is_still_read(self):
+        operations = [("replace", "design/02-functional-requirements.md",
+                       "- [Cancellation](02-functional-requirements/02-cancellation.md): UC-2 and its criterion.\n", "")]
+        with Copy("valid-parts-en", operations) as project:
+            code, result = run(["--project", str(project)])
+            self.assertEqual(code, 0, result["findings"])
+            self.assertIn("UC-2", {e["id"] for e in result["elements"]})
+
+    def test_a_subfolder_is_not_read(self):
+        with Copy("valid-parts-en") as project:
+            nested = project / "design" / "02-functional-requirements" / "draft"
+            nested.mkdir()
+            (nested / "notes.md").write_text("### UC-1 — Book a court\n", encoding="utf-8")
+            code, result = run(["--project", str(project)])
+            self.assertEqual(code, 0, result["findings"])
+            self.assertEqual(result["summary"]["warning"], 0)
 
 
 class ExitCodes(unittest.TestCase):

@@ -18,6 +18,11 @@ Priority: *Must* if relaxing the rule produces an unrecoverable or silent error;
      A link is written by the element that depends on the other: a rule cites its use cases,
      a criterion cites what it verifies; the reverse links are computed in traceability.md. -->
 
+<!-- A long deliverable can be split into parts (spec contract § 3.1): put blocks in files
+     `02-functional-requirements/<part>.md`, read in alphabetical order, and list each part
+     in this file with a link. This file keeps its header and the use case inventory; a part
+     holds blocks and has no header. -->
+
 ## 2. Actors
 
 | Actor | Stakeholder | Description |

@@ -25,12 +25,12 @@ The contract belongs to the guide. It names no tool, no orchestrator and no BDD 
 ## 2. Version
 
 1. A project declares the version of the contract its deliverables follow in `design.config.yaml`: `spec_format: 1`. This number is the **major** version. A tool **must** refuse a design whose `spec_format` it does not know, or that declares none.
-2. The guide numbers the contract `major.minor` (`contract_version` in `spec-contract.json`; version 1.0 today).
+2. The guide numbers the contract `major.minor` (`contract_version` in `spec-contract.json`; version 1.1 today).
 3. Within a major version, a consumer can rely on the following:
    - **Grammar**: definition sites, field labels, column headers, the closed values of the vocabulary and the Gherkin subset are not removed or renamed.
    - **Codes**: the rule codes and the exit codes of the validator are not removed or renamed.
    - **JSON (JavaScript Object Notation) output**: its keys are not removed or renamed. A new key can appear.
-   - **Verdicts**: a minor version adds a new rule as a warning. The rule becomes blocking only at the next major version. One exception: a minor version may bring blocking rules for the gates that no earlier version of the same major version checked. Version 1.0 checks G1 to G3, plus the architecture decision records (§ 14).
+   - **Verdicts**: a minor version adds a new rule as a warning. The rule becomes blocking only at the next major version. One exception: a minor version may bring blocking rules for the gates that no earlier version of the same major version checked. Versions 1.0 and 1.1 check G1 to G3, plus the architecture decision records (§ 14).
 
    A warning is reported with the severity `warning` and never changes the exit code. In `spec-contract.json`, a rule that warns carries `"warning": true`.
 4. Removing or renaming any of these is a new major version. The guide then describes the migration from the previous one.
@@ -56,9 +56,29 @@ Each identifier is **defined** in exactly one place, its definition site. Everyw
 | `QS-n` | `03-quality-requirements.md`, heading `### QS-n — Title` | Block | G3 | Element |
 | `ADR-nnnn` | `adr/ADR-nnnn-title.md`, one file per decision | File | G6 | ADR |
 
+A block is defined in its deliverable: the file that the table names, or one of its parts (§ 3.1).
+
 The use case inventory of `02-functional-requirements.md` is not a definition: it lists the identifier and the title of each use case, and the validator checks that it matches the blocks. The headings `### UC-n — …` of phases 5 and 6 are references.
 
 The statuses of each cycle are those of [§ 9 of the principles](00-principles.md#9-statuses). The source cycle is: To be transposed → Transposed → Archived.
+
+### 3.1 Parts of a deliverable
+
+A long deliverable can be split into parts. Next to its **entry file** `NN-name.md`, the folder `NN-name/` holds its **parts**: the `.md` files directly in that folder, read after the entry file in alphabetical order. Subfolders are not read. The entry file and its parts together form the deliverable that its gate approves. A deliverable without that folder is read as before.
+
+1. **The entry file** keeps the header table (status, version, date, gate), the registers, and every other table or list that the contract reads outside a block: the use case inventory of `02-functional-requirements.md`, the out-of-scope list of `01-scoping.md`, and the load profile, quality coverage and utility tree of `03-quality-requirements.md`.
+2. **The entry file lists its parts**: each part is the target of an inline Markdown link, of the form shown below, outside code and comments, with a path relative to the entry file. A reference-style link does not list a part.
+
+   ```markdown
+   ## Parts
+
+   - [Booking](02-functional-requirements/01-booking.md)
+   - [Venue](02-functional-requirements/09-venue.md)
+   ```
+
+   A part that no link of the entry file names is still read, and `part-unlisted` reports it. A link into the folder that leads to none of its parts is reported by `part-missing`.
+3. **A part** holds blocks (§ 4.1), with free prose and tables between them. It has no header table: the status of the entry file is the status of the whole deliverable.
+4. **A block** may be written in the entry file or in any part. The rest of the contract applies to the deliverable as a whole: each identifier is defined once across the entry file and all its parts (`id-duplicate`), and the use case inventory is compared with the use cases of every part. The format of the blocks, the links, the matrix of `traceability.md` and the tracing of tests by identifier do not change.
 
 ## 4. Writing an element
 
@@ -114,7 +134,7 @@ A status, a priority, a profile or a gate decision is a **closed value written a
    | Gate | Linked open ODs | `OD` |
 
 2. A link field lists its identifiers one by one. A range (`OD-1 to OD-4`) is a violation there; it stays allowed in prose.
-3. Every identifier cited in a field or a table cell, link or not, must lead to a defined element. An example `BR-7.E2` must exist under `BR-7`. Version 1.0 checks this for the prefixes it defines (§ 3); `BC`, `T`, `SLO`, `FF` and `INC` are checked from the minor version that brings them.
+3. Every identifier cited in a field or a table cell, link or not, must lead to a defined element. An example `BR-7.E2` must exist under `BR-7`. Versions 1.0 and 1.1 check this for the prefixes they define (§ 3); `BC`, `T`, `SLO`, `FF` and `INC` are checked from the minor version that brings them.
 4. The grammar of [§ 8.2 of the principles](00-principles.md#82-format-rules) holds: no leading zero, `ADR-nnnn` on four digits, `INC-0` as the only zero.
 5. An example reads `X-n.Ek (kind) — text`, under the field Examples of its element. The kind is `nominal`, `boundary` or `failure`; in French, `nominal`, `limite` or `échec`.
 6. In the code, where a hyphen is not allowed, an identifier is written with underscores: `BR_7_E2` in a test name, `AC_11`. A Gherkin tag keeps the hyphen: `@AC-11`.
@@ -176,14 +196,14 @@ Gate rows:
 
 ## 9. Traceability
 
-`traceability.md` has a **generated block** between `<!-- spec-contract:matrix:begin 1.0 -->` and `<!-- spec-contract:matrix:end -->`. The begin marker carries the version of the contract that generated the block. The validator computes it from the links of the elements, and writes it with `--write-matrix`. The block holds:
+`traceability.md` has a **generated block** between `<!-- spec-contract:matrix:begin 1.1 -->` and `<!-- spec-contract:matrix:end -->`. The begin marker carries the version of the contract that generated the block. The validator computes it from the links of the elements, and writes it with `--write-matrix`. The block holds:
 
 - the use cases, with their objectives, rules, criteria and interaction requirements;
 - the rules and interaction requirements, with their use cases, examples and criteria;
 - the quality scenarios, with their origins and their ADRs;
 - the orphans: elements that lack a link they should have.
 
-The block is never edited by hand. The validator fails while the block is out of date. A block generated under another version of the contract only raises a warning: a minor version may change its layout, and regenerating it is enough.
+The block is never edited by hand. The validator fails while the block is out of date. A block that differs only by the version of its begin marker is up to date. A block generated under another version of the contract and whose content differs only raises a warning: a minor version may change its layout, and regenerating it is enough.
 
 The rest of the file is written by hand: the threats (until phase 9 enters the contract), the mapping of transposed sources ([§ 16.2 of the principles](00-principles.md#162-transposition)), and the decision taken for each orphan. Tests are traced in the code, by the identifier each test cites.
 
@@ -194,6 +214,8 @@ A rule is either **always** checked, because it concerns form, or **tied to a ga
 | Code | Gate | ★ | What fails |
 |---|---|---|---|
 | `file-missing` | — | ★ | `STATE.md`, `traceability.md` or the deliverable of an approved gate is missing |
+| `part-missing` | — | ★ | The entry file of a deliverable links to a part that is not a `.md` file directly in its folder (a warning until `spec_format` 2) |
+| `part-unlisted` | — | ★ | A part of a deliverable is not linked from its entry file (a warning until `spec_format` 2) |
 | `table-malformed` | — | ★ | A register is missing, or its header or the cell count of a row is not the contract's |
 | `id-malformed` | — | ★ | An identifier breaks the grammar (§ 5.4), or a link field holds an unknown prefix |
 | `id-duplicate` | — | ★ | An identifier is defined twice |
@@ -241,6 +263,7 @@ python3 scripts/check_design.py DESIGN_DIR --config FILE [same options]
 3. **Outputs.**
    - **Human output** (the default): one line per finding, `file:line: severity [rule gate] message`, then a summary. The severity is `blocking`, `warning`, `waived` or `pending`. Pending findings are listed with `--pending`.
    - **JSON output** (`--format json`): always produced, errors included. It holds the version, the verdict, the exit code, the profile, the current phase, the gates and their waivers, the findings (rule, severity, gate, element, file, line, message) and the elements. Each element comes with its canonical fields, its links, its examples and, for a criterion, the canonical form of its scenario.
+4. **Places.** The file of a finding or of an element is its path relative to `DESIGN_DIR`, and its line is the line in that file. In a part, the path names the part: `02-functional-requirements/09-venue.md`.
 
 | Exit code | Meaning |
 |---|---|
@@ -249,7 +272,7 @@ python3 scripts/check_design.py DESIGN_DIR --config FILE [same options]
 | 2 | Input error: directory, configuration or contract unreadable, unknown language |
 | 3 | Format error: no `spec_format`, or one this validator does not read |
 
-The fixtures `scripts/tests/fixtures/valid-en` and `valid-fr` pass, and their expected JSON outputs (`*.expected.json`) give the result to reproduce. The invalid designs are in `scripts/tests/fixtures/mutations.json`: each case edits a copy of `valid-en` and names the rule that must then fail, with its severity. Every rule of the catalog has at least one such case. Together, these files are the conformance suite against which another implementation of the contract can test itself. The tests (`python3 -m unittest discover -s scripts/tests`) replay them.
+The fixtures `scripts/tests/fixtures/valid-en` and `valid-fr` pass, and so do `valid-parts-en` and `valid-parts-fr`, the same designs with their functional requirements split into parts. Their expected JSON outputs (`*.expected.json`) give the result to reproduce. The invalid designs are in `scripts/tests/fixtures/mutations.json`: each case edits a copy of `valid-en`, or of the fixture it names, and names the rule that must then fail, with its severity; some cases also give the file and the line of the finding. Every rule of the catalog has at least one such case, with the severity of the catalog. Together, these files are the conformance suite against which another implementation of the contract can test itself. The tests (`python3 -m unittest discover -s scripts/tests`) replay them.
 
 ## 12. What the validator does not prove
 
@@ -275,12 +298,14 @@ A design written before the contract moves to it without renumbering anything:
 
 A migration of pure form keeps the status of an approved deliverable, provided it changes the meaning of no element. Examples: a column added, a label normalized, a status moved from the prose to its column. The migration is recorded in the log of `STATE.md`, and the decision-maker reads its diff. A change of meaning follows [§ 14 of the principles](00-principles.md#14-going-back-and-change-management).
 
-## 14. Scope of version 1.0
+## 14. Scope of version 1.1
 
-Version 1.0 covers:
+Version 1.1 covers:
 
 - phases 1 to 3;
 - `STATE.md` and `traceability.md`;
 - the architecture decision records.
 
-The elements of phases 4 to 12 (`BC-n`, `T-n`, `SLO-n`, `FF-n`, `INC-n`), their checklists and the rules of § 12 that need them come in a minor version. Under the rule of § 2.3, that version may bring blocking rules for G4 to G12, which no earlier version checked.
+It adds to version 1.0 the parts of a deliverable (§ 3.1), with the rules `part-missing` and `part-unlisted`.
+
+The elements of phases 4 to 12 (`BC-n`, `T-n`, `SLO-n`, `FF-n`, `INC-n`), their checklists and the rules of § 12 that need them come in a later minor version. Under the rule of § 2.3, that version may bring blocking rules for G4 to G12, which no earlier version checked.

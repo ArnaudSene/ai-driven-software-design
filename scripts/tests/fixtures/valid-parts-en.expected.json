@@ -1,0 +1,704 @@
+{
+  "contract": {
+    "spec_format": 1,
+    "contract_version": "1.1"
+  },
+  "verdict": "valid",
+  "exit_code": 0,
+  "errors": [],
+  "language": "en",
+  "profile": "product",
+  "current_phase": 4,
+  "target_gate": null,
+  "gates": {
+    "G1": {
+      "approved": true,
+      "date": "2026-01-10",
+      "waivers": []
+    },
+    "G2": {
+      "approved": true,
+      "date": "2026-01-15",
+      "waivers": []
+    },
+    "G3": {
+      "approved": true,
+      "date": "2026-01-20",
+      "waivers": [
+        {
+          "element": "QS-2",
+          "rule": null,
+          "reason": "its measure waits for the first increment"
+        }
+      ]
+    },
+    "G4": {
+      "approved": false,
+      "date": null,
+      "waivers": []
+    }
+  },
+  "summary": {
+    "blocking": 0,
+    "warning": 0,
+    "waived": 2,
+    "pending": 0
+  },
+  "findings": [
+    {
+      "rule": "field-empty",
+      "severity": "waived",
+      "gate": "G3",
+      "element": "QS-2",
+      "file": "03-quality-requirements.md",
+      "line": 54,
+      "message": "QS-2: 'Response measure' is empty"
+    },
+    {
+      "rule": "qs-measure",
+      "severity": "waived",
+      "gate": "G3",
+      "element": "QS-2",
+      "file": "03-quality-requirements.md",
+      "line": 54,
+      "message": "QS-2 has no response measure"
+    }
+  ],
+  "elements": [
+    {
+      "id": "SH-1",
+      "type": "SH",
+      "title": null,
+      "file": "01-scoping.md",
+      "line": 17,
+      "status": "approved",
+      "fields": {
+        "name": "Club members",
+        "layer": "product",
+        "interest": "Book a court at any hour",
+        "influence": "Medium",
+        "representative": "the members' delegate",
+        "status": "Approved"
+      },
+      "links": {}
+    },
+    {
+      "id": "SH-2",
+      "type": "SH",
+      "title": null,
+      "file": "01-scoping.md",
+      "line": 18,
+      "status": "approved",
+      "fields": {
+        "name": "Club desk",
+        "layer": "organization",
+        "interest": "Fewer phone calls",
+        "influence": "High",
+        "representative": "the desk manager",
+        "status": "Approved"
+      },
+      "links": {}
+    },
+    {
+      "id": "BO-1",
+      "type": "BO",
+      "title": null,
+      "file": "01-scoping.md",
+      "line": 30,
+      "status": "approved",
+      "fields": {
+        "objective": "Move bookings online",
+        "indicator": "Share of bookings made online",
+        "starting_value": "0 %",
+        "target": "[threshold to be set] (OD-1)",
+        "deadline": "End of 2026",
+        "source": "SH-2, interview of 2026-01-04",
+        "status": "Approved"
+      },
+      "links": {}
+    },
+    {
+      "id": "BO-2",
+      "type": "BO",
+      "title": null,
+      "file": "01-scoping.md",
+      "line": 31,
+      "status": "approved",
+      "fields": {
+        "objective": "Free the desk at peak hours",
+        "indicator": "Phone calls per day at the desk",
+        "starting_value": "40 (SRC-1 § 2)",
+        "target": "10",
+        "deadline": "End of 2026",
+        "source": "SH-2",
+        "status": "Approved"
+      },
+      "links": {}
+    },
+    {
+      "id": "BO-3",
+      "type": "BO",
+      "title": null,
+      "file": "01-scoping.md",
+      "line": 32,
+      "status": "abandoned",
+      "fields": {
+        "objective": "Sell lessons online",
+        "indicator": "—",
+        "starting_value": "—",
+        "target": "—",
+        "deadline": "—",
+        "source": "SH-2",
+        "status": "Abandoned (2026-01-08: out of the first version)"
+      },
+      "links": {}
+    },
+    {
+      "id": "C-1",
+      "type": "C",
+      "title": null,
+      "file": "01-scoping.md",
+      "line": 51,
+      "status": "approved",
+      "fields": {
+        "constraint": "A booking slot lasts one hour",
+        "type": "organization",
+        "source": "SRC-1 § 3",
+        "negotiable": "No",
+        "status": "Approved"
+      },
+      "links": {}
+    },
+    {
+      "id": "H-1",
+      "type": "H",
+      "title": null,
+      "file": "STATE.md",
+      "line": 47,
+      "status": "to_be_verified",
+      "fields": {
+        "hypothesis": "Members book from a phone",
+        "source": "SH-1, interview of 2026-01-04",
+        "verification": "Survey before phase 5",
+        "status": "To be verified"
+      },
+      "links": {}
+    },
+    {
+      "id": "R-1",
+      "type": "R",
+      "title": null,
+      "file": "STATE.md",
+      "line": 53,
+      "status": "open",
+      "fields": {
+        "risk": "The club's network is slow at peak hours",
+        "type": "technical",
+        "probability": "Medium",
+        "impact": "Medium",
+        "response": "reduce",
+        "action": "measure in phase 6",
+        "increment": "",
+        "status": "Open"
+      },
+      "links": {
+        "increment": []
+      }
+    },
+    {
+      "id": "OD-1",
+      "type": "OD",
+      "title": null,
+      "file": "STATE.md",
+      "line": 39,
+      "status": "open",
+      "fields": {
+        "question": "Target share of courts booked online",
+        "options": "a) [threshold to be set]",
+        "recommendation": "Measure first",
+        "blocks": "BO-1",
+        "owner": "decision-maker",
+        "due": "Phase 3",
+        "status": "Open",
+        "resolution": ""
+      },
+      "links": {
+        "blocks": [
+          "BO-1"
+        ],
+        "resolution": []
+      }
+    },
+    {
+      "id": "OD-2",
+      "type": "OD",
+      "title": null,
+      "file": "STATE.md",
+      "line": 40,
+      "status": "open",
+      "fields": {
+        "question": "Maximum confirmation time",
+        "options": "a) to measure on the club's network",
+        "recommendation": "a",
+        "blocks": "QS-1",
+        "owner": "decision-maker",
+        "due": "Phase 6",
+        "status": "Open",
+        "resolution": ""
+      },
+      "links": {
+        "blocks": [
+          "QS-1"
+        ],
+        "resolution": []
+      }
+    },
+    {
+      "id": "OD-3",
+      "type": "OD",
+      "title": null,
+      "file": "STATE.md",
+      "line": 41,
+      "status": "resolved",
+      "fields": {
+        "question": "Is a booking limit per week needed?",
+        "options": "a) yes; b) no",
+        "recommendation": "a",
+        "blocks": "BR-2",
+        "owner": "decision-maker",
+        "due": "Phase 2",
+        "status": "Resolved",
+        "resolution": "→ BR-2 (decision-maker, 2026-01-14)"
+      },
+      "links": {
+        "blocks": [
+          "BR-2"
+        ],
+        "resolution": [
+          "BR-2"
+        ]
+      }
+    },
+    {
+      "id": "SRC-1",
+      "type": "SRC",
+      "title": null,
+      "file": "STATE.md",
+      "line": 20,
+      "status": "transposed",
+      "fields": {
+        "title": "Club rules, 2026 edition",
+        "location": "`club-rules.md`",
+        "version_read": "2026-01-02",
+        "phases_fed": "1, 2",
+        "status": "Transposed"
+      },
+      "links": {}
+    },
+    {
+      "id": "UC-1",
+      "type": "UC",
+      "title": "Book a court",
+      "file": "02-functional-requirements/01-booking.md",
+      "line": 5,
+      "status": "approved",
+      "priority": "must",
+      "fields": {
+        "status": "Approved",
+        "primary_actor": "Member (SH-1)",
+        "goal": "Hold a free court at a chosen hour.",
+        "business_objectives": "BO-1, BO-2",
+        "preconditions": "The member is signed in.",
+        "success_guarantees": "The court is held for the member.",
+        "minimal_guarantees": "No court is held twice.",
+        "priority": "Must — a double booking is silent until the members meet on the court.",
+        "nominal_scenario": "1. The member picks a free slot.\n  2. The system holds the court and confirms.",
+        "extensions": "- 2a. If the slot was taken in the meantime, then the system says so and shows the free slots."
+      },
+      "links": {
+        "business_objectives": [
+          "BO-1",
+          "BO-2"
+        ]
+      }
+    },
+    {
+      "id": "UC-2",
+      "type": "UC",
+      "title": "Cancel a booking",
+      "file": "02-functional-requirements/02-cancellation.md",
+      "line": 5,
+      "status": "approved",
+      "priority": "should",
+      "fields": {
+        "status": "Approved",
+        "primary_actor": "Member (SH-1)",
+        "goal": "Free a court booked by mistake.",
+        "business_objectives": "BO-1",
+        "preconditions": "The member holds a booking.",
+        "success_guarantees": "The court is free again.",
+        "minimal_guarantees": "The booking is either kept or cancelled, never half.",
+        "priority": "Should",
+        "nominal_scenario": "1. The member cancels the booking.\n  2. The system frees the court.",
+        "extensions": "- 1a. If the slot has started, then the system refuses."
+      },
+      "links": {
+        "business_objectives": [
+          "BO-1"
+        ]
+      }
+    },
+    {
+      "id": "UC-3",
+      "type": "UC",
+      "title": "Book a lesson",
+      "file": "02-functional-requirements.md",
+      "line": 32,
+      "status": "approved",
+      "priority": "wont",
+      "fields": {
+        "status": "Approved",
+        "primary_actor": "Member (SH-1)",
+        "goal": "Book a lesson with a coach.",
+        "business_objectives": "BO-2",
+        "preconditions": "—",
+        "success_guarantees": "—",
+        "minimal_guarantees": "—",
+        "priority": "Won't — lessons stay at the desk in this version.",
+        "nominal_scenario": "—",
+        "extensions": "—"
+      },
+      "links": {
+        "business_objectives": [
+          "BO-2"
+        ]
+      }
+    },
+    {
+      "id": "BR-1",
+      "type": "BR",
+      "title": "One court per slot",
+      "file": "02-functional-requirements/01-booking.md",
+      "line": 23,
+      "status": "approved",
+      "priority": "must",
+      "fields": {
+        "status": "Approved",
+        "rule": "When a member books a slot, the system must refuse it if the court is already held for that slot.",
+        "fit_criterion": "two bookings of the same court for the same slot never both succeed.",
+        "examples": "- BR-1.E1 (nominal) — Given court C1 free at 18:00, when Alice books it, then the booking succeeds.\n  - BR-1.E2 (boundary) — Given Alice and Bob booking court C1 at 18:00 at the same second, when both requests arrive, then one succeeds and the other is refused.\n  - BR-1.E3 (failure) — Given court C1 held by Bob at 18:00, when Alice books it, then the booking is refused.",
+        "source": "SRC-1 § 3",
+        "rationale": "two members on one court is the complaint the desk hears most.",
+        "priority": "Must — a double booking is silent until the members meet on the court.",
+        "use_cases": "UC-1"
+      },
+      "links": {
+        "use_cases": [
+          "UC-1"
+        ]
+      },
+      "examples": [
+        {
+          "id": "BR-1.E1",
+          "kind": "nominal",
+          "text": "Given court C1 free at 18:00, when Alice books it, then the booking succeeds."
+        },
+        {
+          "id": "BR-1.E2",
+          "kind": "boundary",
+          "text": "Given Alice and Bob booking court C1 at 18:00 at the same second, when both requests arrive, then one succeeds and the other is refused."
+        },
+        {
+          "id": "BR-1.E3",
+          "kind": "failure",
+          "text": "Given court C1 held by Bob at 18:00, when Alice books it, then the booking is refused."
+        }
+      ]
+    },
+    {
+      "id": "BR-2",
+      "type": "BR",
+      "title": "Weekly limit",
+      "file": "02-functional-requirements/01-booking.md",
+      "line": 37,
+      "status": "approved",
+      "priority": "should",
+      "fields": {
+        "status": "Approved",
+        "rule": "The system must refuse a booking beyond three per member and per week.",
+        "fit_criterion": "a fourth booking in the same week is refused.",
+        "examples": "- BR-2.E1 (nominal) — Given Alice with two bookings this week, when she books a third, then it succeeds.",
+        "source": "decision-maker, 2026-01-14 (OD-3)",
+        "rationale": "courts are scarce at peak hours.",
+        "priority": "Should",
+        "use_cases": "UC-1"
+      },
+      "links": {
+        "use_cases": [
+          "UC-1"
+        ]
+      },
+      "examples": [
+        {
+          "id": "BR-2.E1",
+          "kind": "nominal",
+          "text": "Given Alice with two bookings this week, when she books a third, then it succeeds."
+        }
+      ]
+    },
+    {
+      "id": "BR-3",
+      "type": "BR",
+      "title": "Lesson price",
+      "file": "02-functional-requirements.md",
+      "line": 45,
+      "status": "abandoned",
+      "priority": "wont",
+      "fields": {
+        "status": "Abandoned (2026-01-08, with UC-3)",
+        "rule": "—",
+        "fit_criterion": "—",
+        "examples": "",
+        "source": "SH-2",
+        "rationale": "—",
+        "priority": "Won't",
+        "use_cases": "UC-3"
+      },
+      "links": {
+        "use_cases": [
+          "UC-3"
+        ]
+      }
+    },
+    {
+      "id": "IR-1",
+      "type": "IR",
+      "title": "See the free slots",
+      "file": "02-functional-requirements/01-booking.md",
+      "line": 51,
+      "status": "approved",
+      "priority": "should",
+      "fields": {
+        "status": "Approved",
+        "requirement": "When the member opens the booking, the user must be able to see the free slots of the day.",
+        "fit_criterion": "every free slot of the day is shown.",
+        "examples": "- IR-1.E1 (nominal) — Given three free slots, when the member opens the booking, then the three slots are shown.\n  - IR-1.E2 (boundary) — Given no free slot, when the member opens the booking, then the member is told so.",
+        "source": "SH-1",
+        "rationale": "a member picks a slot by sight.",
+        "priority": "Should",
+        "use_cases": "UC-1"
+      },
+      "links": {
+        "use_cases": [
+          "UC-1"
+        ]
+      },
+      "examples": [
+        {
+          "id": "IR-1.E1",
+          "kind": "nominal",
+          "text": "Given three free slots, when the member opens the booking, then the three slots are shown."
+        },
+        {
+          "id": "IR-1.E2",
+          "kind": "boundary",
+          "text": "Given no free slot, when the member opens the booking, then the member is told so."
+        }
+      ]
+    },
+    {
+      "id": "AC-1",
+      "type": "AC",
+      "title": "A member books a free court",
+      "file": "02-functional-requirements/01-booking.md",
+      "line": 66,
+      "status": "approved",
+      "fields": {
+        "status": "Approved",
+        "verifies": "UC-1, BR-1"
+      },
+      "links": {
+        "verifies": [
+          "UC-1",
+          "BR-1"
+        ]
+      },
+      "gherkin": {
+        "tags": [
+          "@AC-1"
+        ],
+        "title": "A member books a free court",
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "a member \"alice\" with no booking this week",
+            "table": null,
+            "doc_string": null
+          },
+          {
+            "keyword": "And",
+            "text": "the court \"C1\" is free on 2026-03-10 at 18:00",
+            "table": null,
+            "doc_string": null
+          },
+          {
+            "keyword": "When",
+            "text": "\"alice\" books the court \"C1\" on 2026-03-10 at 18:00",
+            "table": null,
+            "doc_string": null
+          },
+          {
+            "keyword": "Then",
+            "text": "the booking is confirmed",
+            "table": null,
+            "doc_string": null
+          },
+          {
+            "keyword": "And",
+            "text": "the confirmation reads:",
+            "table": null,
+            "doc_string": "Court C1, 2026-03-10, 18:00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "AC-2",
+      "type": "AC",
+      "title": "A member cancels a booking",
+      "file": "02-functional-requirements/02-cancellation.md",
+      "line": 23,
+      "status": "approved",
+      "fields": {
+        "status": "Approved",
+        "verifies": "UC-2"
+      },
+      "links": {
+        "verifies": [
+          "UC-2"
+        ]
+      },
+      "gherkin": {
+        "tags": [
+          "@AC-2"
+        ],
+        "title": "A member cancels a booking",
+        "steps": [
+          {
+            "keyword": "Given",
+            "text": "the bookings:",
+            "table": [
+              [
+                "member",
+                "court",
+                "slot"
+              ],
+              [
+                "alice",
+                "C1",
+                "2026-03-10 18:00"
+              ]
+            ],
+            "doc_string": null
+          },
+          {
+            "keyword": "When",
+            "text": "\"alice\" cancels her booking of the court \"C1\"",
+            "table": null,
+            "doc_string": null
+          },
+          {
+            "keyword": "Then",
+            "text": "the court \"C1\" is free on 2026-03-10 at 18:00",
+            "table": null,
+            "doc_string": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "QS-1",
+      "type": "QS",
+      "title": "Fast confirmation",
+      "file": "03-quality-requirements.md",
+      "line": 30,
+      "status": "approved",
+      "priority": "must",
+      "fields": {
+        "status": "Approved",
+        "characteristic": "Performance efficiency › time behaviour",
+        "source": "a member",
+        "stimulus": "books a court",
+        "environment": "Saturday morning peak",
+        "artifact": "the booking service",
+        "response": "the booking is confirmed",
+        "response_measure": "95 % of confirmations in less than [threshold to be set] seconds",
+        "rationale": "a slow answer makes members call the desk again.",
+        "priority": "Must",
+        "links": "BO-2, C-1",
+        "od": "OD-2"
+      },
+      "links": {
+        "links": [
+          "BO-2",
+          "C-1"
+        ],
+        "od": [
+          "OD-2"
+        ]
+      }
+    },
+    {
+      "id": "QS-2",
+      "type": "QS",
+      "title": "First booking without help",
+      "file": "03-quality-requirements.md",
+      "line": 45,
+      "status": "approved",
+      "priority": "should",
+      "fields": {
+        "status": "Approved",
+        "characteristic": "Interaction capability › learnability",
+        "source": "a new member",
+        "stimulus": "books for the first time",
+        "environment": "on a phone",
+        "artifact": "the booking journey",
+        "response": "the booking is done without help",
+        "response_measure": "",
+        "rationale": "members who need help call the desk.",
+        "priority": "Should",
+        "links": "BO-2, IR-1"
+      },
+      "links": {
+        "links": [
+          "BO-2",
+          "IR-1"
+        ]
+      }
+    },
+    {
+      "id": "ADR-0001",
+      "type": "ADR",
+      "title": "Slots are fixed one-hour periods",
+      "file": "adr/ADR-0001-one-hour-slots.md",
+      "line": 1,
+      "status": "accepted",
+      "fields": {
+        "status": "Accepted",
+        "date": "2026-01-20",
+        "decision_maker": "the desk manager",
+        "supersedes": "—",
+        "superseded_by": "—",
+        "requirements": "C-1, QS-1"
+      },
+      "links": {
+        "supersedes": [],
+        "superseded_by": [],
+        "requirements": [
+          "C-1",
+          "QS-1"
+        ]
+      }
+    }
+  ]
+}

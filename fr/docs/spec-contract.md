@@ -25,12 +25,12 @@ Le contrat appartient au guide. Il ne nomme aucun outil, aucun orchestrateur et 
 ## 2. Version
 
 1. Un projet déclare la version du contrat que suivent ses livrables dans `design.config.yaml` : `spec_format: 1`. Ce nombre est la version **majeure**. Un outil **doit** refuser une conception dont il ne connaît pas le `spec_format`, ou qui n'en déclare aucun.
-2. Le guide numérote le contrat `majeure.mineure` (`contract_version` dans `spec-contract.json` ; version 1.0 aujourd'hui).
+2. Le guide numérote le contrat `majeure.mineure` (`contract_version` dans `spec-contract.json` ; version 1.1 aujourd'hui).
 3. Dans une même version majeure, un consommateur peut compter sur ce qui suit :
    - **Grammaire** : les lieux de définition, les libellés de champs, les en-têtes de colonnes, les valeurs fermées du vocabulaire et le sous-ensemble de Gherkin ne sont ni retirés ni renommés.
    - **Codes** : les codes de règle et les codes de sortie du validateur ne sont ni retirés ni renommés.
    - **Sortie JSON** (JavaScript Object Notation) : ses clés ne sont ni retirées ni renommées. Une nouvelle clé peut apparaître.
-   - **Verdicts** : une version mineure ajoute une nouvelle règle comme avertissement. La règle ne devient bloquante qu'à la version majeure suivante. Une exception : une version mineure peut apporter des règles bloquantes pour les gates qu'aucune version antérieure de la même majeure ne vérifiait. La version 1.0 vérifie G1 à G3, plus les registres de décision d'architecture (§ 14).
+   - **Verdicts** : une version mineure ajoute une nouvelle règle comme avertissement. La règle ne devient bloquante qu'à la version majeure suivante. Une exception : une version mineure peut apporter des règles bloquantes pour les gates qu'aucune version antérieure de la même majeure ne vérifiait. Les versions 1.0 et 1.1 vérifient G1 à G3, plus les registres de décision d'architecture (§ 14).
 
    Un avertissement est rapporté avec la gravité `warning` et ne change jamais le code de sortie. Dans `spec-contract.json`, une règle qui avertit porte `"warning": true`.
 4. Retirer ou renommer l'un de ces éléments fait une nouvelle version majeure. Le guide décrit alors la migration depuis la précédente.
@@ -56,9 +56,29 @@ Chaque identifiant est **défini** à un seul endroit, son lieu de définition. 
 | `QS-n` | `03-quality-requirements.md`, titre `### QS-n — Titre` | Bloc | G3 | Élément |
 | `ADR-nnnn` | `adr/ADR-nnnn-titre.md`, un fichier par décision | Fichier | G6 | ADR |
 
+Un bloc est défini dans son livrable : le fichier que nomme le tableau, ou l'une de ses parties (§ 3.1).
+
 L'inventaire des cas d'utilisation de `02-functional-requirements.md` n'est pas une définition : il donne l'identifiant et le titre de chaque cas d'utilisation, et le validateur vérifie qu'il correspond aux blocs. Les titres `### UC-n — …` des phases 5 et 6 sont des références.
 
 Les statuts de chaque cycle sont ceux du [§ 9 des principes](00-principles.md#9-statuts). Le cycle d'une source est : À transposer → Transposée → Archivée.
+
+### 3.1 Parties d'un livrable
+
+Un livrable long peut se découper en parties. À côté de son **fichier d'entrée** `NN-name.md`, le dossier `NN-name/` contient ses **parties** : les fichiers `.md` placés directement dans ce dossier, lus après le fichier d'entrée dans l'ordre alphabétique. Les sous-dossiers ne sont pas lus. Le fichier d'entrée et ses parties forment ensemble le livrable que valide sa gate. Un livrable sans ce dossier se lit comme avant.
+
+1. **Le fichier d'entrée** garde le tableau d'en-tête (statut, version, date, gate), les registres, et tout autre tableau ou liste que le contrat lit hors d'un bloc : l'inventaire des cas d'utilisation de `02-functional-requirements.md`, la liste du hors-périmètre de `01-scoping.md`, et le profil de charge, la couverture qualité et l'arbre d'utilité de `03-quality-requirements.md`.
+2. **Le fichier d'entrée liste ses parties** : chaque partie est la cible d'un lien Markdown en ligne, de la forme montrée ci-dessous, hors du code et des commentaires, avec un chemin relatif au fichier d'entrée. Un lien par référence ne liste pas une partie.
+
+   ```markdown
+   ## Parties
+
+   - [Réservation](02-functional-requirements/01-reservation.md)
+   - [Site](02-functional-requirements/09-site.md)
+   ```
+
+   Une partie qu'aucun lien du fichier d'entrée ne nomme est lue quand même, et `part-unlisted` la signale. Un lien vers le dossier qui ne mène à aucune de ses parties est signalé par `part-missing`.
+3. **Une partie** contient des blocs (§ 4.1), avec de la prose et des tableaux libres entre eux. Elle n'a pas de tableau d'en-tête : le statut du fichier d'entrée est celui du livrable entier.
+4. **Un bloc** peut s'écrire dans le fichier d'entrée ou dans n'importe quelle partie. Le reste du contrat s'applique au livrable entier : chaque identifiant est défini une seule fois sur l'ensemble du fichier d'entrée et de ses parties (`id-duplicate`), et l'inventaire des cas d'utilisation se compare aux cas d'utilisation de toutes les parties. Le format des blocs, les liens, la matrice de `traceability.md` et le traçage des tests par identifiant ne changent pas.
 
 ## 4. Écrire un élément
 
@@ -114,7 +134,7 @@ Un statut, une priorité, un profil ou une décision de gate est une **valeur fe
    | Gate | OD rattachées | `OD` |
 
 2. Un champ de lien donne ses identifiants un par un. Une plage (`OD-1 à OD-4`) y est une violation ; elle reste permise dans la prose.
-3. Tout identifiant cité dans un champ ou une cellule de tableau, lien ou non, doit mener à un élément défini. Un exemple `BR-7.E2` doit exister sous `BR-7`. La version 1.0 le vérifie pour les préfixes qu'elle définit (§ 3) ; `BC`, `T`, `SLO`, `FF` et `INC` sont vérifiés à partir de la version mineure qui les apporte.
+3. Tout identifiant cité dans un champ ou une cellule de tableau, lien ou non, doit mener à un élément défini. Un exemple `BR-7.E2` doit exister sous `BR-7`. Les versions 1.0 et 1.1 le vérifient pour les préfixes qu'elles définissent (§ 3) ; `BC`, `T`, `SLO`, `FF` et `INC` sont vérifiés à partir de la version mineure qui les apporte.
 4. La grammaire du [§ 8.2 des principes](00-principles.md#82-règles-de-format) vaut : pas de zéro initial, `ADR-nnnn` sur quatre chiffres, `INC-0` seul zéro permis.
 5. Un exemple s'écrit `X-n.Ek (nature) — texte`, sous le champ Exemples de son élément. La nature est `nominal`, `limite` ou `échec` ; en anglais, `nominal`, `boundary` ou `failure`.
 6. Dans le code, là où un trait d'union n'est pas permis, un identifiant s'écrit avec des tirets bas : `BR_7_E2` dans un nom de test, `AC_11`. Une étiquette Gherkin garde le trait d'union : `@AC-11`.
@@ -176,14 +196,14 @@ Lignes de gate :
 
 ## 9. Traçabilité
 
-`traceability.md` a un **bloc généré** entre `<!-- spec-contract:matrix:begin 1.0 -->` et `<!-- spec-contract:matrix:end -->`. Le marqueur de début porte la version du contrat qui a généré le bloc. Le validateur le calcule à partir des liens des éléments, et l'écrit avec `--write-matrix`. Le bloc contient :
+`traceability.md` a un **bloc généré** entre `<!-- spec-contract:matrix:begin 1.1 -->` et `<!-- spec-contract:matrix:end -->`. Le marqueur de début porte la version du contrat qui a généré le bloc. Le validateur le calcule à partir des liens des éléments, et l'écrit avec `--write-matrix`. Le bloc contient :
 
 - les cas d'utilisation, avec leurs objectifs, leurs règles, leurs critères et leurs exigences d'interaction ;
 - les règles et les exigences d'interaction, avec leurs cas d'utilisation, leurs exemples et leurs critères ;
 - les scénarios qualité, avec leurs origines et leurs ADR ;
 - les orphelins : les éléments à qui manque un lien qu'ils devraient avoir.
 
-Le bloc ne se modifie jamais à la main. Le validateur échoue tant que le bloc est en retard. Un bloc généré par une autre version du contrat ne lève qu'un avertissement : une version mineure peut en changer la disposition, et il suffit de le régénérer.
+Le bloc ne se modifie jamais à la main. Le validateur échoue tant que le bloc est en retard. Un bloc qui ne diffère que par la version de son marqueur de début est à jour. Un bloc généré par une autre version du contrat et dont le contenu diffère ne lève qu'un avertissement : une version mineure peut en changer la disposition, et il suffit de le régénérer.
 
 Le reste du fichier s'écrit à la main : les menaces (jusqu'à ce que la phase 9 entre au contrat), la correspondance des sources transposées ([§ 16.2 des principes](00-principles.md#162-transposition)), et la décision prise pour chaque orphelin. Les tests se tracent dans le code, par l'identifiant que chaque test cite.
 
@@ -194,6 +214,8 @@ Une règle est soit vérifiée **toujours**, parce qu'elle porte sur la forme, s
 | Code | Gate | ★ | Ce qui échoue |
 |---|---|---|---|
 | `file-missing` | — | ★ | `STATE.md`, `traceability.md` ou le livrable d'une gate validée manque |
+| `part-missing` | — | ★ | Le fichier d'entrée d'un livrable a un lien vers une partie qui n'est pas un fichier `.md` placé directement dans son dossier (un avertissement jusqu'à `spec_format` 2) |
+| `part-unlisted` | — | ★ | Une partie d'un livrable n'a pas de lien dans son fichier d'entrée (un avertissement jusqu'à `spec_format` 2) |
 | `table-malformed` | — | ★ | Un registre manque, ou son en-tête ou le nombre de cellules d'une ligne n'est pas celui du contrat |
 | `id-malformed` | — | ★ | Un identifiant enfreint la grammaire (§ 5.4), ou un champ de lien contient un préfixe inconnu |
 | `id-duplicate` | — | ★ | Un identifiant est défini deux fois |
@@ -241,6 +263,7 @@ python3 scripts/check_design.py DESIGN_DIR --config FICHIER [mêmes options]
 3. **Sorties.**
    - **Sortie humaine** (par défaut) : une ligne par constat, `fichier:ligne: gravité [règle gate] message`, puis un résumé. La gravité est `blocking`, `warning`, `waived` ou `pending`. Les constats en attente sont listés avec `--pending`.
    - **Sortie JSON** (`--format json`) : toujours produite, erreurs comprises. Elle contient la version, le verdict, le code de sortie, le profil, la phase en cours, les gates et leurs dérogations, les constats (règle, gravité, gate, élément, fichier, ligne, message) et les éléments. Chaque élément vient avec ses champs canoniques, ses liens, ses exemples et, pour un critère, la forme canonique de son scénario.
+4. **Emplacements.** Le fichier d'un constat ou d'un élément est son chemin relatif à `DESIGN_DIR`, et sa ligne est la ligne dans ce fichier. Dans une partie, le chemin nomme la partie : `02-functional-requirements/09-site.md`.
 
 | Code de sortie | Sens |
 |---|---|
@@ -249,7 +272,7 @@ python3 scripts/check_design.py DESIGN_DIR --config FICHIER [mêmes options]
 | 2 | Erreur d'entrée : répertoire, configuration ou contrat illisible, langue inconnue |
 | 3 | Erreur de format : pas de `spec_format`, ou un `spec_format` que ce validateur ne lit pas |
 
-Les fixtures `scripts/tests/fixtures/valid-en` et `valid-fr` passent, et leurs sorties JSON attendues (`*.expected.json`) donnent le résultat à reproduire. Les conceptions invalides sont dans `scripts/tests/fixtures/mutations.json` : chaque cas modifie une copie de `valid-en` et nomme la règle qui doit alors échouer, avec sa gravité. Chaque règle du catalogue a au moins un tel cas. Ensemble, ces fichiers forment la suite de conformité contre laquelle une autre implémentation du contrat peut se tester. Les tests (`python3 -m unittest discover -s scripts/tests`) les rejouent.
+Les fixtures `scripts/tests/fixtures/valid-en` et `valid-fr` passent, de même que `valid-parts-en` et `valid-parts-fr`, les mêmes conceptions dont les exigences fonctionnelles sont découpées en parties. Leurs sorties JSON attendues (`*.expected.json`) donnent le résultat à reproduire. Les conceptions invalides sont dans `scripts/tests/fixtures/mutations.json` : chaque cas modifie une copie de `valid-en`, ou de la fixture qu'il nomme, et nomme la règle qui doit alors échouer, avec sa gravité ; certains cas donnent aussi le fichier et la ligne du constat. Chaque règle du catalogue a au moins un tel cas, avec la gravité du catalogue. Ensemble, ces fichiers forment la suite de conformité contre laquelle une autre implémentation du contrat peut se tester. Les tests (`python3 -m unittest discover -s scripts/tests`) les rejouent.
 
 ## 12. Ce que le validateur ne prouve pas
 
@@ -275,12 +298,14 @@ Une conception écrite avant le contrat y passe sans rien renuméroter :
 
 Une migration de pure forme garde le statut d'un livrable validé, à condition de ne changer le sens d'aucun élément. Par exemple : une colonne ajoutée, un libellé normalisé, un statut déplacé de la prose vers sa colonne. La migration est consignée au journal de `STATE.md`, et le décideur en lit le diff. Un changement de sens suit le [§ 14 des principes](00-principles.md#14-retours-en-arrière-et-gestion-du-changement).
 
-## 14. Périmètre de la version 1.0
+## 14. Périmètre de la version 1.1
 
-La version 1.0 couvre :
+La version 1.1 couvre :
 
 - les phases 1 à 3 ;
 - `STATE.md` et `traceability.md` ;
 - les registres de décision d'architecture.
 
-Les éléments des phases 4 à 12 (`BC-n`, `T-n`, `SLO-n`, `FF-n`, `INC-n`), leurs listes de contrôle et les règles du § 12 qui en ont besoin viennent dans une version mineure. Selon la règle du § 2.3, cette version peut apporter des règles bloquantes pour G4 à G12, qu'aucune version antérieure ne vérifiait.
+Elle ajoute à la version 1.0 les parties d'un livrable (§ 3.1), avec les règles `part-missing` et `part-unlisted`.
+
+Les éléments des phases 4 à 12 (`BC-n`, `T-n`, `SLO-n`, `FF-n`, `INC-n`), leurs listes de contrôle et les règles du § 12 qui en ont besoin viennent dans une version mineure ultérieure. Selon la règle du § 2.3, cette version peut apporter des règles bloquantes pour G4 à G12, qu'aucune version antérieure ne vérifiait.

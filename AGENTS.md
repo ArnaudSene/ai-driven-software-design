@@ -80,6 +80,8 @@ The complete rules are in [`docs/00-principles.md`](docs/00-principles.md). The 
 
 Paths are relative to `GUIDE_DIR`; with `language: fr`, the templates are read from `fr/templates/`, under the same names. Glossary of the guide's acronyms: `docs/glossary.md`. Every deliverable follows the spec contract (`docs/spec-contract.md`), which the validator `scripts/check_design.py` checks.
 
+A deliverable may be split into parts, the files of a folder named after it ([spec contract § 3.1](docs/spec-contract.md#31-parts-of-a-deliverable)). To read it, read its entry file first, then only the parts your task needs; the critical review before its gate needs them all.
+
 ## 4. Starting a session
 
 1. Read `docs/00-principles.md` in full.

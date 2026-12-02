@@ -82,6 +82,8 @@ Les règles complètes sont dans [`docs/00-principles.md`](docs/00-principles.md
 
 Chemins relatifs à `GUIDE_DIR` ; avec `language: fr`, les gabarits se lisent dans `fr/templates/`, sous les mêmes noms. Glossaire des acronymes du guide : `docs/glossary.md`. Chaque livrable suit le contrat de spec (`docs/spec-contract.md`), que vérifie le validateur `scripts/check_design.py`.
 
+Un livrable peut se découper en parties, les fichiers d'un dossier qui porte son nom ([contrat de spec § 3.1](docs/spec-contract.md#31-parties-dun-livrable)). Pour le lire, lis d'abord son fichier d'entrée, puis seulement les parties dont ta tâche a besoin ; la relecture critique avant sa gate a besoin de toutes.
+
 ## 4. Démarrage d'une session
 
 1. Lis `docs/00-principles.md` en entier.

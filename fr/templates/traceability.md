@@ -10,7 +10,7 @@
 
 ## 1. Matrice générée
 
-<!-- spec-contract:matrix:begin 1.0 -->
+<!-- spec-contract:matrix:begin 1.1 -->
 
 *Généré par `scripts/check_design.py --write-matrix` à partir des liens écrits dans les éléments. Ne pas modifier à la main.*
 

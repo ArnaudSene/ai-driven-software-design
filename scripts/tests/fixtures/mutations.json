@@ -1,5 +1,5 @@
 {
-  "description": "Invalid designs of the spec contract, written as edits of the valid-en fixture. Each case applies its operations to a copy of valid-en, runs the validator with its args, and expects a finding of its rule with the expected severity (blocking means exit code 1; warning means exit code 0). Every rule of docs/spec-contract.json has at least one blocking case.",
+  "description": "Invalid designs of the spec contract, written as edits of a valid fixture: valid-en, or the fixture a case names. Each case applies its operations to a copy of that fixture, runs the validator with its args, and expects a finding of its rule with the expected severity (blocking means exit code 1; warning means exit code 0). A case that gives a file, and a line, also expects the finding at that path, relative to the design directory, and at that line. Every rule of docs/spec-contract.json has at least one case with the severity of its catalog: warning for a rule marked warning, blocking otherwise.",
   "fixture": "valid-en",
   "cases": [
     {
@@ -446,7 +446,7 @@
         [
           "replace",
           "design/traceability.md",
-          "<!-- spec-contract:matrix:begin 1.0 -->",
+          "<!-- spec-contract:matrix:begin 1.1 -->",
           "<!-- spec-contract:matrix:begin 0.9 -->"
         ],
         [
@@ -454,6 +454,85 @@
           "design/traceability.md",
           "| UC-2 | Approved | Should | BO-1 |",
           "| UC-2 | Approved | Should | BO-2 |"
+        ]
+      ]
+    },
+    {
+      "rule": "part-missing",
+      "expect": "warning",
+      "fixture": "valid-parts-en",
+      "args": [],
+      "file": "02-functional-requirements.md",
+      "line": 29,
+      "operations": [
+        [
+          "replace",
+          "design/02-functional-requirements.md",
+          "UC-2 and its criterion.\n",
+          "UC-2 and its criterion.\n- [Venue](02-functional-requirements/09-venue.md): the venues.\n"
+        ]
+      ]
+    },
+    {
+      "rule": "part-unlisted",
+      "expect": "warning",
+      "fixture": "valid-parts-en",
+      "args": [],
+      "file": "02-functional-requirements/02-cancellation.md",
+      "operations": [
+        [
+          "replace",
+          "design/02-functional-requirements.md",
+          "- [Cancellation](02-functional-requirements/02-cancellation.md): UC-2 and its criterion.\n",
+          ""
+        ]
+      ]
+    },
+    {
+      "rule": "id-duplicate",
+      "expect": "blocking",
+      "fixture": "valid-parts-en",
+      "args": [],
+      "file": "02-functional-requirements/02-cancellation.md",
+      "line": 5,
+      "operations": [
+        [
+          "replace",
+          "design/02-functional-requirements/02-cancellation.md",
+          "### UC-2 — Cancel a booking",
+          "### UC-1 — Cancel a booking"
+        ]
+      ]
+    },
+    {
+      "rule": "uc-inventory-mismatch",
+      "expect": "blocking",
+      "fixture": "valid-parts-en",
+      "args": [],
+      "file": "02-functional-requirements.md",
+      "line": 22,
+      "operations": [
+        [
+          "replace",
+          "design/02-functional-requirements/02-cancellation.md",
+          "### UC-2 — Cancel a booking",
+          "### UC-2 — Cancel a reservation"
+        ]
+      ]
+    },
+    {
+      "rule": "link-dangling",
+      "expect": "blocking",
+      "fixture": "valid-parts-en",
+      "args": [],
+      "file": "02-functional-requirements/01-booking.md",
+      "line": 69,
+      "operations": [
+        [
+          "replace",
+          "design/02-functional-requirements/01-booking.md",
+          "- **Verifies**: UC-1, BR-1",
+          "- **Verifies**: UC-1, BR-9"
         ]
       ]
     }

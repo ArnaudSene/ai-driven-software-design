@@ -14,6 +14,10 @@ Usage:
     python3 scripts/check_design.py --project PROJECT_DIR --gate G2 --format json
     python3 scripts/check_design.py --project PROJECT_DIR --write-matrix
 
+A deliverable NN-name.md may be split into parts: the *.md files of the
+folder NN-name/, read in alphabetical order after it. The entry file lists
+each part with a link; its blocks may sit in the entry file or in any part.
+
 A rule tied to a gate is blocking once that gate is recorded as approved in
 STATE.md, or when --gate names that gate or a later one; until then, what it
 finds is reported as pending. A waiver recorded on the gate turns a finding
@@ -42,6 +46,7 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTRACT_PATH = ROOT / "docs" / "spec-contract.json"
@@ -70,6 +75,8 @@ LOOSE_DEFINITION = re.compile(r"^(?P<id>[A-Z]+-\d+)\b")
 ANY_ID = re.compile(r"(?<![\w.\-/])(?P<prefix>[A-Z]{1,4})-(?P<num>\d+)(?![\w\-])")
 WAIVER = re.compile(r"^(?P<id>[A-Z]+-\d+)(?:\s+(?P<rule>[a-z][a-z0-9-]*))?\s*:\s*(?P<reason>\S.*)$")
 STEP = re.compile(r"^(?P<keyword>Given|When|Then|And|But|\*)\s+(?P<text>\S.*)$")
+INLINE_LINK = re.compile(r"\[[^\]]*\]\(\s*(?:<(?P<angle>[^>]*)>|(?P<target>[^)\s]+))[^)]*\)")
+CODE_SPAN = re.compile(r"`+[^`]*`+")
 UNSUPPORTED_GHERKIN = re.compile(
     r"^(Feature|Rule|Background|Scenario Outline|Scenario Template|Examples|Scenarios)\s*:"
 )
@@ -435,6 +442,7 @@ class Design:
         self.deliverable_status: Dict[str, Optional[str]] = {}
         self.free_rows: List[Tuple[str, int, List[str], bool]] = []  # file, line, cells, threshold-exempt
         self.used_tables: Dict[str, set] = {}
+        self.part_entry: Dict[str, str] = {}  # part path -> entry file of its deliverable
         self.marker = contract.marker(lang)
 
     # -- reporting
@@ -459,6 +467,42 @@ class Design:
         self.used_tables[rel] = set()
         return doc
 
+    def load_parts(self, entry: Doc) -> List[Doc]:
+        """The parts of a deliverable: the *.md files directly in the folder named after it.
+
+        Every part is read, in alphabetical order. The entry file lists each one with a
+        link; a part it does not list, or a link to a part that does not exist, is reported.
+        """
+        folder = entry.rel[:-len(".md")]
+        directory = self.dir / folder
+        names = sorted(p.name for p in directory.glob("*.md") if p.is_file()) if directory.is_dir() else []
+        listed = set()
+        for index, line in enumerate(entry.lines):
+            if entry.code[index] or entry.comment[index]:
+                continue
+            for match in INLINE_LINK.finditer(CODE_SPAN.sub("", line)):
+                target = unquote((match.group("angle") or match.group("target")).partition("#")[0])
+                while target.startswith("./"):
+                    target = target[2:]
+                if not target.startswith(folder + "/"):
+                    continue
+                name = target[len(folder) + 1:]
+                if name in names:
+                    listed.add(name)
+                else:
+                    self.add("part-missing", f"{entry.rel} lists the part {target}, which is not a .md file "
+                             f"directly in {folder}/", entry.rel, index + 1)
+        parts = []
+        for name in names:
+            rel = f"{folder}/{name}"
+            if name not in listed:
+                self.add("part-unlisted", f"{rel} is a part of {entry.rel} but no link of {entry.rel} lists it",
+                         rel)
+            doc = self.load(rel)
+            self.part_entry[rel] = entry.rel
+            parts.append(doc)
+        return parts
+
     def run(self) -> None:
         if not self.dir.is_dir():
             raise InputError(f"design directory not found: {self.dir}")
@@ -478,6 +522,8 @@ class Design:
             self.parse_deliverable_header(doc, gate)
             self.parse_registers(doc)
             self.parse_blocks(doc)
+            for part in self.load_parts(doc):
+                self.parse_blocks(part, rel)
         if state is not None:
             self.parse_registers(state)
         self.parse_adrs()
@@ -673,9 +719,11 @@ class Design:
         self.finish_element(element, spec)
         self.register_element(element)
 
-    def parse_blocks(self, doc: Doc) -> None:
+    def parse_blocks(self, doc: Doc, deliverable: Optional[str] = None) -> None:
+        """The blocks of a deliverable, read from its entry file or from one of its parts."""
+        deliverable = deliverable or doc.rel
         block_types = {prefix: spec for prefix, spec in self.contract.elements.items()
-                       if spec["form"] == "block" and spec["file"] == doc.rel}
+                       if spec["form"] == "block" and spec["file"] == deliverable}
         if not block_types:
             return
         for start, level, text in doc.headings:
@@ -1039,8 +1087,9 @@ class Design:
             cited = {m.group(0).partition(".E")[0] for m in self.contract.id_token.finditer(text)}
             if cited & open_ods:
                 continue
+            deliverable = self.part_entry.get(rel, rel)
             self.add("threshold-has-od", "this row holds a threshold to be set without citing an open OD",
-                     rel, line, None, file_gates.get(rel, "G6" if rel.startswith("adr/") else "G1"))
+                     rel, line, None, file_gates.get(deliverable, "G6" if rel.startswith("adr/") else "G1"))
 
     def rule_field_empty(self) -> None:
         for element in sorted(self.elements.values(), key=lambda e: id_key(e.id, self.contract.known)):
@@ -1201,7 +1250,7 @@ class Design:
         for identifier, (line, _) in listed.items():
             if identifier not in self.elements or self.elements[identifier].prefix != "UC":
                 self.add("uc-inventory-mismatch", f"the inventory lists {identifier}, which is not a use case "
-                         "defined in section 4", doc.rel, line)
+                         "defined by a block", doc.rel, line)
 
     # -- sources
 
@@ -1219,8 +1268,10 @@ class Design:
         if span is None:
             self.add("matrix-stale", f"traceability.md has no generated block; run: {command}", doc.rel)
             return
-        current = "\n".join(doc.lines[span[0]:span[1] + 1])
-        if current == build_matrix(self, self.lang):
+        current = doc.lines[span[0] + 1:span[1] + 1]
+        if current == build_matrix(self, self.lang).split("\n")[1:]:
+            # Up to date: a block that differs only by the version of its begin marker is
+            # left as it is (spec contract § 9).
             return
         if span[2] != self.contract.version:
             # Generated under another version of the contract: its layout may have changed, so

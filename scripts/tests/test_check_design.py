@@ -254,6 +254,39 @@ class Parts(unittest.TestCase):
             self.assertEqual(result["summary"]["warning"], 0)
 
 
+class FieldValues(unittest.TestCase):
+    """Where the value of a field ends (spec contract § 4, rule 3)."""
+
+    RULE = ("- **Rule**: When a member books a slot, the system must refuse it if the court is "
+            "already held for that slot.\n")
+    E1 = ("  - BR-1.E1 (nominal) — Given court C1 free at 18:00, when Alice books it, "
+          "then the booking succeeds.\n")
+
+    def findings_of(self, operations, rule):
+        with Copy("valid-en", operations) as project:
+            code, result = run(["--project", str(project)])
+            return code, [f for f in result["findings"] if f["rule"] == rule and f.get("element") == "BR-1"]
+
+    def test_an_indented_table_continues_a_field(self):
+        table = "- **Rule**:\n  | Court | Slot | Outcome |\n  |---|---|---|\n  | held | same | refused |\n"
+        code, found = self.findings_of([("replace", F, self.RULE, table)], "field-empty")
+        self.assertEqual(found, [])
+        self.assertEqual(code, 0)
+
+    def test_an_indented_table_in_an_example_keeps_the_examples_after_it(self):
+        table = self.E1 + "    | Court | Time |\n    |---|---|\n    | C1 | 18:00 |\n"
+        code, found = self.findings_of([("replace", F, self.E1, table)], "br-must-complete")
+        self.assertEqual(found, [])
+        self.assertEqual(code, 0)
+
+    def test_a_table_at_the_margin_after_a_blank_line_ends_the_field(self):
+        operations = [("replace", F, "- **Use cases**: UC-1\n\n### BR-2 ",
+                       "- **Use cases**: UC-1\n\n| Court | Slot |\n|---|---|\n| C1 | 18:00 |\n\n### BR-2 ")]
+        with Copy("valid-en", operations) as project:
+            code, result = run(["--project", str(project)])
+            self.assertEqual(code, 0, result["findings"])
+
+
 class ExitCodes(unittest.TestCase):
 
     def test_missing_spec_format_is_3(self):

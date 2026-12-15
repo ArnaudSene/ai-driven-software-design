@@ -804,7 +804,7 @@ class Design:
                 index += 1
                 continue
             elif current is not None and (line[:1] in (" ", "\t") or not previous_blank) \
-                    and not line.lstrip().startswith(("|", "#")):
+                    and not line.startswith(("|", "#")):
                 current.parts.append((index + 1, line))
             else:
                 current = None

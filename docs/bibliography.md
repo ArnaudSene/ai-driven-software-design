@@ -86,3 +86,4 @@ Works and references on which the guide relies, grouped by phase. Links and edit
 | Jeff Patton — *User Story Mapping* | Story mapping, slicing into releases; journey map (phases 2 and 5) |
 | Bill Wake — INVEST (Independent, Negotiable, Valuable, Estimable, Small, Testable) criteria, 2003 article | Quality of user stories |
 | Melvin Conway — *How Do Committees Invent?* (article, 1968) | Conway's law |
+| Daniele Procida — [*Diátaxis*](https://diataxis.fr/) | Four kinds of documentation: tutorials, how-to guides, reference, explanation (phase 12) |

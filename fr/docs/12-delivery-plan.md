@@ -86,6 +86,15 @@ La conception se traduit en règles de travail, écrites dans le dépôt du code
 6. **Valeurs métier** : ne jamais coder en dur une valeur marquée [seuil à fixer] ; la rendre configurable et le signaler.
 7. **Conventions** : style de code, conventions de commit, stratégie de branches, revue de code.
 
+Pour organiser la documentation propre au projet, [Diátaxis](https://diataxis.fr/) est une bonne base. Il distingue quatre sortes de pages, une par besoin du lecteur :
+
+- les **tutoriels**, pour apprendre en faisant ;
+- les **guides pratiques**, pour mener une tâche à bien, comme les fiches de procédure de la phase 10 ;
+- la **référence**, pour retrouver un fait en travaillant ;
+- l'**explication**, pour comprendre pourquoi, comme les ADR.
+
+Une page qui mêle deux sortes sert mal les deux besoins.
+
 ### 2.5 Revue de cohérence globale
 
 Avant G12, le relecteur critique conduit une revue transverse :

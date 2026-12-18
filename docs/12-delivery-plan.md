@@ -86,6 +86,15 @@ The design is translated into working rules, written in the code repository so t
 6. **Business values**: never hard-code a value marked [threshold to be set]; make it configurable and flag it.
 7. **Conventions**: code style, commit conventions, branching strategy, code review.
 
+To organize the project's own documentation, [Diátaxis](https://diataxis.fr/) is a sound basis. It separates four kinds of pages, one for each need of the reader:
+
+- **tutorials**, to learn by doing;
+- **how-to guides**, to carry out a task, like the runbooks of phase 10;
+- **reference**, to look up a fact while working;
+- **explanation**, to understand why, like the ADRs.
+
+A page that mixes two kinds serves both needs badly.
+
 ### 2.5 Global consistency review
 
 Before G12, the critical reviewer leads a cross-cutting review:

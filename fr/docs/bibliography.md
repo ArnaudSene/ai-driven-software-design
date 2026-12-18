@@ -86,3 +86,4 @@ Ouvrages et références sur lesquels s'appuie le guide, classés par phase. Les
 | Jeff Patton — *User Story Mapping* | Cartographie des récits, découpage en versions ; carte des parcours (phases 2 et 5) |
 | Bill Wake — critères INVEST (Independent, Negotiable, Valuable, Estimable, Small, Testable), article de 2003 | Qualité des récits utilisateur |
 | Melvin Conway — *How Do Committees Invent?* (article, 1968) | Loi de Conway |
+| Daniele Procida — [*Diátaxis*](https://diataxis.fr/) | Quatre sortes de documentation : tutoriels, guides pratiques, référence, explication (phase 12) |

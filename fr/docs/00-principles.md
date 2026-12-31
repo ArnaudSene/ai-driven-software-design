@@ -300,14 +300,14 @@ Abréviations du tableau ci-dessous : ATAM (Architecture Tradeoff Analysis Metho
 |---|---|---|---|
 | 1 Cadrage | Allégé | Complet | Complet |
 | 2 Analyse fonctionnelle | Allégé (`UC-n` + `BR-n` *Must*) | Complet | Complet |
-| 3 Exigences qualité | Allégé (3 à 5 `QS-n`) | Complet | Complet + revue ATAM |
+| 3 Exigences qualité | Allégé (3 à 5 `QS-n`) | Complet | Complet |
 | 4 Domaine | Glossaire seul | Complet | Complet |
 | 5 Interaction | Allégé (carte des écrans, états des écrans *Must*, réponses aux besoins significatifs) | Complet | Complet + évaluation du prototype avec des utilisateurs |
 | 6 Architecture | Allégé (C4 niveaux 1–2, 1 à 3 ADR) | Complet | Complet + revue ATAM |
 | 7 Technologies | Allégé | Complet | Complet + preuves de concept |
 | 8 Données et contrats | Allégé | Complet | Complet |
 | 9 Sécurité | Liste de contrôle minimale | Complet | Complet + AIPD si requise |
-| 10 Exploitation | Allégé | Complet | Complet + PRA testé |
+| 10 Exploitation | Allégé | Complet | Complet + PRA |
 | 11 Tests | Allégé | Complet | Complet |
 | 12 Plan | Complet | Complet | Complet |
 

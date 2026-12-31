@@ -300,14 +300,14 @@ Abbreviations in the table below: ATAM (Architecture Tradeoff Analysis Method), 
 |---|---|---|---|
 | 1 Scoping | Light | Full | Full |
 | 2 Functional analysis | Light (`UC-n` + *Must* `BR-n`) | Full | Full |
-| 3 Quality requirements | Light (3 to 5 `QS-n`) | Full | Full + ATAM review |
+| 3 Quality requirements | Light (3 to 5 `QS-n`) | Full | Full |
 | 4 Domain | Glossary only | Full | Full |
 | 5 Interaction | Light (screen map, *Must* screen states, responses to significant needs) | Full | Full + evaluation of the prototype with users |
 | 6 Architecture | Light (C4 levels 1–2, 1 to 3 ADRs) | Full | Full + ATAM review |
 | 7 Technologies | Light | Full | Full + proofs of concept |
 | 8 Data and contracts | Light | Full | Full |
 | 9 Security | Minimal checklist | Full | Full + DPIA if required |
-| 10 Operations | Light | Full | Full + tested DRP |
+| 10 Operations | Light | Full | Full + DRP |
 | 11 Tests | Light | Full | Full |
 | 12 Plan | Full | Full | Full |
 
